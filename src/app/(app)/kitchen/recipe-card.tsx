@@ -54,25 +54,25 @@ export function RecipeCard({
   favorite: boolean;
 }) {
   return (
-    <Link href={`/kitchen/${recipe.id}`} className="group relative block overflow-hidden rounded-[24px] border border-ink/10 bg-white/70">
-      <div className="relative aspect-[4/5]">
+    <Link href={`/kitchen/${recipe.id}`} className="group block">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-blush">
         {imageUrl ? (
           <Image src={imageUrl} alt={recipe.title} fill sizes="(max-width: 512px) 50vw, 240px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" unoptimized />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#e9d6c7] to-[#d9bfae]">
-            <ChefHat className="h-10 w-10 text-ink/50" strokeWidth={1.3} aria-hidden />
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#efe9df] to-[#e4ddcc]">
+            <ChefHat className="h-10 w-10 text-ink/45" strokeWidth={1.3} aria-hidden />
           </div>
         )}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#232323]/85 via-[#232323]/35 to-transparent p-3 pt-10">
-          {recipe.category ? <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-water-deep">{recipe.category}</p> : null}
-          <p className="line-clamp-2 text-sm font-semibold leading-tight text-white">{recipe.title}</p>
-          <div className="mt-1.5 flex items-center gap-1.5">
-            <Avatar name={author.name} src={author.avatar} size="xs" />
-            <span className="text-xs text-white/80">{firstName(author.name)}</span>
-          </div>
-        </div>
-        {imageUrl && recipe.image_ai ? <AiBadge className="absolute left-2 top-2" /> : null}
-        <FavoriteButton recipeId={recipe.id} favorite={favorite} className="absolute right-2 top-2" />
+        {recipe.category ? (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-paper/85 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur">{recipe.category}</span>
+        ) : null}
+        {imageUrl && recipe.image_ai ? <AiBadge className="absolute bottom-2.5 left-2.5" /> : null}
+        <FavoriteButton recipeId={recipe.id} favorite={favorite} className="absolute right-2.5 top-2.5" />
+      </div>
+      <p className="mt-2 line-clamp-2 px-0.5 font-display text-[20px] leading-[1.1] text-ink">{recipe.title}</p>
+      <div className="mt-1 flex items-center gap-1.5 px-0.5">
+        <Avatar name={author.name} src={author.avatar} size="xs" className="h-5 w-5 text-[9px] ring-0" />
+        <span className="text-[12px] text-muted">{firstName(author.name)}</span>
       </div>
     </Link>
   );

@@ -7,7 +7,8 @@ import { challengeDay, todayKey } from "@/lib/dates";
 import { computeStreakStats } from "@/lib/streaks";
 import { currentSuperBadi } from "@/lib/super-badi-server";
 import { firstName } from "@/lib/utils";
-import { Page, PageTitle } from "@/components/ui/page";
+import { Page } from "@/components/ui/page";
+import { HeroButton, PhotoHero } from "@/components/ui/photo-hero";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { Avatar } from "@/components/ui/avatar";
 import { MemberAvatar } from "@/components/ui/member-avatar";
@@ -70,26 +71,28 @@ async function Content() {
   return (
     <Page className="space-y-5">
       <RealtimeRefresher channel={`squad:${ctx.challenge.id}`} tables={["daily_checkins", "compliments", "squad_messages", "direct_reads"]} />
-      <PageTitle
-        title="The Squad"
-        action={
-          <div className="flex items-center gap-2">
-            <Link href="/coach" className="flex h-10 items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-3 text-[12.5px] font-medium text-ink shadow-sm hover:bg-blush" aria-label="Baddy de Coach">
-              <Avatar name="Baddy" src="/brand/baddy.jpg" size="xs" className="h-8 w-8" />
+      <PhotoHero
+        src="/photos/squad.jpg"
+        position="50% 45%"
+        eyebrow={`${ctx.challenge.name} · ${squad.length} vrienden`}
+        title="Jouw squad"
+        height={300}
+        actions={
+          <>
+            <Link href="/coach" className="frost flex h-11 items-center gap-1.5 rounded-full py-1 pl-1 pr-3 text-[12.5px] font-medium text-paper" aria-label="Baddy de Coach">
+              <Avatar name="Baddy" src="/brand/baddy.jpg" size="xs" className="h-9 w-9 ring-0" />
               Baddy
             </Link>
-            <Link href="/wall" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-sm hover:bg-blush" aria-label="The Wall">
+            <HeroButton href="/wall" label="The Wall">
               <Camera className="h-[18px] w-[18px]" strokeWidth={1.6} />
-            </Link>
-            <Link href="/squad/compliments" className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-sm hover:bg-blush" aria-label="Ontvangen complimenten">
+            </HeroButton>
+            <HeroButton href="/squad/compliments" label="Ontvangen complimenten" badge={(unreadCount ?? 0) > 0}>
               <Inbox className="h-[18px] w-[18px]" strokeWidth={1.6} />
-              {(unreadCount ?? 0) > 0 ? <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-white" aria-hidden /> : null}
-            </Link>
-          </div>
+            </HeroButton>
+          </>
         }
-      />
-
-      <section aria-label="Leden" className="sticky top-[calc(var(--sat)+60px)] z-20 rounded-[22px] bg-[#f8f4ee] px-3 py-3 shadow-[0_12px_28px_-20px_rgba(35,35,35,0.45)] ring-1 ring-ink/[0.05]">
+      >
+      <section aria-label="Leden" className="glass rounded-[26px] px-3 py-3">
         <ul className="grid grid-cols-4 gap-1 pt-3">
           {members.map((m) => (
             <li key={m.id}>
@@ -99,7 +102,7 @@ async function Content() {
                   {firstName(m.name)}
                   {m.isMe ? <span className="text-muted"> (jij)</span> : null}
                 </span>
-                <span className={cn("rounded-full px-2 py-0.5 text-[10.5px] font-medium tabular-nums", m.streak > 0 ? "bg-sage/20 text-ink" : "bg-blush text-muted")}>
+                <span className={cn("rounded-full px-2 py-0.5 text-[10.5px] font-medium tabular-nums", m.streak > 0 ? "bg-blush text-ink" : "bg-blush/60 text-muted")}>
                   {m.streak} {m.streak === 1 ? "dag" : "dagen"}
                 </span>
               </Link>
@@ -124,11 +127,12 @@ async function Content() {
             : null}
         </ul>
       </section>
+      </PhotoHero>
 
       <PushPrompt publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null} />
 
       <section aria-label="Chats">
-        <h2 className="mb-1.5 px-0.5 font-display text-[22px]">Chats</h2>
+        <h2 className="mb-1.5 px-0.5 font-display text-[24px] text-ink">Gesprekken</h2>
         <ChatList items={chats} people={people} me={ctx.userId} today={today} tz={ctx.challenge.timezone} />
       </section>
     </Page>

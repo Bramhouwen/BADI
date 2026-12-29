@@ -40,7 +40,7 @@ export const MOVE_TILES: { key: ActivityType; label: string; meta: string; photo
   { key: "strength", label: "Kracht", meta: "Oefeningen en sets", photo: "/photos/beweging/kracht.jpg", position: "50% 35%" },
   { key: "pilates", label: "Pilates", meta: "Mat of reformer", photo: "/photos/beweging/pilates.jpg", position: "50% 55%" },
   { key: "yoga", label: "Mobiliteit", meta: "10 tot 20 minuten", photo: "/photos/beweging/mobiliteit.jpg", position: "50% 60%" },
-  { key: "walk", label: "Wandelen", meta: "Alleen of samen", photo: "/photos/beweging/wandelen.jpg", position: "50% 45%" },
+  { key: "walk", label: "Wandelen", meta: "Alleen of samen", photo: "/photos/beweging/wandelen.jpg", position: "50% 55%" },
   { key: "swim", label: "Zwemmen", meta: "Baantjes of buiten", photo: "/photos/beweging/zwemmen.jpg", position: "45% 62%" },
 ];
 

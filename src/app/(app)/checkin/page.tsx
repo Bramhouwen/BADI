@@ -8,6 +8,7 @@ import { computeStreakStats } from "@/lib/streaks";
 import { weekStartOf } from "@/lib/checkin-plan";
 import { MAX_ALCOHOL_EXCEPTIONS, type ActivityKey } from "@/lib/constants";
 import { Page, PageTitle } from "@/components/ui/page";
+import { PhotoHero } from "@/components/ui/photo-hero";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
@@ -80,7 +81,7 @@ async function Content() {
 
   return (
     <Page className="space-y-5">
-      <PageTitle title="Today I Showed Up." subtitle="Je dagelijkse punten en je trainingsweek." />
+      <PhotoHero src="/photos/checkin.jpg" position="50% 58%" eyebrow="Check-in · je dagelijkse punten" title="Today I showed up" height={240} />
       <CheckinBoard
         today={today}
         dates={dates}

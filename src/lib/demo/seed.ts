@@ -259,6 +259,33 @@ export function buildSeed(): Store {
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: NOOR, week_start: d(4), category: "challenge", prize_id: null, prize_brand: null, prize_name: null, cost_cents: 0, challenge_key: "relax", challenge_completed_at: null, variant: null, status: "challenge", created_at: iso(d(4), 8), claimed_at: null, delivered_at: null },
   ];
 
+  // Agenda: a few planned moments this week, some shared and done together.
+  const plan = (who: string, type: string, day: string, time: string | null, minutes: number, shared = true, title: string | null = null): Row => ({
+    id: demoId(),
+    challenge_id: DEMO_CHALLENGE_ID,
+    user_id: who,
+    activity_type: type,
+    title,
+    plan_date: day,
+    start_time: time ? `${time}:00` : null,
+    duration_minutes: minutes,
+    shared,
+    created_at: iso(d(1), 20),
+  });
+  const agendaPlans: Row[] = [
+    plan(NOOR, "pilates", today, "07:00", 50),
+    plan(DEMO_USER_ID, "walk", today, "12:30", 30),
+    plan(ALEX, "swim", today, "18:00", 45),
+    plan(SAM, "strength", today, "19:30", 45, true, "Kracht in de gym"),
+    plan(SAM, "run", addDays(today, 2), "09:00", 40, true, "Squad duurloop"),
+    plan(NOOR, "yoga", addDays(today, 1), "21:00", 20),
+  ];
+  const agendaParticipants: Row[] = [
+    { plan_id: agendaPlans[3].id, user_id: DEMO_USER_ID, created_at: iso(d(1), 20) },
+    { plan_id: agendaPlans[4].id, user_id: NOOR, created_at: iso(d(1), 20) },
+    { plan_id: agendaPlans[4].id, user_id: ALEX, created_at: iso(d(1), 21) },
+  ];
+
   return {
     wheel_spins,
     super_badi_awards: [],
@@ -295,6 +322,8 @@ export function buildSeed(): Store {
     compliments,
     alcohol_exceptions: [{ id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: SAM, exception_date: d(3), chat_message_id: null, created_at: iso(d(3), 18) }],
     planned_trainings: [],
+    activity_plans: agendaPlans,
+    activity_plan_participants: agendaParticipants,
     water_bottles: [],
     coach_push_log: [],
     push_subscriptions: [],

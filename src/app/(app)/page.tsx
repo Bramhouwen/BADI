@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { INTERIM_WRAPPED_OPEN } from "@/lib/wrapped";
 import Link from "next/link";
 import Image from "next/image";
+import { CalendarDays, ChefHat, Droplet, Dumbbell } from "lucide-react";
 import { getSquad, requireContext, rotateMembers } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { signedUrlMap } from "@/lib/storage";
@@ -295,6 +296,25 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
           </Link>
         </Card>
       )}
+
+      <section aria-label="Ontdek">
+        <SectionTitle>Ontdek</SectionTitle>
+        <ul className="grid grid-cols-4 gap-2.5">
+          {[
+            { href: "/fitness", label: "Beweging", icon: Dumbbell },
+            { href: "/fitness/agenda", label: "Agenda", icon: CalendarDays },
+            { href: "/water", label: "Water", icon: Droplet },
+            { href: "/kitchen", label: "Keuken", icon: ChefHat },
+          ].map(({ href, label, icon: Icon }) => (
+            <li key={href}>
+              <Link href={href} className="glass flex h-[84px] flex-col items-center justify-center gap-2 rounded-[20px] text-[12px] text-ink hover:bg-blush/40">
+                <Icon className="h-6 w-6" strokeWidth={1.25} aria-hidden />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {INTERIM_WRAPPED_OPEN && wrapped === "not_yet" && phase === "during" ? (
         <Link href="/wrapped" className="block">

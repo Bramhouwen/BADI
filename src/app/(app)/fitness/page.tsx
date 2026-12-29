@@ -1,15 +1,17 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, ClipboardList, History, PlayCircle, Plus, TrendingUp } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, ClipboardList, History, PlayCircle, Plus, TrendingUp } from "lucide-react";
 import { requireContext } from "@/lib/data";
-import { todayKey } from "@/lib/dates";
+import { cn } from "@/lib/utils";
+import { todayKey, weekdayShortNl } from "@/lib/dates";
+import { weekDays } from "@/lib/agenda";
 import { MOVE_TILES, draftStatus, formatMinutes, weekStats } from "@/lib/fitness";
 import { loadPlans, loadSessions } from "@/lib/fitness/data";
 import { trainingWeeks } from "@/lib/dashboard";
 import { WEEKLY_TARGETS } from "@/lib/checkin-plan";
 import { FILMED_EXERCISES } from "@/lib/exercise-video";
-import { Page, PageTitle } from "@/components/ui/page";
+import { ChipTabs, Page, PageTitle } from "@/components/ui/page";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { IconBadge } from "@/components/ui/icon-badge";
@@ -52,11 +54,52 @@ async function Content() {
   const week = weekStats(sessions, today);
   const kinds = trainingWeeks(sessions, today, 1)[0];
   const workouts = plans.flatMap((p) => p.templates.map((template) => ({ template, planName: p.name }))).slice(0, 8);
+  const thisWeek = weekDays(today);
+  const movedDays = new Set(sessions.filter((x) => x.workout_date >= thisWeek[0] && x.workout_date <= thisWeek[6]).map((x) => x.workout_date));
   const open: OpenDraft[] = drafts.map((d) => ({ id: d.id, title: d.title, type: d.activity_type, status: draftStatus(d, today, tz) }));
 
   return (
     <Page className="space-y-6">
-      <PageTitle title="Beweging" subtitle="Alles telt, zolang je beweegt." />
+      <PageTitle
+        title="Beweging"
+        subtitle="Alles telt, zolang je beweegt."
+        action={
+          <Link href="/fitness/plannen" aria-label="Beweging plannen" className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
+            <Plus className="h-5 w-5" strokeWidth={1.7} />
+          </Link>
+        }
+      />
+      <div className="-mt-2">
+        <ChipTabs value="ontdek" label="Beweging" options={[{ key: "ontdek", label: "Ontdek" }, { key: "agenda", label: "Agenda" }]} hrefFor={(v) => (v === "ontdek" ? "/fitness" : "/fitness/agenda")} />
+      </div>
+
+      <section className="glass rounded-[24px] px-4 py-3.5" aria-label="Deze week bewogen">
+        <div className="mb-2.5 flex items-baseline justify-between text-[13px]">
+          <span className="text-ink">Deze week</span>
+          <span className="text-muted">
+            {movedDays.size} {movedDays.size === 1 ? "dag" : "dagen"} bewogen{week.seconds > 0 ? ` · ${formatMinutes(week.seconds)}` : ""}
+          </span>
+        </div>
+        <ol className="grid grid-cols-7 gap-1 text-center">
+          {thisWeek.map((d) => {
+            const moved = movedDays.has(d);
+            return (
+              <li key={d} className="flex flex-col items-center gap-1.5">
+                <span
+                  className={cn(
+                    "flex h-8 w-8 items-center justify-center rounded-full",
+                    moved ? "bg-ink text-paper" : d === today ? "border-[1.5px] border-ink" : d > today ? "bg-blush" : "bg-blush/60",
+                  )}
+                  aria-label={moved ? "Bewogen" : undefined}
+                >
+                  {moved ? <Check className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden /> : null}
+                </span>
+                <span className={cn("text-[11px]", d === today ? "font-medium text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
 
       <section className="relative -mt-2 overflow-hidden rounded-[24px] bg-[#443a35] shadow-[0_16px_34px_-20px_rgba(35,35,35,0.65)]" aria-label="Deze week">
         <Image src="/photos/beweging/kracht.jpg" alt="" fill sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[50%_30%] opacity-50" priority />

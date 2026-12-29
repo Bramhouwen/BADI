@@ -8,26 +8,34 @@ export function Page({ children, className }: { children: ReactNode; className?:
 }
 
 export function PageTitle({ title, subtitle, back, action }: { title: ReactNode; subtitle?: ReactNode; back?: string; action?: ReactNode }) {
-  return (
-    <div className="mb-5">
-      {back || action ? (
-        <div className="mb-3 flex items-center justify-between">
-          {back ? (
-            <Link
-              href={back}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-sm hover:bg-blush"
-              aria-label="Terug"
-            >
-              <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
-            </Link>
-          ) : (
-            <span />
-          )}
-          {action}
-        </div>
-      ) : null}
+  const heading = (
+    <div className="min-w-0">
       <h1 className="font-display text-[36px] leading-[1.05] text-ink">{title}</h1>
       {subtitle ? <p className="mt-1.5 text-[13.5px] leading-snug text-muted">{subtitle}</p> : null}
+    </div>
+  );
+  // Without a back button the action sits next to the title, like the design.
+  if (!back) {
+    return (
+      <div className="mb-5 flex items-end justify-between gap-3">
+        {heading}
+        {action ? <div className="mb-1 shrink-0">{action}</div> : null}
+      </div>
+    );
+  }
+  return (
+    <div className="mb-5">
+      <div className="mb-3 flex items-center justify-between">
+        <Link
+          href={back}
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-sm hover:bg-blush"
+          aria-label="Terug"
+        >
+          <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
+        </Link>
+        {action}
+      </div>
+      {heading}
     </div>
   );
 }

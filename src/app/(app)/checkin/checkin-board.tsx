@@ -147,7 +147,7 @@ export function CheckinBoard(props: Props) {
         </div>
       ) : null}
 
-      <section className="espresso flex items-center gap-4 rounded-[22px] p-4" aria-label="Je dag">
+      <section className="espresso flex items-center gap-4 rounded-[26px] p-4" aria-label="Je dag">
         <Ring value={score.done / score.total} size={72} stroke={6} color="#a9b98f" track="rgba(255,255,255,0.15)">
           <span className="font-display text-[20px] leading-none">
             {score.done}
@@ -166,8 +166,8 @@ export function CheckinBoard(props: Props) {
       </section>
 
       <section aria-label="Dagelijks">
-        <h2 className="mb-2.5 px-0.5 font-display text-[19px]">Dagelijks</h2>
-        <ul className="space-y-2">
+        <h2 className="mb-2.5 px-0.5 font-display text-[24px] text-ink">Dagelijks</h2>
+        <ul className="glass divide-y divide-[#efe9df] overflow-hidden rounded-[24px] px-3.5">
           {DAILY_HABITS.map((key) => {
             const m = meta(key);
             const Icon = ACTIVITY_ICONS[key];
@@ -181,7 +181,7 @@ export function CheckinBoard(props: Props) {
                   : m.hint;
             return (
               <li key={key}>
-                <div className={cn("glass flex items-center gap-3 rounded-[18px] py-2.5 pl-2.5 pr-3 transition", done && "bg-sage/15")}>
+                <div className={cn("flex items-center gap-3 py-3 transition")}>
                   <button type="button" onClick={() => (key === "alcohol" && joker ? setJoker(false) : toggle(key))} aria-pressed={done} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                     <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-full", done ? "bg-sage text-white" : "soft")}>
                       {done ? <Check className="h-5 w-5" strokeWidth={2.2} /> : <Icon className="h-5 w-5" strokeWidth={1.6} />}
@@ -240,15 +240,15 @@ export function CheckinBoard(props: Props) {
       <MyHabits date={date} initialHabits={props.habits} initialLogs={props.habitLogs} shared={props.habitsShared} />
 
       <section aria-label="Training">
-        <h2 className="mb-2.5 px-0.5 font-display text-[19px]">Training {date === today ? "vandaag" : "gisteren"}</h2>
-        <ul className="space-y-2">
+        <h2 className="mb-2.5 px-0.5 font-display text-[24px] text-ink">Training {date === today ? "vandaag" : "gisteren"}</h2>
+        <ul className="glass divide-y divide-[#efe9df] overflow-hidden rounded-[24px] px-3.5">
           {TRAINING_KINDS.map((kind) => {
             const Icon = ACTIVITY_ICONS[kind];
             const done = current.includes(kind);
             const isPlanned = plannedToday.includes(kind);
             const via = auto[date]?.[kind];
             return (
-              <li key={kind} className={cn("glass flex items-center gap-3 rounded-[18px] py-2.5 pl-2.5 pr-3", done && "bg-sage/15")}>
+              <li key={kind} className="flex items-center gap-3 py-3">
                 <button type="button" onClick={() => toggle(kind)} aria-pressed={done} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                   <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-full", done ? "bg-sage text-white" : "soft")}>
                     {done ? <Check className="h-5 w-5" strokeWidth={2.2} /> : <Icon className="h-5 w-5" strokeWidth={1.6} />}
@@ -277,7 +277,7 @@ export function CheckinBoard(props: Props) {
 
       <section aria-label="Week">
         <div className="mb-2.5 flex items-center justify-between px-0.5">
-          <h2 className="font-display text-[19px]">{week === "this" ? "Deze week" : "Volgende week"}</h2>
+          <h2 className="font-display text-[24px] text-ink">{week === "this" ? "Deze week" : "Volgende week"}</h2>
           <div className="soft flex rounded-full p-0.5 text-[12px]" role="tablist" aria-label="Week">
             {(["this", "next"] as const).map((w) => (
               <button key={w} type="button" role="tab" aria-selected={week === w} onClick={() => setWeek(w)} className={cn("rounded-full px-3 py-1 font-medium", week === w ? "bg-white text-ink shadow-sm" : "text-ink/70")}>
@@ -287,7 +287,7 @@ export function CheckinBoard(props: Props) {
           </div>
         </div>
 
-        <div className="glass space-y-3 rounded-[20px] p-4">
+        <div className="glass space-y-3 rounded-[24px] p-4">
           <div className="grid grid-cols-2 gap-3">
             {TRAINING_KINDS.map((kind) => {
               const t = progress.totals[kind];

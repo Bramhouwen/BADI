@@ -101,7 +101,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ filter?: stri
           />
         )
       ) : (
-        <ul className="grid grid-cols-2 gap-3">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-5">
           {recipes.map((r) => {
             const author = memberOf(r.user_id);
             return (
