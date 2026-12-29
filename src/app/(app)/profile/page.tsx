@@ -7,8 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import { signedUrl } from "@/lib/storage";
 import { formatDateNl, wrappedStatus } from "@/lib/dates";
 import { INTERIM_WRAPPED_OPEN } from "@/lib/wrapped";
-import { Page, PageTitle } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { PhotoHero } from "@/components/ui/photo-hero";
+import { Page } from "@/components/ui/page";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { SectionTitle } from "@/components/ui/card";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { ProfileForm } from "./profile-form";
@@ -73,7 +74,7 @@ async function Content() {
 
   return (
     <Page className="space-y-6">
-      <PageTitle title="Profiel" subtitle={ctx.email ?? undefined} back="/" />
+      <PhotoHero src={avatar ?? "/photos/leven/beweging/mobiliteit.jpg"} unoptimized={Boolean(avatar)} position={avatar ? "50% 30%" : "50% 62%"} height={avatar ? 380 : 320} title="Profiel" subtitle={ctx.email ?? undefined} back="/" />
 
       <ProfileForm displayName={ctx.profile.display_name} avatarUrl={avatar} avatarPath={ctx.profile.avatar_path} userId={ctx.userId} />
 
@@ -118,13 +119,13 @@ async function Content() {
       </section>
 
       <section id="baddy-geheugen">
-        <SectionTitle action={<Link href="/coach" className="text-[13px] text-muted">Naar Baddy</Link>}>Wat Baddy over mij weet</SectionTitle>
+        <SectionTitle action={<Link href="/coach" className="text-[13px] text-muted">Naar Baddy</Link>}>Wat Baddy weet</SectionTitle>
         <p className="mb-2.5 px-0.5 text-[12.5px] leading-snug text-muted">Alleen jij en Baddy zien dit. Baddy houdt er bij elk advies rekening mee.</p>
         <BaddyMemory initial={(memoryRows ?? []) as { id: string; content: string; source: "coach" | "member" }[]} />
       </section>
 
       <section id="zichtbaarheid">
-        <SectionTitle action={<Link href={`/squad/${ctx.userId}`} className="text-[13px] text-muted">Mijn profiel</Link>}>Mijn Squad zichtbaarheid</SectionTitle>
+        <SectionTitle action={<Link href={`/squad/${ctx.userId}`} className="text-[13px] text-muted">Mijn profiel</Link>}>Zichtbaarheid</SectionTitle>
         <p className="mb-2.5 px-0.5 text-[12.5px] leading-snug text-muted">Squadleden zien alleen wat je hier aanzet. Uitzetten werkt direct.</p>
         <SharingSettings initial={sharing} />
       </section>
@@ -154,7 +155,7 @@ async function Content() {
           <LogOut className="h-4 w-4" /> Uitloggen
         </button>
       </form>
-      <p className="text-center text-[11px] text-muted">
+      <p className="text-center text-[12px] text-muted">
         {ctx.challenge.name} · {formatDateNl(ctx.challenge.start_date, { day: "numeric", month: "short" })} t/m {formatDateNl(ctx.challenge.end_date, { day: "numeric", month: "short", year: "numeric" })}
       </p>
     </Page>
@@ -163,7 +164,7 @@ async function Content() {
 
 export default function ProfilePage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content />
     </Suspense>
   );

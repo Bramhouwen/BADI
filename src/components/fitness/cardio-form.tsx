@@ -6,7 +6,6 @@ import { Pause, Play, Square, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ErrorText, Hint, Input, Label, Textarea } from "@/components/ui/field";
-import { IconBadge } from "@/components/ui/icon-badge";
 import { activityMeta, CARDIO_TIMER_KEY, decimalText, formatDuration, formatPace, formatSpeed, paceSecPerKm, speedKmh, timerElapsed, type ActivityType, type TimerState } from "@/lib/fitness";
 import { createCardioSession, updateCardioSession } from "@/app/actions/fitness";
 import type { ActionResult } from "@/lib/types";
@@ -124,19 +123,11 @@ export function CardioForm({ type, today, initial, sessionId, after = false }: {
   return (
     <form action={submit} className="space-y-4" onChange={() => setDirty(true)}>
       <input type="hidden" name="activity_type" value={type} />
-      <div className="flex items-center gap-3 px-0.5">
-        <IconBadge icon={meta.icon} size="md" />
-        <div>
-          <p className="font-display text-[20px] leading-tight text-text">{meta.label}</p>
-          <p className="text-[12px] text-muted">{meta.hint}</p>
-        </div>
-      </div>
-
       {!sessionId && !after ? (
         <Card className="flex items-center justify-between gap-3 p-3.5">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">Timer</p>
-            <p className="font-display text-[30px] leading-none tabular-nums text-text">{formatDuration(elapsed) === "–" ? "0s" : formatDuration(elapsed)}</p>
+            <p className="text-[13px] text-muted">Timer</p>
+            <p className="font-display text-[36px] leading-none text-text">{formatDuration(elapsed) === "–" ? "0s" : formatDuration(elapsed)}</p>
           </div>
           <div className="flex items-center gap-2">
             {running ? (

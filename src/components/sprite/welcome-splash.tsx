@@ -103,7 +103,7 @@ function SplashView({ item, onClose }: { item: SplashItem; onClose: () => void }
 
   return (
         <motion.div
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#f6ede6]/85 px-4 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#f8f4ee]/85 px-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label={`${message.greeting} ${message.line}`}
@@ -142,7 +142,7 @@ function SplashView({ item, onClose }: { item: SplashItem; onClose: () => void }
           transition={{ duration: 1.4, ease: [0.22, 0.8, 0.3, 1] }}
         >
           <Sprite sheet={item.sheet} anim={talking ? message.anim : "walk"} height={220} />
-          <span className="absolute bottom-1 left-1/2 -z-10 h-4 w-28 -translate-x-1/2 rounded-[50%] bg-ink/15 blur-[3px]" aria-hidden />
+          <span className="absolute bottom-1 left-1/2 -z-10 h-4 w-28 -translate-x-1/2 rounded-[50%] bg-tile-2 blur-[3px]" aria-hidden />
         </motion.div>
 
         <motion.div className="mt-6 flex w-full flex-col gap-2.5" initial={{ opacity: 0 }} animate={{ opacity: done ? 1 : 0 }} transition={{ duration: 0.3 }}>

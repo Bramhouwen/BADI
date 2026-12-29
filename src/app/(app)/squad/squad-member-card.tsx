@@ -25,7 +25,7 @@ function Stat({ value, label, tone }: { value: React.ReactNode; label: string; t
   return (
     <div className={cn("rounded-[14px] px-3 py-2.5 text-center", tone === "sage" ? "bg-sage/20" : "bg-blush/80")}>
       <div className="font-display text-[20px] leading-none text-text">{value}</div>
-      <div className="mt-1 text-[10.5px] font-medium uppercase tracking-[0.12em] text-muted">{label}</div>
+      <div className="mt-1 text-[12.5px] text-muted">{label}</div>
     </div>
   );
 }

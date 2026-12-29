@@ -104,7 +104,7 @@ export function MyHabits({ date, initialHabits, initialLogs, shared }: Props) {
   return (
     <section aria-label="Mijn gewoontes">
       <div className="mb-2.5 flex items-center justify-between px-0.5">
-        <h2 className="font-display text-[19px]">Mijn gewoontes</h2>
+        <h2 className="font-display text-[24px]">Mijn gewoontes</h2>
         {habits.length > 0 ? (
           <button type="button" onClick={() => { setEditing((v) => !v); setAdding(false); }} className="text-[12.5px] font-medium text-muted hover:text-ink">
             {editing ? "Klaar" : "Aanpassen"}
@@ -136,7 +136,7 @@ export function MyHabits({ date, initialHabits, initialLogs, shared }: Props) {
             return (
               <li key={h.id}>
                 <button type="button" onClick={() => tick(h.id)} aria-pressed={done} className={cn("glass flex w-full items-center gap-3 rounded-[18px] py-2.5 pl-2.5 pr-3 text-left transition", done && "bg-sage/15")}>
-                  <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[19px]", done ? "bg-sage text-white" : "soft")}>
+                  <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[24px]", done ? "bg-sage text-white" : "soft")}>
                     {done ? <Check className="h-5 w-5" strokeWidth={2.2} /> : h.emoji ? <span aria-hidden>{h.emoji}</span> : <Sparkles className="h-5 w-5" strokeWidth={1.6} />}
                   </span>
                   <span className="min-w-0 truncate text-[14.5px] font-medium text-text">{h.name}</span>
@@ -161,7 +161,7 @@ export function MyHabits({ date, initialHabits, initialLogs, shared }: Props) {
         </button>
       ) : null}
 
-      <p className="mt-2 px-0.5 text-[11.5px] leading-snug text-muted">
+      <p className="mt-2 px-0.5 text-[12px] leading-snug text-muted">
         Telt niet mee in je dagscore of streak. {shared ? "De squad ziet je gewoontes." : "Alleen jij ziet ze."}{" "}
         <Link href="/profile#zichtbaarheid" className="font-medium text-ink underline-offset-2 hover:underline">
           Zichtbaarheid

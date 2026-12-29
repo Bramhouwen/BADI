@@ -60,7 +60,7 @@ export function Sheet({
             exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
           >
-            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-ink/15" aria-hidden />
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-tile-2" aria-hidden />
             <div className="mb-3 flex items-center justify-between">
               {title ? <h2 className="font-display text-xl">{title}</h2> : <span />}
               <button

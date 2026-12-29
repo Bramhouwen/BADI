@@ -56,7 +56,7 @@ export function ComplimentSheet({ open, onClose, receiver }: { open: boolean; on
               initial={reduce ? false : { scale: 0.4 }}
               animate={{ scale: [0.4, 1.2, 1] }}
               transition={{ duration: 0.5 }}
-              className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#fb7185]/15 text-4xl"
+              className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blush text-4xl"
             >
               <span aria-hidden>❤️</span>
             </motion.div>

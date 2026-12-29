@@ -23,7 +23,7 @@ export function IconBadge({
     soft: "soft",
     white: "bg-white text-ink border border-ink/10",
     espresso: "espresso shadow-none",
-    sage: "bg-sage/25 text-ink",
+    sage: "espresso shadow-none",
   };
   return (
     <span className={cn("flex shrink-0 items-center justify-center", sizes[size].box, tones[tone], className)} aria-hidden>

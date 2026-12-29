@@ -39,7 +39,7 @@ export function WaterTracker({ total, goal = WATER_GOAL_ML, variant = "full", bo
       setOpt(opt + ml);
       const r = await addWater(ml);
       if (!r.ok) toast(r.error, "error");
-      else if (r.data && r.data.total >= goal && opt < goal) toast("Doel gehaald. Goed gehydrateerd! 💧", "success");
+      else if (r.data && r.data.total >= goal && opt < goal) toast("Doel gehaald. Goed gehydrateerd!", "success");
     });
   }
 
@@ -60,7 +60,7 @@ export function WaterTracker({ total, goal = WATER_GOAL_ML, variant = "full", bo
           </div>
         </WaterWave>
         <div className="flex flex-1 flex-col justify-center px-4 py-3">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">Water vandaag</p>
+          <p className="text-[13px] text-muted">Water vandaag</p>
           <p className="mt-0.5 font-display text-[22px] leading-none text-text">{formatMl(opt)}</p>
           <p className="mt-1 text-[12px] text-muted">{remaining > 0 ? `Nog ${formatMl(remaining)} tot ${formatMl(goal)}` : "Doel gehaald voor vandaag"}</p>
         </div>
@@ -75,16 +75,16 @@ export function WaterTracker({ total, goal = WATER_GOAL_ML, variant = "full", bo
 
   return (
     <div className="space-y-5">
-      <div className="glass overflow-hidden rounded-[28px]">
-        <WaterWave level={level} className="min-h-[380px] bg-blush/60">
-          <div className="flex min-h-[380px] flex-col items-center justify-between px-6 pb-6 pt-8">
+      <div className="glass overflow-hidden rounded-[26px]">
+        <WaterWave level={level} className="min-h-[310px] bg-blush/60">
+          <div className="flex min-h-[310px] flex-col items-center justify-between px-6 pb-6 pt-8">
             <div className="text-center">
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">Vandaag gedronken</p>
+              <p className="text-[13px] text-muted">Vandaag gedronken</p>
               <p className="mt-2 font-display text-[52px] leading-none text-text">{formatMl(opt)}</p>
               <p className="mt-2 text-sm text-muted">{remaining > 0 ? `Nog ${formatMl(remaining)} te gaan` : "Doel gehaald"}</p>
             </div>
             <div className="flex w-full items-center justify-between">
-              <span className="font-display text-3xl text-ink/80">{pct}%</span>
+              <span className="font-display text-3xl text-ink">{pct}%</span>
               <div className="flex items-center gap-3">
                 <motion.button
                   type="button"
@@ -92,7 +92,7 @@ export function WaterTracker({ total, goal = WATER_GOAL_ML, variant = "full", bo
                   disabled={pending || opt === 0}
                   whileTap={reduce ? undefined : { scale: 0.92 }}
                   onClick={undo}
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-white/85 text-ink shadow-[0_8px_22px_-10px_rgba(107,58,46,0.4)] disabled:opacity-40"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-white/85 text-ink shadow-[0_8px_22px_-10px_rgba(68,58,53,0.4)] disabled:opacity-40"
                 >
                   <Minus className="h-5 w-5" strokeWidth={1.8} />
                 </motion.button>
@@ -102,19 +102,19 @@ export function WaterTracker({ total, goal = WATER_GOAL_ML, variant = "full", bo
                   disabled={pending}
                   whileTap={reduce ? undefined : { scale: 0.92 }}
                   onClick={() => add(custom)}
-                  className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-ink shadow-[0_12px_30px_-10px_rgba(107,58,46,0.45)]"
+                  className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-ink shadow-[0_12px_30px_-10px_rgba(68,58,53,0.45)]"
                 >
                   <Plus className="h-7 w-7" strokeWidth={1.8} />
                 </motion.button>
               </div>
-              <span className="w-[64px] text-right text-sm font-semibold text-ink/80">{custom} ml</span>
+              <span className="w-[64px] text-right text-sm font-medium text-ink">{custom} ml</span>
             </div>
           </div>
         </WaterWave>
       </div>
 
       <div>
-        <p className="mb-2 px-1 text-[13px] font-medium text-muted">Snel toevoegen</p>
+        <h2 className="mb-2.5 px-0.5 font-display text-[24px] leading-tight text-ink">Snel toevoegen</h2>
         <div className="grid grid-cols-2 gap-3">
           {WATER_QUICK_ADD.map((q) => (
             <button
@@ -151,7 +151,7 @@ export function WaterTracker({ total, goal = WATER_GOAL_ML, variant = "full", bo
           <label htmlFor="water-custom" className="text-sm font-medium text-text">
             Eigen hoeveelheid
           </label>
-          <span className="text-sm font-semibold text-ink">{custom} ml</span>
+          <span className="text-sm font-medium text-ink">{custom} ml</span>
         </div>
         <input
           id="water-custom"

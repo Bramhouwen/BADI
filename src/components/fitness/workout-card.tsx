@@ -22,9 +22,9 @@ export function WorkoutCard({ template, planName, className }: { template: Templ
       )}
       <span className="absolute inset-0 bg-gradient-to-t from-[#232323]/85 via-[#232323]/25 to-transparent" />
       <span className="absolute inset-x-0 bottom-0 block p-3.5">
-        {planName ? <span className="block truncate text-[10px] font-medium uppercase tracking-[0.18em] text-paper/70">{planName}</span> : null}
+        {planName ? <span className="block truncate text-[12.5px] text-paper/70">{planName}</span> : null}
         <span className="mt-0.5 block font-display text-[20px] leading-[1.1] text-paper">{template.name}</span>
-        <span className="mt-1 block truncate text-[11.5px] text-paper/85">
+        <span className="mt-1 block truncate text-[12px] text-paper/85">
           {template.activity_type === "strength" ? `${sum.exercises} ${sum.exercises === 1 ? "oefening" : "oefeningen"}${sum.minutes > 0 ? ` · ± ${sum.minutes} min` : ""}` : meta.label}
         </span>
       </span>

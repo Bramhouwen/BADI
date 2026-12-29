@@ -278,3 +278,28 @@ main:has(.chat-thread) {
   animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
   animation-fill-mode: forwards;
 }
+
+/* Full-bleed photo openers: the photo replaces the app header and runs under the status bar. */
+body:has([data-hero]) [data-app-header] {
+  display: none;
+}
+/* Shade that keeps the top row and the title readable on any photo, light skies included. */
+.hero-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(50, 43, 39, 0.62) 0%,
+    rgba(50, 43, 39, 0.24) 30%,
+    rgba(50, 43, 39, 0.36) 50%,
+    rgba(50, 43, 39, 0.6) 66%,
+    rgba(50, 43, 39, 0.72) 78%,
+    rgba(50, 43, 39, 0.86) 100%
+  );
+}
+/* The installed app has white status bar text; once the photo has scrolled away it needs a dark strip. */
+.status-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 31;
+  height: var(--sat);
+  background: #443a35;
+}

@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
 /** Small label on a generated photo. */
 export function AiBadge({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-0.5 backdrop-blur", className)}>
+    <span className={cn("inline-flex items-center gap-1 rounded-full frost px-2 py-0.5", className)}>
       <Sparkles className="h-3 w-3 text-white" strokeWidth={2} aria-hidden />
-      <span className="text-[10px] font-semibold uppercase tracking-wider text-white">AI-foto</span>
+      <span className="text-[12px] text-paper">AI-foto</span>
     </span>
   );
 }

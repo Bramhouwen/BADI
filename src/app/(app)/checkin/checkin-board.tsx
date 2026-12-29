@@ -148,7 +148,7 @@ export function CheckinBoard(props: Props) {
       ) : null}
 
       <section className="espresso flex items-center gap-4 rounded-[26px] p-4" aria-label="Je dag">
-        <Ring value={score.done / score.total} size={72} stroke={6} color="#a9b98f" track="rgba(255,255,255,0.15)">
+        <Ring value={score.done / score.total} size={72} stroke={6} color="#e4ddcc" track="rgba(255,255,255,0.15)">
           <span className="font-display text-[20px] leading-none">
             {score.done}
             <span className="text-[13px] opacity-70">/{score.total}</span>
@@ -161,7 +161,7 @@ export function CheckinBoard(props: Props) {
         <div className="text-center">
           <Flame className="mx-auto h-5 w-5 opacity-80" strokeWidth={1.6} />
           <p className="font-display text-[18px] leading-none">{streak}</p>
-          <p className="text-[10px] uppercase tracking-wider opacity-70">streak</p>
+          <p className="mt-0.5 text-[12px] opacity-80">streak</p>
         </div>
       </section>
 
@@ -187,17 +187,17 @@ export function CheckinBoard(props: Props) {
                       {done ? <Check className="h-5 w-5" strokeWidth={2.2} /> : <Icon className="h-5 w-5" strokeWidth={1.6} />}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[14.5px] font-medium text-text">{key === "alcohol" && joker ? "Joker 🃏" : m.label}</span>
-                      <span className="block truncate text-[11.5px] text-muted">{hint}</span>
+                      <span className="block text-[14.5px] font-medium text-text">{key === "alcohol" && joker ? "Joker" : m.label}</span>
+                      <span className="block truncate text-[12px] text-muted">{hint}</span>
                     </span>
                   </button>
                   {key === "hydration" ? (
-                    <Link href="/water" className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink shadow-sm">
+                    <Link href="/water" className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-ink shadow-sm">
                       Water
                     </Link>
                   ) : null}
                   {key === "alcohol" && !joker && jokersLeft > 0 && !current.includes("alcohol") ? (
-                    <button type="button" onClick={() => setConfirmJoker(true)} className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink shadow-sm">
+                    <button type="button" onClick={() => setConfirmJoker(true)} className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-ink shadow-sm">
                       Joker
                     </button>
                   ) : null}
@@ -221,7 +221,7 @@ export function CheckinBoard(props: Props) {
             );
           })}
         </ul>
-        <p className="mt-2 px-0.5 text-[11.5px] text-muted">
+        <p className="mt-2 px-0.5 text-[12px] text-muted">
           Jokers: {jokers.length} van {maxJokers} ingezet.
         </p>
       </section>
@@ -255,7 +255,7 @@ export function CheckinBoard(props: Props) {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[14.5px] font-medium text-text">{meta(kind).label}</span>
-                    <span className="block text-[11.5px] text-muted">{via === "workout" ? "Vastgelegd in Fitness" : done ? "Afgevinkt" : isPlanned ? "Gepland" : "Niet gepland"}</span>
+                    <span className="block text-[12px] text-muted">{via === "workout" ? "Vastgelegd in Fitness" : done ? "Afgevinkt" : isPlanned ? "Gepland" : "Niet gepland"}</span>
                   </span>
                 </button>
                 {!done ? (
@@ -267,7 +267,7 @@ export function CheckinBoard(props: Props) {
             );
           })}
         </ul>
-        <p className="mt-2 px-0.5 text-[11.5px] leading-snug text-muted">
+        <p className="mt-2 px-0.5 text-[12px] leading-snug text-muted">
           Getraind met een andere app? Afvinken telt mee voor je weekdoel. Tijd en afstand bewaren kan in{" "}
           <Link href="/fitness/start" className="inline-flex items-center font-medium text-ink underline-offset-2 hover:underline">
             Fitness <ChevronRight className="h-3 w-3" strokeWidth={1.8} />
@@ -301,10 +301,10 @@ export function CheckinBoard(props: Props) {
                   </div>
                   <div className="mt-1.5 flex gap-1" aria-hidden>
                     {Array.from({ length: WEEKLY_TARGETS[kind] }).map((_, i) => (
-                      <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < t.done ? "bg-sage" : i < t.planned ? "bg-sage/35" : "bg-ink/10")} />
+                      <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < t.done ? "bg-sage" : i < t.planned ? "bg-sage/35" : "bg-tile-2")} />
                     ))}
                   </div>
-                  <p className="mt-1 text-[11px] text-muted">{t.planned} gepland</p>
+                  <p className="mt-1 text-[12px] text-muted">{t.planned} gepland</p>
                 </div>
               );
             })}
@@ -317,8 +317,8 @@ export function CheckinBoard(props: Props) {
               const outside = d.date < challengeStart || d.date > challengeEnd;
               return (
                 <li key={d.date} className={cn("flex flex-col items-center gap-1", outside && "opacity-40")}>
-                  <span className={cn("text-[10px] font-medium uppercase tracking-wide", d.date === today ? "text-ink" : "text-muted")}>{weekdayShortNl(d.date)}</span>
-                  <span className={cn("text-[11px] tabular-nums", d.date === today ? "font-semibold text-ink" : "text-muted")}>{Number(d.date.slice(-2))}</span>
+                  <span className={cn("text-[12.5px]", d.date === today ? "text-ink" : "text-muted")}>{weekdayShortNl(d.date)}</span>
+                  <span className={cn("text-[12px] tabular-nums", d.date === today ? "font-semibold text-ink" : "text-muted")}>{Number(d.date.slice(-2))}</span>
                   {TRAINING_KINDS.map((kind) => {
                     const done = d.done.includes(kind);
                     const isPlanned = d.planned.includes(kind);
@@ -331,7 +331,7 @@ export function CheckinBoard(props: Props) {
                         aria-pressed={isPlanned}
                         aria-label={`${TRAINING_LABEL[kind]} ${formatDateNl(d.date, { weekday: "long", day: "numeric", month: "long" })}${done ? ", gedaan" : isPlanned ? ", gepland" : ""}`}
                         className={cn(
-                          "flex h-8 w-full items-center justify-center rounded-[10px] text-[11px] font-semibold transition",
+                          "flex h-8 w-full items-center justify-center rounded-[10px] text-[12px] font-semibold transition",
                           done ? "bg-sage text-white" : isPlanned ? "border border-sage bg-sage/15 text-ink" : "border border-dashed border-ink/15 text-muted/70",
                           past && !done && !isPlanned && "border-transparent",
                         )}
@@ -340,12 +340,12 @@ export function CheckinBoard(props: Props) {
                       </button>
                     );
                   })}
-                  {d.joker ? <span className="text-[11px]" aria-label="Joker">🃏</span> : null}
+                  {d.joker ? <span className="text-[12px]" aria-label="Joker">🃏</span> : null}
                 </li>
               );
             })}
           </ol>
-          <p className="text-[11px] leading-snug text-muted">Tik op R (hardlopen) of K (kracht) om te plannen. Vandaag en gisteren tik je een geplande training nog een keer om hem af te vinken. Groen gevuld is gedaan.</p>
+          <p className="text-[12px] leading-snug text-muted">Tik op R (hardlopen) of K (kracht) om te plannen. Vandaag en gisteren tik je een geplande training nog een keer om hem af te vinken. Donker gevuld is gedaan.</p>
         </div>
       </section>
     </div>

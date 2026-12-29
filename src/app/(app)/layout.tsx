@@ -10,6 +10,7 @@ import { CelebrationsJoin } from "@/components/sprite/celebrations-join";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh flex-col">
+      <div className="status-strip" aria-hidden />
       <HideOnChat>
         <AppHeader />
       </HideOnChat>

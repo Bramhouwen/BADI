@@ -17,11 +17,12 @@ import { OnlineLine } from "@/components/ui/online-line";
 import { createClient } from "@/lib/supabase/server";
 import { WEEKLY_STEPS_GOAL, stepsByDay, weekScore } from "@/lib/checkin-plan";
 import { loadBonusItems } from "@/lib/bonus";
+import { HeroButton, PhotoHero } from "@/components/ui/photo-hero";
 import { Page, PageTitle } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { SectionTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { IconBadge } from "@/components/ui/icon-badge";
+import { ActivityThumb } from "@/components/fitness/activity-thumb";
 import { ActivityGrid } from "./activity-grid";
 import { ComplimentButton } from "./compliment-button";
 
@@ -31,18 +32,18 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function Tile({ value, label, unit }: { value: string | number; label: string; unit?: string }) {
   return (
-    <div className="glass rounded-[18px] px-3.5 py-3">
-      <p className="font-display text-[24px] leading-none text-text">
+    <div className="glass rounded-[22px] px-3.5 py-3">
+      <p className="font-display text-[28px] leading-none text-ink">
         {value}
         {unit ? <span className="font-sans text-[12px] text-muted"> {unit}</span> : null}
       </p>
-      <p className="mt-1 text-[11px] text-muted">{label}</p>
+      <p className="mt-1.5 text-[12.5px] leading-snug text-muted">{label}</p>
     </div>
   );
 }
 
 function Tiles({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-2 gap-2.5">{children}</div>;
+  return <div className="grid grid-cols-2 gap-2.5 [&>*:last-child:nth-child(odd)]:col-span-2">{children}</div>;
 }
 
 async function Content({ params }: { params: Promise<{ userId: string }> }) {
@@ -102,30 +103,53 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
   const records = stats.records;
   const hasRecords = Boolean(records && (records.longest_run_meters || records.fastest_5k_seconds || records.strength.length));
 
+  const joined = formatDateNl(member.joined_at.slice(0, 10), { day: "numeric", month: "short" });
+  const statusText = status ?? (isMe ? "Nog geen activiteit" : "Nog geen gedeelde activiteit");
+
   return (
     <Page className="space-y-6">
-      <PageTitle
-        title={isMe ? "Mijn profiel" : name}
-        back="/squad"
-        action={
-          isMe ? (
-            <Link href="/profile#zichtbaarheid" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-sm hover:bg-blush" aria-label="Mijn Squad zichtbaarheid">
-              <Settings2 className="h-[18px] w-[18px]" strokeWidth={1.6} />
-            </Link>
-          ) : undefined
-        }
-      />
+      {avatar ? (
+        <PhotoHero
+          src={avatar}
+          unoptimized
+          position="50% 30%"
+          height={420}
+          back="/squad"
+          title={isMe ? "Mijn profiel" : name}
+          subtitle={
+            <>
+              {member.role === "admin" ? "Beheerder · " : ""}
+              Lid sinds {joined} · {statusText}
+            </>
+          }
+          actions={
+            isMe ? (
+              <HeroButton href="/profile#zichtbaarheid" label="Zichtbaarheid">
+                <Settings2 className="h-[18px] w-[18px]" strokeWidth={1.6} />
+              </HeroButton>
+            ) : undefined
+          }
+        />
+      ) : (
+        <PageTitle
+          title={isMe ? "Mijn profiel" : name}
+          back="/squad"
+          subtitle={`Lid sinds ${joined}`}
+          action={
+            isMe ? (
+              <Link href="/profile#zichtbaarheid" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e4ddcc] bg-white text-ink hover:bg-blush" aria-label="Zichtbaarheid">
+                <Settings2 className="h-[18px] w-[18px]" strokeWidth={1.6} />
+              </Link>
+            ) : undefined
+          }
+        />
+      )}
 
-      <section className="glass flex items-center gap-4 rounded-[22px] p-4" aria-label="Lid">
-        <MemberAvatar userId={userId} name={member.profile.display_name} src={avatar} size={68} progress={week?.fraction ?? null} />
+      <section className="glass flex items-center gap-4 rounded-[24px] p-4" aria-label="Deze week">
+        <MemberAvatar userId={userId} name={member.profile.display_name} src={avatar} size={58} progress={week?.fraction ?? null} />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-[22px] leading-tight text-text">{member.profile.display_name}</p>
-          <p className="mt-0.5 text-[12px] text-muted">
-            {member.role === "admin" ? "Beheerder · " : ""}
-            Lid sinds {formatDateNl(member.joined_at.slice(0, 10), { day: "numeric", month: "short" })}
-          </p>
-          <p className="mt-1 text-[12.5px] text-ink/80">{status ?? (isMe ? "Nog geen activiteit" : "Nog geen gedeelde activiteit")}</p>
-          <OnlineLine userId={userId} week={week ? `${week.earned} van ${week.total} weekpunten${week.bonus ? ` + ${week.bonus} bonus` : ""}` : null} />
+          <p className="font-display text-[22px] leading-tight text-ink">{week ? `${Math.round(week.fraction * 100)}% van de week` : statusText}</p>
+          <OnlineLine userId={userId} week={week ? `${week.earned} van ${week.total} punten${week.bonus ? ` + ${week.bonus} bonus` : ""}` : null} />
         </div>
       </section>
 
@@ -144,7 +168,7 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
           <span>
             Dit is je volledige overzicht. Squadleden zien alleen wat je deelt via{" "}
             <Link href="/profile#zichtbaarheid" className="font-medium text-ink underline underline-offset-2">
-              Mijn Squad zichtbaarheid
+              Zichtbaarheid
             </Link>
             .
           </span>
@@ -167,8 +191,8 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
             {stats.activeDays ? <Tile value={stats.activeDays.total} label="actieve dagen totaal" /> : null}
           </Tiles>
           {hasRecords && records ? (
-            <div className="glass mt-2.5 rounded-[18px] px-4 py-3">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Persoonlijke records</p>
+            <div className="glass mt-2.5 rounded-[22px] px-4 py-3">
+              <p className="text-[13px] text-muted">Persoonlijke records</p>
               <ul className="mt-2 divide-y divide-ink/[0.06] text-[13px]">
                 {records.fastest_5k_seconds ? (
                   <li className="flex items-center justify-between py-1.5">
@@ -229,8 +253,8 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
       {showHabits ? (
         <section>
           <SectionTitle>Eigen gewoontes</SectionTitle>
-          <div className="glass rounded-[18px] px-4 py-3">
-            <div className="grid grid-cols-[1fr_repeat(7,18px)] items-center gap-x-1.5 text-[10px] font-medium uppercase text-muted">
+          <div className="glass rounded-[22px] px-4 py-3">
+            <div className="grid grid-cols-[1fr_repeat(7,18px)] items-center gap-x-1.5 text-[12px] text-muted">
               <span>Deze week</span>
               {Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)).map((d) => (
                 <span key={d} className={d === today ? "text-center text-ink" : "text-center"}>
@@ -246,7 +270,7 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
                     {h.name}
                   </span>
                   {habitWeek(h.dates, weekStart).map((on, i) => (
-                    <span key={i} className={on ? "mx-auto h-3.5 w-3.5 rounded-full bg-sage" : "mx-auto h-3.5 w-3.5 rounded-full bg-ink/10"} aria-label={on ? "afgevinkt" : "niet afgevinkt"} />
+                    <span key={i} className={on ? "mx-auto h-3.5 w-3.5 rounded-full bg-sage" : "mx-auto h-3.5 w-3.5 rounded-full bg-tile-2"} aria-label={on ? "afgevinkt" : "niet afgevinkt"} />
                   ))}
                 </li>
               ))}
@@ -259,7 +283,7 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
         <section>
           <SectionTitle>Recente trainingen</SectionTitle>
           {stats.recent.length === 0 ? (
-            <p className="glass rounded-[18px] px-4 py-3.5 text-[13px] text-muted">Nog geen trainingen vastgelegd.</p>
+            <p className="glass rounded-[22px] px-4 py-3.5 text-[13px] text-muted">Nog geen trainingen vastgelegd.</p>
           ) : (
             <ul className="space-y-2">
               {stats.recent.map((s, i) => {
@@ -268,11 +292,11 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
                 if (s.duration_seconds) parts.push(formatDuration(s.duration_seconds));
                 if (s.distance_meters) parts.push(formatDistance(s.distance_meters));
                 return (
-                  <li key={`${s.workout_date}-${i}`} className="glass flex items-center gap-3 rounded-[18px] py-2.5 pl-2.5 pr-4">
-                    <IconBadge icon={meta.icon} size="md" />
+                  <li key={`${s.workout_date}-${i}`} className="glass flex items-center gap-3 rounded-[22px] py-2 pl-2 pr-4">
+                    <ActivityThumb type={s.activity_type} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px] font-medium text-text">{meta.label}</span>
-                      <span className="block text-[11.5px] text-muted">{formatDateNl(s.workout_date, { weekday: "short", day: "numeric", month: "short" })}</span>
+                      <span className="block text-[12px] text-muted">{formatDateNl(s.workout_date, { weekday: "short", day: "numeric", month: "short" })}</span>
                     </span>
                     {parts.length ? <span className="shrink-0 text-[12.5px] tabular-nums text-ink/80">{parts.join(" · ")}</span> : null}
                   </li>
@@ -286,8 +310,8 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
       {mine && rows.length > 0 ? (
         <section>
           <SectionTitle>Naast elkaar</SectionTitle>
-          <div className="glass rounded-[18px] px-4 py-3">
-            <div className="grid grid-cols-[1fr_auto_auto] gap-x-4 text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+          <div className="glass rounded-[22px] px-4 py-3">
+            <div className="grid grid-cols-[1fr_auto_auto] gap-x-4 text-[13px] text-muted">
               <span />
               <span className="text-right">Jij</span>
               <span className="text-right">{name}</span>
@@ -301,13 +325,13 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-[11px] text-muted">Alleen wat {name} deelt. Geen ranking.</p>
+            <p className="mt-2 text-[12px] text-muted">Alleen wat {name} deelt. Geen ranking.</p>
           </div>
         </section>
       ) : null}
 
       {!isMe && sharesAnything ? (
-        <p className="px-0.5 text-center text-[11px] text-muted">{name} bepaalt zelf welke statistieken zichtbaar zijn.</p>
+        <p className="px-0.5 text-center text-[12px] text-muted">{name} bepaalt zelf welke statistieken zichtbaar zijn.</p>
       ) : null}
     </Page>
   );
@@ -315,7 +339,7 @@ async function Content({ params }: { params: Promise<{ userId: string }> }) {
 
 export default function MemberPage({ params }: { params: Promise<{ userId: string }> }) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content params={params} />
     </Suspense>
   );

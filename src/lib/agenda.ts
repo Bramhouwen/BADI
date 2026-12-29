@@ -46,7 +46,7 @@ export function planTitle(plan: Pick<ActivityPlan, "title" | "activity_type">): 
 /** Photo for a plan card: the tile photo of its kind of movement. */
 export function planPhoto(activityType: string): { src: string; position?: string } {
   const tile = PLAN_TYPES.find((t) => t.key === activityType);
-  return tile ? { src: tile.photo, position: tile.position } : { src: "/photos/beweging/kracht.jpg" };
+  return tile ? { src: tile.photo, position: tile.position } : { src: "/photos/leven/beweging/kracht.jpg" };
 }
 
 /** Plans sorted by day, then time (plans without a time last on their day). */

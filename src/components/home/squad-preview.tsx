@@ -20,7 +20,7 @@ export interface SquadPreviewMember {
 }
 
 function statusLabel(m: SquadPreviewMember, today: string): string {
-  if (m.checkedInToday) return "Vandaag ingecheckt";
+  if (m.checkedInToday) return "Vandaag actief";
   if (!m.lastDate) return "Net begonnen";
   const d = diffDays(m.lastDate, today);
   if (d === 1) return "Gisteren actief";
@@ -38,11 +38,11 @@ export function SquadPreview({ members, today }: { members: SquadPreviewMember[]
             {m.isMe ? <span className="font-normal text-muted"> (jij)</span> : null}
           </p>
           <p className="mt-0.5 flex items-center gap-1 text-[12px] text-ink">
-            <Flame size={13} strokeWidth={1.6} className="text-warm" /> {m.streak} {m.streak === 1 ? "dag" : "dagen"}
+            <Flame size={13} strokeWidth={1.6} className="text-ink" /> {m.streak} {m.streak === 1 ? "dag" : "dagen"}
           </p>
-          <p className="mt-1 truncate text-[11px] text-muted">{statusLabel(m, today)}</p>
+          <p className="mt-1 truncate text-[12px] text-muted">{statusLabel(m, today)}</p>
           {m.superBadi ? <SuperBadiBanner className="mt-1.5" /> : null}
-          {isMilestone(m.streak) ? <p className="mt-1 text-[11px] font-medium text-sage">Mijlpaal: {m.streak} op rij</p> : null}
+          {isMilestone(m.streak) ? <p className="mt-1 text-[12px] font-medium text-sage">Mijlpaal: {m.streak} op rij</p> : null}
         </li>
       ))}
     </ul>

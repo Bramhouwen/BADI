@@ -9,7 +9,7 @@ import { weekStartOf } from "@/lib/checkin-plan";
 import { MAX_ALCOHOL_EXCEPTIONS, type ActivityKey } from "@/lib/constants";
 import { Page, PageTitle } from "@/components/ui/page";
 import { PhotoHero } from "@/components/ui/photo-hero";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import type { Habit } from "@/lib/habits";
@@ -81,7 +81,7 @@ async function Content() {
 
   return (
     <Page className="space-y-5">
-      <PhotoHero src="/photos/checkin.jpg" position="50% 58%" eyebrow="Check-in · je dagelijkse punten" title="Today I showed up" height={240} />
+      <PhotoHero src="/photos/leven/checkin.jpg" position="50% 58%" eyebrow="Check-in · je dagelijkse punten" title="Today I showed up" height={330} />
       <CheckinBoard
         today={today}
         dates={dates}
@@ -106,7 +106,7 @@ async function Content() {
 
 export default function CheckinPage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content />
     </Suspense>
   );

@@ -113,7 +113,7 @@ export function ChatAttach({ open, onClose, challengeId, me, members, recipes, p
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-medium text-text">{busy ? "Uploaden…" : "Foto of bestand"}</span>
-                <span className="block text-[11.5px] text-muted">Een foto uit je galerij of camera, of een PDF.</span>
+                <span className="block text-[12px] text-muted">Een foto uit je galerij of camera, of een PDF.</span>
               </span>
             </button>
           </li>
@@ -125,7 +125,7 @@ export function ChatAttach({ open, onClose, challengeId, me, members, recipes, p
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[14px] font-medium text-text">{o.title}</span>
-                  <span className="block text-[11.5px] text-muted">{o.body}</span>
+                  <span className="block text-[12px] text-muted">{o.body}</span>
                 </span>
               </button>
             </li>

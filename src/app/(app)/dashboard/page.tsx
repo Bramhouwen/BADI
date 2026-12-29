@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronRight } from "lucide-react";
 import { requireContext } from "@/lib/data";
@@ -13,8 +14,9 @@ import { formatDistance, formatDuration, formatKg, runningProgress, strengthReco
 import { loadSessions, loadStrengthHistory } from "@/lib/fitness/data";
 import { habitWeek } from "@/lib/habits";
 import { formatMl } from "@/lib/format";
+import { HeroTop } from "@/components/ui/photo-hero";
 import { Page } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { SectionTitle } from "@/components/ui/card";
 import { ActivityRings, Columns, Heatmap, Stat, StackedColumns, Trend } from "@/components/dashboard/charts";
 import { CHART } from "@/lib/chart-colors";
@@ -25,7 +27,7 @@ const short = (d: string) => formatDateNl(d, { day: "numeric", month: "short" })
 const dayShort = (d: string) => formatDateNl(d, { weekday: "short" }).replace(".", "").slice(0, 2);
 
 function Card({ children }: { children: React.ReactNode }) {
-  return <div className="glass rounded-[22px] p-4">{children}</div>;
+  return <div className="glass rounded-[24px] p-4">{children}</div>;
 }
 
 async function Content() {
@@ -85,33 +87,40 @@ async function Content() {
   const totalMinutes = Math.round(sessions.reduce((a, s) => a + (s.duration_seconds ?? 0), 0) / 60);
   const totalRunKm = Math.round(running.runs.reduce((a, r) => a + r.meters, 0) / 100) / 10;
 
+  // A long challenge does not fit on a phone: show 16 weeks around now.
+  const allWeeks = heatmap(ctx.challenge.start_date, ctx.challenge.end_date, today, points);
+  const nowWeek = Math.max(0, allWeeks.findIndex((col) => col.some((c) => c?.date === today)));
+  const heatFrom = Math.max(0, Math.min(nowWeek - 11, allWeeks.length - 16));
+  const heatWeeks = allWeeks.slice(heatFrom, heatFrom + 16);
+
   const habits = (habitRows ?? []) as { id: string; name: string; emoji: string | null }[];
   const habitLogs = (habitLogRows ?? []) as { habit_id: string; log_date: string }[];
 
   return (
     <Page className="space-y-5">
-      <div className="px-0.5">
-        <h1 className="font-display text-[27px] leading-[1.15]">Performance</h1>
-        <p className="mt-1 text-[13px] text-muted">
+      <section data-hero className="relative z-[35] -mx-5 -mt-0.5 overflow-hidden rounded-b-[44px] bg-ink text-paper" aria-label="Deze week">
+        <Image src="/photos/leven/performance.jpg" alt="" fill priority sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[50%_60%]" />
+        <span className="absolute inset-0 bg-[#322b27]/35" aria-hidden />
+        <span className="hero-shade absolute inset-0" aria-hidden />
+        <HeroTop back="/" />
+        <div className="relative px-5 pb-6" style={{ paddingTop: "calc(var(--sat) + 120px)" }}>
+        <h1 className="font-display text-[42px] leading-[1.02] text-paper">Performance</h1>
+        <p className="mt-1.5 text-[13px] text-paper/90">
           {phaseDay ? `Dag ${phaseDay} van ${challengeLengthDays(ctx.challenge)} · ` : ""}week van {short(start)}
         </p>
-      </div>
-
-      {/* Hero: this week's score */}
-      <section className="espresso rounded-[24px] p-5" aria-label="Deze week">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] opacity-70">Weekscore</p>
-        <p className="mt-1 font-sans text-[52px] font-semibold leading-none tabular-nums">
+        <p className="mt-6 text-[13px] text-paper/90">Weekscore</p>
+        <p className="font-display text-[64px] leading-none">
           {Math.round(thisWeek.fraction * 100)}
-          <span className="text-[22px] font-medium opacity-70">%</span>
+          <span className="text-[30px] text-paper/80">%</span>
         </p>
-        <p className="mt-1.5 text-[12.5px] opacity-80">
+        <p className="mt-1.5 text-[13px] text-paper/90">
           {thisWeek.earned} van {thisWeek.total} punten{thisWeek.bonus ? ` + ${thisWeek.bonus} bonus` : ""} · vorige week {Math.round(prevWeek.fraction * 100)}%
         </p>
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Bonus deze week">
           {BONUS_KINDS.filter((k) => k !== "challenge" || bonusThisWeek[k] > 0).map((k) => {
             const done = bonusThisWeek[k] > 0;
             return (
-              <li key={k} className={done ? "flex items-center gap-1 on-tile rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-medium" : "flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] opacity-75 ring-1 ring-white/30"}>
+              <li key={k} className={done ? "flex items-center gap-1 on-tile rounded-full bg-paper px-3 py-1 text-[12px] font-medium" : "flex items-center gap-1 frost rounded-full px-3 py-1 text-[12px] text-paper/90"}>
                 {done ? <Check className="h-3 w-3" strokeWidth={2.4} aria-hidden /> : null}
                 {BONUS_LABELS[k]} {done ? `+${bonusThisWeek[k] * BONUS_POINTS}` : BONUS_RULES[k]}
                 <span className="sr-only">{done ? "(behaald)" : "(nog niet)"}</span>
@@ -121,17 +130,18 @@ async function Content() {
         </ul>
         <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/15 pt-3.5 text-center">
           <div>
-            <p className="font-sans text-[20px] font-semibold tabular-nums">{streak.current}</p>
-            <p className="text-[10.5px] opacity-70">streak</p>
+            <p className="font-display text-[26px] leading-none">{streak.current}</p>
+            <p className="mt-1 text-[12px] text-paper/85">streak</p>
           </div>
           <div>
-            <p className="font-sans text-[20px] font-semibold tabular-nums">{streak.longest}</p>
-            <p className="text-[10.5px] opacity-70">langste streak</p>
+            <p className="font-display text-[26px] leading-none">{streak.longest}</p>
+            <p className="mt-1 text-[12px] text-paper/85">langste streak</p>
           </div>
           <div>
-            <p className="font-sans text-[20px] font-semibold tabular-nums">{consist.pct}%</p>
-            <p className="text-[10.5px] opacity-70">consistentie</p>
+            <p className="font-display text-[26px] leading-none">{consist.pct}%</p>
+            <p className="mt-1 text-[12px] text-paper/85">consistentie</p>
           </div>
+        </div>
         </div>
       </section>
 
@@ -140,9 +150,9 @@ async function Content() {
         <Card>
           <ActivityRings
             rings={[
-              { label: "Dagpunten", value: `${points.get(today) ?? 0} van ${DAILY_HABITS.length}`, fraction: (points.get(today) ?? 0) / DAILY_HABITS.length, color: CHART.green },
-              { label: "Water", value: `${(waterToday / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 1 })} van ${(WATER_GOAL_ML / 1000).toLocaleString("nl-NL")} l`, fraction: waterToday / WATER_GOAL_ML, color: CHART.blue },
-              { label: "Training deze week", value: `${targetDone} van ${targetTotal}`, fraction: targetDone / targetTotal, color: CHART.orange },
+              { label: "Dagpunten", value: `${points.get(today) ?? 0} van ${DAILY_HABITS.length}`, fraction: (points.get(today) ?? 0) / DAILY_HABITS.length, color: CHART.main },
+              { label: "Water", value: `${(waterToday / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 1 })} van ${(WATER_GOAL_ML / 1000).toLocaleString("nl-NL")} l`, fraction: waterToday / WATER_GOAL_ML, color: CHART.slate },
+              { label: "Training deze week", value: `${targetDone} van ${targetTotal}`, fraction: targetDone / targetTotal, color: CHART.clay },
             ]}
           />
         </Card>
@@ -176,9 +186,9 @@ async function Content() {
             <StackedColumns
               unit="trainingen"
               series={[
-                { key: "run", label: "Hardlopen", color: CHART.orange },
-                { key: "strength", label: "Kracht", color: CHART.blue },
-                { key: "other", label: "Overig", color: CHART.green },
+                { key: "run", label: "Hardlopen", color: CHART.clay },
+                { key: "strength", label: "Kracht", color: CHART.slate },
+                { key: "other", label: "Overig", color: CHART.olive },
               ]}
               data={weeks.map((w) => ({ key: w.start, label: short(w.start).split(" ")[0], values: { run: w.run, strength: w.strength, other: w.other } }))}
             />
@@ -191,17 +201,17 @@ async function Content() {
         <Card>
           <div className="mb-3 flex gap-6">
             <div>
-              <p className="text-[11.5px] text-muted">Gemiddeld per dag</p>
-              <p className="font-sans text-[20px] font-semibold tabular-nums text-text">{formatMl(waterAvg)}</p>
+              <p className="text-[12px] text-muted">Gemiddeld per dag</p>
+              <p className="mt-0.5 font-display text-[26px] leading-none text-ink">{formatMl(waterAvg)}</p>
             </div>
             <div>
-              <p className="text-[11.5px] text-muted">Dagen op doel</p>
-              <p className="font-sans text-[20px] font-semibold tabular-nums text-text">{daysOnWaterGoal(water)} van 14</p>
+              <p className="text-[12px] text-muted">Dagen op doel</p>
+              <p className="mt-0.5 font-display text-[26px] leading-none text-ink">{daysOnWaterGoal(water)} van 14</p>
             </div>
           </div>
           <Columns
             data={water.map((d) => ({ key: d.date, label: dayShort(d.date).charAt(0), value: d.ml, tip: `${short(d.date)}: ${formatMl(d.ml)}` }))}
-            color={CHART.blue}
+            color={CHART.slate}
             goal={WATER_GOAL_ML}
             goalLabel="doel 2,5 l"
             current={today}
@@ -213,8 +223,8 @@ async function Content() {
       <section aria-label="Kalender">
         <SectionTitle>Challengekalender</SectionTitle>
         <Card>
-          <Heatmap columns={heatmap(ctx.challenge.start_date, ctx.challenge.end_date, today, points)} today={today} />
-          <p className="mt-2 text-[11.5px] text-muted">
+          <Heatmap columns={heatWeeks} today={today} />
+          <p className="mt-2 text-[12px] text-muted">
             {consist.active} van {consist.days} dagen ingecheckt · jokers {jokers.length} van {MAX_ALCOHOL_EXCEPTIONS}
           </p>
         </Card>
@@ -228,19 +238,19 @@ async function Content() {
               {running.longestMeters > 0 ? (
                 <li className="flex items-center justify-between py-2">
                   <span className="text-[13px] text-muted">Langste run</span>
-                  <span className="text-[14px] font-semibold tabular-nums text-text">{formatDistance(running.longestMeters)}</span>
+                  <span className="font-display text-[20px] leading-tight text-ink">{formatDistance(running.longestMeters)}</span>
                 </li>
               ) : null}
               {running.fastest5kSeconds ? (
                 <li className="flex items-center justify-between py-2">
                   <span className="text-[13px] text-muted">Snelste 5 km</span>
-                  <span className="text-[14px] font-semibold tabular-nums text-text">{formatDuration(Math.round(running.fastest5kSeconds))}</span>
+                  <span className="font-display text-[20px] leading-tight text-ink">{formatDuration(Math.round(running.fastest5kSeconds))}</span>
                 </li>
               ) : null}
               {records.map((r) => (
                 <li key={r.exerciseId} className="flex items-center justify-between py-2">
                   <span className="truncate pr-3 text-[13px] text-muted">{r.name}</span>
-                  <span className="text-[14px] font-semibold tabular-nums text-text">{formatKg(r.maxWeightKg)}</span>
+                  <span className="font-display text-[20px] leading-tight text-ink">{formatKg(r.maxWeightKg)}</span>
                 </li>
               ))}
             </ul>
@@ -267,7 +277,7 @@ async function Content() {
                     </div>
                     <div className="flex gap-[2px]" aria-hidden>
                       {week.map((on, i) => (
-                        <span key={i} className="h-2 flex-1 rounded-full" style={{ background: on ? CHART.green : CHART.track }} />
+                        <span key={i} className="h-2 flex-1 rounded-full" style={{ background: on ? CHART.main : CHART.track }} />
                       ))}
                     </div>
                   </li>
@@ -283,7 +293,7 @@ async function Content() {
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content />
     </Suspense>
   );

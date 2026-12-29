@@ -142,10 +142,10 @@ export function PushSettings({ publicKey, initial }: { publicKey: string | null;
             <label className="flex cursor-pointer items-center gap-3 py-2.5">
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-medium text-text">{NOTIFICATION_LABELS[k].label}</span>
-                <span className="block text-[11.5px] text-muted">{NOTIFICATION_LABELS[k].hint}</span>
+                <span className="block text-[12px] text-muted">{NOTIFICATION_LABELS[k].hint}</span>
               </span>
               <input type="checkbox" className="peer sr-only" checked={settings[k]} onChange={() => toggle(k)} disabled={pending} />
-              <span aria-hidden className={cn("relative h-[26px] w-[44px] shrink-0 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-sage/60", settings[k] ? "bg-sage" : "bg-ink/15")}>
+              <span aria-hidden className={cn("relative h-[26px] w-[44px] shrink-0 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-sage/60", settings[k] ? "bg-sage" : "bg-tile-2")}>
                 <span className={cn("absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all", settings[k] ? "left-[21px]" : "left-[3px]")} />
               </span>
             </label>

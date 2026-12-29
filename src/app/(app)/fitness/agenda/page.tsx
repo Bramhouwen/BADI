@@ -8,8 +8,9 @@ import { signedUrlMap } from "@/lib/storage";
 import { formatDateNl, isValidDateKey, todayKey, weekdayShortNl } from "@/lib/dates";
 import { planPhoto, planTitle, shortTime, sortPlans, weekDays, type ActivityPlan, type PlanParticipant } from "@/lib/agenda";
 import { cn, firstName } from "@/lib/utils";
-import { ChipTabs, Page, PageTitle } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroButton, PhotoHero } from "@/components/ui/photo-hero";
+import { ChipTabs, Page } from "@/components/ui/page";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { SectionTitle } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { DeletePlanButton, JoinButton } from "@/components/agenda/plan-actions";
@@ -25,7 +26,7 @@ function People({ people, me, dark }: { people: Person[]; me: string; dark?: boo
     <span className={cn("flex min-w-0 items-center gap-1.5 text-[12px]", dark ? "text-paper/85" : "text-muted")}>
       <span className="flex shrink-0">
         {people.slice(0, 4).map((p, i) => (
-          <Avatar key={p.id} name={p.name} src={p.avatar} size="xs" className={cn("h-5 w-5 text-[8px] ring-[1.5px]", dark ? "ring-ink" : "ring-white", i > 0 && "-ml-1.5")} />
+          <Avatar key={p.id} name={p.name} src={p.avatar} size="xs" className={cn("h-5 w-5 text-[12px] ring-[1.5px]", dark ? "ring-ink" : "ring-white", i > 0 && "-ml-1.5")} />
         ))}
       </span>
       <span className="truncate">{label.charAt(0).toUpperCase() + label.slice(1)}</span>
@@ -68,16 +69,19 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
 
   return (
     <Page className="space-y-5">
-      <PageTitle
-        title="Beweging"
+      <PhotoHero
+        src="/photos/leven/agenda.jpg"
+        position="50% 88%"
+        height={300}
+        title="Agenda"
         subtitle={`${formatDateNl(days[0], { day: "numeric", month: "short" })} t/m ${formatDateNl(days[6], { day: "numeric", month: "short" })}`}
-        action={
-          <Link href={`/fitness/plannen?dag=${day}`} aria-label="Beweging plannen" className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
-            <Plus className="h-5 w-5" strokeWidth={1.7} />
-          </Link>
+        actions={
+          <HeroButton href={`/fitness/plannen?dag=${day}`} label="Beweging plannen">
+            <Plus className="h-5 w-5" strokeWidth={1.6} />
+          </HeroButton>
         }
       />
-      <div className="-mt-2">
+      <div>
         <ChipTabs value="agenda" label="Beweging" options={[{ key: "ontdek", label: "Ontdek" }, { key: "agenda", label: "Agenda" }]} hrefFor={(v) => (v === "ontdek" ? "/fitness" : "/fitness/agenda")} />
       </div>
 
@@ -93,7 +97,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
                   aria-current={active ? "date" : undefined}
                   className={cn("flex flex-col items-center gap-1 rounded-[18px] py-2 transition", active ? "bg-ink text-paper" : "hover:bg-blush/60")}
                 >
-                  <span className={cn("text-[11px]", active ? "text-paper/80" : d === today ? "font-semibold text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
+                  <span className={cn("text-[12px]", active ? "text-paper/80" : d === today ? "font-semibold text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
                   <span className={cn("text-[16px] tabular-nums", active ? "text-paper" : "text-ink")}>{Number(d.slice(-2))}</span>
                   <span className="flex h-[5px] gap-0.5" aria-label={count > 0 ? `${count} gepland` : undefined}>
                     {Array.from({ length: Math.min(count, 3) }).map((_, i) => (
@@ -188,7 +192,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
 
 export default function AgendaPage({ searchParams }: PageProps<"/fitness/agenda">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

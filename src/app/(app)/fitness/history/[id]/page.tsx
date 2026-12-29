@@ -5,10 +5,11 @@ import { notFound, redirect } from "next/navigation";
 import { requireContext } from "@/lib/data";
 import { formatDateNl, formatDateTimeNl, isEditableDate, todayKey } from "@/lib/dates";
 import { activityByKey } from "@/lib/constants";
-import { activityMeta, formatDistance, formatDuration, formatKg, formatPace, formatSpeed, formatVolume, muscleLabel, paceSecPerKm, sessionVolumeKg, speedKmh, setLabel } from "@/lib/fitness";
+import { activityMeta, activityPhoto, formatDistance, formatDuration, formatKg, formatPace, formatSpeed, formatVolume, muscleLabel, paceSecPerKm, sessionVolumeKg, speedKmh, setLabel } from "@/lib/fitness";
 import { loadSessionDetail } from "@/lib/fitness/data";
-import { Page, PageTitle } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { PhotoHero } from "@/components/ui/photo-hero";
+import { Page } from "@/components/ui/page";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { SessionActions } from "@/components/fitness/session-actions";
@@ -18,9 +19,9 @@ export const metadata = { title: "Training" };
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="glass rounded-[16px] px-3 py-2.5">
-      <p className="font-display text-[20px] leading-none text-text">{value}</p>
-      <p className="mt-1 text-[10.5px] uppercase tracking-wide text-muted">{label}</p>
+    <div className="glass min-w-[calc(33.333%-7px)] flex-1 rounded-[20px] px-3 py-3">
+      <p className="text-[12.5px] text-muted">{label}</p>
+      <p className="mt-1 whitespace-nowrap font-display text-[clamp(18px,5.3vw,21px)] leading-none text-ink">{value}</p>
     </div>
   );
 }
@@ -38,14 +39,16 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
   const speed = s.activity_type === "cycle" ? speedKmh(s.distance_meters, s.duration_seconds) : null;
   const completedSets = s.exercises.reduce((n, e) => n + e.sets.filter((x) => x.completed).length, 0);
 
+  const photo = activityPhoto(s.activity_type);
+
   return (
     <Page className="space-y-4">
-      <PageTitle title={s.title} subtitle={`${meta.label} · ${formatDateNl(s.workout_date)}`} back="/fitness/history" />
+      <PhotoHero src={photo.src} position={photo.position} height={340} title={s.title} subtitle={`${meta.label} · ${formatDateNl(s.workout_date)}`} back="/fitness/history" />
 
       {done ? <CelebrateOnce kind="workout" id={id} /> : null}
       {done ? (
         <Card variant="dark" className="rounded-[22px] p-5">
-          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-paper/70">Training voltooid</p>
+          <p className="font-display text-[24px] leading-tight">Training voltooid</p>
           <p className="mt-1.5 text-[12.5px] text-paper/80">
             {isEditableDate(ctx.challenge, s.workout_date)
               ? `Telt mee in je check-in van ${s.workout_date === todayKey(new Date(), ctx.challenge.timezone) ? "vandaag" : "gisteren"}: ${meta.checkin.map((k) => activityByKey(k)?.label ?? k).join(" en ")}.`
@@ -57,7 +60,7 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
         </Card>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="flex flex-wrap gap-2.5">
         <Fact label="Duur" value={formatDuration(s.duration_seconds)} />
         {meta.kind === "cardio" ? <Fact label="Afstand" value={formatDistance(s.distance_meters)} /> : null}
         {pace ? <Fact label="Gem. tempo" value={formatPace(pace)} /> : null}
@@ -80,7 +83,7 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
                   <IconBadge icon={meta.icon} size="sm" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[14px] font-medium text-text">{e.name}</p>
-                    <p className="text-[11px] text-muted">{muscleLabel(e.muscle_group)}</p>
+                    <p className="text-[12px] text-muted">{muscleLabel(e.muscle_group)}</p>
                   </div>
                 </div>
                 <ul className="mt-2 space-y-1">
@@ -103,12 +106,12 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
 
       {s.notes ? (
         <Card>
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted">Opmerkingen</p>
+          <p className="text-[13px] text-muted">Opmerkingen</p>
           <p className="mt-1 text-[14px] leading-relaxed text-text">{s.notes}</p>
         </Card>
       ) : null}
 
-      <p className="text-[11.5px] text-muted">
+      <p className="text-[12px] text-muted">
         Vastgelegd op {formatDateTimeNl(s.completed_at ?? s.created_at, ctx.challenge.timezone)}
         {s.started_at ? ` · gestart ${formatDateTimeNl(s.started_at, ctx.challenge.timezone)}` : ""}
       </p>
@@ -120,7 +123,7 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
 
 export default function SessionPage({ params, searchParams }: PageProps<"/fitness/history/[id]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content params={params} searchParams={searchParams} />
     </Suspense>
   );

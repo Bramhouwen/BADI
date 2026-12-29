@@ -18,7 +18,7 @@ export default function PrinciplesPage() {
             <Card className="flex gap-4">
               <IconBadge icon={ICONS[i] ?? Salad} size="lg" />
               <div>
-                <p className="text-[11px] font-medium tracking-[0.18em] text-muted">PRINCIPE {i + 1}</p>
+                <p className="text-[13px] text-muted">Principe {i + 1}</p>
                 <h2 className="font-display text-[19px] text-text">{p.title}</h2>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{p.body}</p>
               </div>

@@ -35,7 +35,7 @@ async function HeaderStatus() {
         aria-label={unread > 0 ? `${unread} nieuwe meldingen` : "Meldingen"}
       >
         <Bell className="h-[18px] w-[18px]" strokeWidth={1.6} />
-        {unread > 0 ? <span className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-danger ring-2 ring-white" aria-hidden /> : null}
+        {unread > 0 ? <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-danger ring-2 ring-white" aria-hidden /> : null}
       </Link>
       <Link href="/profile" aria-label="Profiel" className="rounded-full ring-2 ring-white">
         <Avatar name={ctx.profile.display_name} src={avatar} size="md" className="h-9 w-9 text-xs" />
@@ -46,12 +46,12 @@ async function HeaderStatus() {
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-30 bg-[#f8f4ee]/90 backdrop-blur-md" style={{ paddingTop: "var(--sat)" }}>
+    <header data-app-header className="sticky top-0 z-30 bg-[#f8f4ee]/90 backdrop-blur-md" style={{ paddingTop: "var(--sat)" }}>
       <div className="mx-auto flex h-[60px] max-w-lg items-center justify-between px-5">
         <Link href="/" className="flex items-center gap-2.5" aria-label="BADI home">
           <Wordmark size={26} />
           {isDemo() ? (
-            <span className="soft rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider" title="Demo-modus: voorbeelddata, geen Supabase">
+            <span className="soft rounded-full px-2 py-0.5 text-[12px] font-bold tracking-wider" title="Demo-modus: voorbeelddata, geen Supabase">
               DEMO
             </span>
           ) : null}

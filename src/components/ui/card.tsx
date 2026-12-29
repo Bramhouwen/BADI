@@ -23,9 +23,9 @@ export function Card({
 
 export function SectionTitle({ children, action, className }: { children: React.ReactNode; action?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("mb-2.5 flex items-end justify-between px-0.5", className)}>
+    <div className={cn("mb-2.5 flex items-end justify-between gap-4 px-0.5", className)}>
       <h2 className="font-display text-[24px] leading-tight text-ink">{children}</h2>
-      {action}
+      {action ? <div className="shrink-0 whitespace-nowrap pb-0.5">{action}</div> : null}
     </div>
   );
 }
@@ -39,5 +39,5 @@ export function Badge({ children, tone = "ink", className }: { children: React.R
     gold: "bg-gold/30 text-ink",
     success: "bg-sage/30 text-ink",
   };
-  return <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium", tones[tone], className)}>{children}</span>;
+  return <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-medium", tones[tone], className)}>{children}</span>;
 }

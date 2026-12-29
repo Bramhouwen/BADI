@@ -146,7 +146,7 @@ export function ExercisePicker({
               <li key={e.id} className="glass flex items-center gap-2 rounded-[16px] py-2 pl-3.5 pr-2">
                 <button type="button" onClick={() => { onPick(e); onClose(); }} className="min-w-0 flex-1 text-left">
                   <span className="block truncate text-[14px] font-medium text-text">{e.name}</span>
-                  <span className="block text-[11px] text-muted">
+                  <span className="block text-[12px] text-muted">
                     {muscleLabel(e.muscle_group)}
                     {e.measure === "time" ? " · op tijd" : ""}
                     {e.is_custom ? " · eigen oefening" : ""}

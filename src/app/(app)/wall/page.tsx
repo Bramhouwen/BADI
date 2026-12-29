@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireContext } from "@/lib/data";
-import { Page, PageTitle } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { PhotoHero } from "@/components/ui/photo-hero";
+import { Page } from "@/components/ui/page";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { Fab } from "@/components/app/fab";
@@ -21,7 +22,7 @@ async function Content() {
     <Page>
       <RealtimeRefresher channel={`wall:${ctx.challenge.id}`} tables={["wall_posts", "post_reactions"]} />
       <PostedToast />
-      <PageTitle title="The Wall" subtitle="Alleen zichtbaar voor de squad." />
+      <PhotoHero src="/photos/leven/wall.jpg" position="50% 60%" height={320} title="The Wall" subtitle="Alleen zichtbaar voor de squad." back="/squad" className="mb-5" />
       {posts.length === 0 ? (
         <EmptyState
           icon={Camera}
@@ -47,7 +48,7 @@ async function Content() {
 
 export default function WallPage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content />
     </Suspense>
   );

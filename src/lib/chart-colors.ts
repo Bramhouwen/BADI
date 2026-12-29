@@ -1,12 +1,16 @@
 /**
- * Dashboard chart colours, validated for colour vision deficiency on the card
- * surface (#ffffff): green, blue and orange; green and orange are never
- * neighbours, and every chart also has labels or a legend.
+ * Chart colours in the lifestyle palette. A single series is umber. Clay,
+ * slate blue and olive tell activities apart; checked for colour vision
+ * deficiency on white, and every chart with them also has a legend or labels.
  */
 export const CHART = {
-  green: "#5e9a4c",
-  blue: "#3f7fb5",
-  orange: "#c4622d",
-  grid: "rgba(35,35,35,0.10)",
-  track: "rgba(35,35,35,0.08)",
+  main: "#443a35",
+  soft: "#c5b49d",
+  /** Light to dark, for the calendar. */
+  steps: ["#efe9df", "#ddd0ba", "#c5b49d", "#a08d76", "#74645a", "#443a35"],
+  clay: "#b3623f",
+  slate: "#4a7c96",
+  olive: "#8a8f3f",
+  grid: "rgba(68,58,53,0.12)",
+  track: "#efe9df",
 } as const;

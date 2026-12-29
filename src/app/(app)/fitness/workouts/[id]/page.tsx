@@ -8,7 +8,7 @@ import { MOVE_TILES, activityMeta, muscleLabel, targetLabel, templateSummary } f
 import { loadTemplate } from "@/lib/fitness/data";
 import { coverFor } from "@/lib/exercise-video";
 import { Page } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { SectionTitle } from "@/components/ui/card";
 import { ExerciseVideo } from "@/components/fitness/exercise-video";
 import { StartChoice } from "@/components/fitness/session-actions";
@@ -40,16 +40,16 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <Page className="space-y-5">
-      <section className="relative overflow-hidden rounded-[30px] bg-ink" aria-label={template.name}>
+      <section data-hero className="relative z-[35] -mx-5 -mt-0.5 overflow-hidden rounded-b-[44px] bg-ink" aria-label={template.name}>
         {cover ? (
-          <ExerciseVideo media={cover} label={`Uitvoering van ${cover.name}`} className="aspect-[4/5] w-full" />
+          <ExerciseVideo media={cover} label={`Uitvoering van ${cover.name}`} className="h-[calc(var(--sat)+480px)] w-full" />
         ) : (
-          <div className="relative aspect-[4/5] w-full">
-            <Image src={tile?.photo ?? "/photos/beweging/kracht.jpg"} alt="" fill priority sizes="(max-width: 512px) 100vw, 512px" className="object-cover" style={{ objectPosition: tile?.position }} />
+          <div className="relative h-[calc(var(--sat)+480px)] w-full">
+            <Image src={tile?.photo ?? "/photos/leven/beweging/kracht.jpg"} alt="" fill priority sizes="(max-width: 512px) 100vw, 512px" className="object-cover" style={{ objectPosition: tile?.position }} />
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#252525]/85 via-[#252525]/5 to-[#252525]/40" />
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
+        <div className="pointer-events-none absolute inset-0 hero-shade" />
+        <div className="absolute inset-x-5 flex items-center justify-between" style={{ top: "calc(var(--sat) + 14px)" }}>
           <Link href="/fitness/plans" className="frost flex h-11 w-11 items-center justify-center rounded-full text-paper" aria-label="Terug">
             <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
           </Link>
@@ -58,7 +58,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
             <span className="text-[12.5px] font-medium">Bewerken</span>
           </Link>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-7">
           <p className="text-[12.5px] tracking-[0.04em] text-paper/90">{plan.name}</p>
           <h1 className="mt-1 font-display text-[44px] leading-[1.02] text-paper">{template.name}</h1>
           {cover ? <p className="mt-1 text-[12px] text-paper/75">In beeld: {cover.name}</p> : null}
@@ -102,7 +102,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
 
 export default function WorkoutTemplatePage({ params }: PageProps<"/fitness/workouts/[id]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content params={params} />
     </Suspense>
   );

@@ -5,12 +5,13 @@ import Link from "next/link";
 import { getSquad, requireContext } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { signedUrlMap } from "@/lib/storage";
-import { Page, PageTitle } from "@/components/ui/page";
+import { PhotoHero } from "@/components/ui/photo-hero";
+import { Page } from "@/components/ui/page";
 import { AskBaddyLink, BADDY_AVATAR_SRC } from "@/components/coach/ask-baddy";
 import { RECIPE_CATEGORIES, RECIPE_CATEGORY_LABELS, type RecipeCategory } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { ArrowRight, ChefHat, Heart, Link2 } from "lucide-react";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { Fab } from "@/components/app/fab";
@@ -45,8 +46,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ filter?: stri
   return (
     <Page>
       <RealtimeRefresher channel={`kitchen:${ctx.challenge.id}`} tables={["recipes"]} />
-      <PageTitle title="Kitchen" subtitle="Recepten van de squad." />
-      <div className="-mt-2 mb-4 space-y-2">
+      <PhotoHero src="/photos/leven/kitchen.jpg" position="50% 60%" height={360} title="Kitchen" subtitle="Recepten van de squad." className="mb-5">
+      <div className="space-y-2">
         <AskBaddyLink question="Maak een recept zonder toegevoegde suikers voor " label="Laat Baddy een recept maken" />
         <Link href="/kitchen/import" className="glass flex items-center gap-3 rounded-[18px] py-2 pl-2 pr-3.5 hover:bg-blush/40">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blush">
@@ -56,6 +57,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ filter?: stri
           <ArrowRight className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.7} />
         </Link>
       </div>
+      </PhotoHero>
       {aiImagesAvailable() ? <MissingPhotos count={all.filter((r) => !r.image_path).length} /> : null}
       <div className="no-scrollbar -mx-5 mb-4 flex gap-2 overflow-x-auto px-5 pb-1" role="tablist" aria-label="Filter">
         {(
@@ -128,7 +130,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ filter?: stri
 
 export default function KitchenPage({ searchParams }: PageProps<"/kitchen">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

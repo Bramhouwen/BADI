@@ -11,8 +11,9 @@ import { loadPlans, loadSessions } from "@/lib/fitness/data";
 import { trainingWeeks } from "@/lib/dashboard";
 import { WEEKLY_TARGETS } from "@/lib/checkin-plan";
 import { FILMED_EXERCISES } from "@/lib/exercise-video";
-import { ChipTabs, Page, PageTitle } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroButton, PhotoHero } from "@/components/ui/photo-hero";
+import { ChipTabs, Page } from "@/components/ui/page";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { SessionCard } from "@/components/fitness/session-card";
@@ -25,11 +26,11 @@ export const metadata = { title: "Beweging" };
 function WeekStat({ value, target, label }: { value: string; target?: number; label: string }) {
   return (
     <div className="min-w-0 flex-1">
-      <p className="font-sans text-[26px] font-semibold leading-none tabular-nums text-paper">
+      <p className="whitespace-nowrap font-display text-[clamp(27px,8vw,32px)] leading-none text-paper">
         {value}
-        {target !== undefined ? <span className="text-[15px] font-medium text-paper/60">/{target}</span> : null}
+        {target !== undefined ? <span className="text-[19px] text-paper/70">/{target}</span> : null}
       </p>
-      <p className="mt-1 truncate text-[11.5px] text-paper/75">{label}</p>
+      <p className="mt-1 truncate text-[12.5px] text-paper/90">{label}</p>
     </div>
   );
 }
@@ -40,7 +41,7 @@ function MenuTile({ href, icon, label, meta }: { href: string; icon: typeof Hist
       <IconBadge icon={icon} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[14px] font-medium text-text">{label}</span>
-        <span className="block truncate text-[11.5px] text-muted">{meta}</span>
+        <span className="block truncate text-[12px] text-muted">{meta}</span>
       </span>
     </Link>
   );
@@ -60,19 +61,18 @@ async function Content() {
 
   return (
     <Page className="space-y-6">
-      <PageTitle
+      <PhotoHero
+        src="/photos/leven/beweging.jpg"
+        position="50% 55%"
+        height={380}
         title="Beweging"
         subtitle="Alles telt, zolang je beweegt."
-        action={
-          <Link href="/fitness/plannen" aria-label="Beweging plannen" className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
-            <Plus className="h-5 w-5" strokeWidth={1.7} />
-          </Link>
+        actions={
+          <HeroButton href="/fitness/plannen" label="Beweging plannen">
+            <Plus className="h-5 w-5" strokeWidth={1.6} />
+          </HeroButton>
         }
-      />
-      <div className="-mt-2">
-        <ChipTabs value="ontdek" label="Beweging" options={[{ key: "ontdek", label: "Ontdek" }, { key: "agenda", label: "Agenda" }]} hrefFor={(v) => (v === "ontdek" ? "/fitness" : "/fitness/agenda")} />
-      </div>
-
+      >
       <section className="glass rounded-[24px] px-4 py-3.5" aria-label="Deze week bewogen">
         <div className="mb-2.5 flex items-baseline justify-between text-[13px]">
           <span className="text-ink">Deze week</span>
@@ -94,18 +94,20 @@ async function Content() {
                 >
                   {moved ? <Check className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden /> : null}
                 </span>
-                <span className={cn("text-[11px]", d === today ? "font-medium text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
+                <span className={cn("text-[12px]", d === today ? "font-medium text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
               </li>
             );
           })}
         </ol>
       </section>
+      </PhotoHero>
+      <ChipTabs value="ontdek" label="Beweging" options={[{ key: "ontdek", label: "Ontdek" }, { key: "agenda", label: "Agenda" }]} hrefFor={(v) => (v === "ontdek" ? "/fitness" : "/fitness/agenda")} />
 
-      <section className="relative -mt-2 overflow-hidden rounded-[24px] bg-[#443a35] shadow-[0_16px_34px_-20px_rgba(35,35,35,0.65)]" aria-label="Deze week">
-        <Image src="/photos/beweging/kracht.jpg" alt="" fill sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[50%_30%] opacity-50" priority />
+      <section className="relative overflow-hidden rounded-[24px] bg-[#443a35] shadow-[0_16px_34px_-20px_rgba(35,35,35,0.65)]" aria-label="Deze week">
+        <Image src="/photos/leven/beweging/kracht.jpg" alt="" fill sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[50%_30%] opacity-50" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-[#252525] via-[#252525]/65 to-[#252525]/25" />
         <div className="relative p-5">
-          <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-paper/70">Deze week</p>
+          <p className="text-[13px] text-paper/90">Training</p>
           <div className="mt-3 flex gap-3">
             <WeekStat value={String(kinds.run)} target={WEEKLY_TARGETS.run} label="hardlopen" />
             <WeekStat value={String(kinds.strength)} target={WEEKLY_TARGETS.strength} label="kracht" />
@@ -191,7 +193,7 @@ async function Content() {
 
 export default function FitnessPage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content />
     </Suspense>
   );

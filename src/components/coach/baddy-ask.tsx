@@ -56,7 +56,7 @@ export function BaddyAsk() {
         </Link>
         <div className="min-w-0">
           <p className="font-display text-[19px] leading-tight text-text">Vraag Baddy</p>
-          <p className="text-[11.5px] leading-snug text-muted">Je coach voor eten, training, water en slaap.</p>
+          <p className="text-[12px] leading-snug text-muted">Je coach voor eten, training, water en slaap.</p>
         </div>
       </div>
       <div className="mt-3">

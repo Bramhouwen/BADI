@@ -158,7 +158,7 @@ export function ImportRecipe({ pathPrefix, shared }: { pathPrefix: string; share
                   <li key={img.preview} className="relative aspect-[3/4] overflow-hidden rounded-[14px] border border-ink/10 bg-white/70">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={img.preview} alt={`Screenshot ${i + 1}`} className="h-full w-full object-cover object-top" />
-                    <span className="absolute left-1.5 top-1.5 rounded-full bg-white/90 px-1.5 text-[10.5px] font-semibold tabular-nums text-ink shadow-sm">{i + 1}</span>
+                    <span className="absolute left-1.5 top-1.5 rounded-full bg-white/90 px-1.5 text-[12px] font-semibold tabular-nums text-ink shadow-sm">{i + 1}</span>
                     <button type="button" onClick={() => removeImage(i)} aria-label={`Screenshot ${i + 1} weghalen`} className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm">
                       <X className="h-3.5 w-3.5" strokeWidth={2} />
                     </button>
@@ -168,12 +168,12 @@ export function ImportRecipe({ pathPrefix, shared }: { pathPrefix: string; share
                   <li>
                     <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed border-ink/20 text-muted">
                       <Plus className="h-5 w-5" strokeWidth={1.7} />
-                      <span className="text-[11.5px] font-medium">Toevoegen</span>
+                      <span className="text-[12px] font-medium">Toevoegen</span>
                     </button>
                   </li>
                 ) : null}
               </ul>
-              <p className="mt-2 text-[11.5px] text-muted">
+              <p className="mt-2 text-[12px] text-muted">
                 {images.length} van {MAX_IMAGES} screenshots. Ze worden samen als één recept gelezen, in deze volgorde.
               </p>
             </>

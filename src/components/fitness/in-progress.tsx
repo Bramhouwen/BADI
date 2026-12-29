@@ -69,7 +69,7 @@ export function InProgress({ drafts }: { drafts: OpenDraft[] }) {
             <IconBadge icon={activityMeta(d.type).icon} size="md" tone="white" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[14px] font-medium text-text">{d.title}</span>
-              <span className="block truncate text-[11.5px] text-muted">{d.status}</span>
+              <span className="block truncate text-[12px] text-muted">{d.status}</span>
             </span>
             <Link href={`/fitness/workout/${d.id}`} className="espresso flex h-10 shrink-0 items-center rounded-full px-4 shadow-none">
               <span className="text-[13px] font-medium">Verder</span>
@@ -85,7 +85,7 @@ export function InProgress({ drafts }: { drafts: OpenDraft[] }) {
               <IconBadge icon={meta.icon} size="md" tone="white" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-medium text-text">{meta.label}</span>
-                <span className="block truncate text-[11.5px] tabular-nums text-muted">
+                <span className="block truncate text-[12px] tabular-nums text-muted">
                   {timer.startedAt !== null ? "Timer loopt" : "Gepauzeerd"} · {shown === "–" ? "0s" : shown}
                 </span>
               </span>

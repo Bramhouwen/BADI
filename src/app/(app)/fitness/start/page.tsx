@@ -6,7 +6,7 @@ import { loadPlans } from "@/lib/fitness/data";
 import { Page, PageTitle } from "@/components/ui/page";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { SectionTitle } from "@/components/ui/card";
-import { IconBadge } from "@/components/ui/icon-badge";
+import { ActivityThumb } from "@/components/fitness/activity-thumb";
 import { FitnessNav } from "@/components/fitness/fitness-nav";
 import { StartChoice } from "@/components/fitness/session-actions";
 import { WorkoutRow } from "@/components/fitness/workout-card";
@@ -26,11 +26,11 @@ async function Content() {
 
       <ul className="space-y-2">
         {ACTIVITY_TYPES.map((a) => (
-          <li key={a.key} className="glass flex items-center gap-3 rounded-[18px] py-2.5 pl-2.5 pr-3">
-            <IconBadge icon={a.icon} size="md" />
+          <li key={a.key} className="glass flex items-center gap-3 rounded-[22px] py-2 pl-2 pr-3">
+            <ActivityThumb type={a.key} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[14px] font-medium text-text">{a.label}</span>
-              <span className="block truncate text-[11.5px] text-muted">{a.hint}</span>
+              <span className="block text-[14.5px] font-medium leading-tight text-text">{a.label}</span>
+              <span className="mt-0.5 block text-[12px] leading-snug text-muted">{a.hint}</span>
             </span>
             {a.kind === "strength" ? (
               <StartChoice start={startStrengthSession.bind(null, {})} after={startStrengthSession.bind(null, { afterwards: true })} />
@@ -40,7 +40,7 @@ async function Content() {
           </li>
         ))}
       </ul>
-      <p className="-mt-2 px-0.5 text-[11.5px] leading-snug text-muted">Start loopt mee met een timer. Achteraf vul je duur, oefeningen en sets in na je training.</p>
+      <p className="-mt-2 px-0.5 text-[12px] leading-snug text-muted">Start loopt mee met een timer. Achteraf vul je duur, oefeningen en sets in na je training.</p>
 
       {templates.length > 0 ? (
         <section>

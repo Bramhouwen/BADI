@@ -3,15 +3,14 @@ import { AiBadge, AiPhotoButton, PhotoPending } from "@/components/kitchen/ai-ph
 import { aiImagesAvailable } from "@/lib/recipe-image";
 import Link from "next/link";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 import { notFound } from "next/navigation";
-import { Pencil, ChefHat, ExternalLink } from "lucide-react";
+import { ArrowLeft, Pencil, ChefHat, ExternalLink } from "lucide-react";
 import { sourceLabel } from "@/lib/recipe-import";
 import { getSquad, requireContext } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { signedUrl } from "@/lib/storage";
 import { Page } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { Avatar } from "@/components/ui/avatar";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { formatDateTimeNl } from "@/lib/dates";
@@ -53,42 +52,43 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="mx-auto w-full max-w-lg pb-6">
-      <div className={cn("relative mx-4 mt-1 overflow-hidden rounded-[28px] border border-ink/10 bg-white/70", image ? "aspect-[4/4]" : "aspect-[16/9] bg-gradient-to-br from-[#e9d6c7] to-[#d9bfae]")}>
+      <div data-hero className="relative z-[35] overflow-hidden rounded-b-[44px] bg-ink-2" style={{ height: `calc(var(--sat) + ${image ? 470 : 280}px)` }}>
         {image ? (
           <Image src={image} alt={recipe.title} fill priority sizes="(max-width: 512px) 100vw, 512px" className="object-cover" unoptimized />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <ChefHat className="h-12 w-12 text-ink/50" strokeWidth={1.2} aria-hidden />
+            <ChefHat className="h-12 w-12 text-paper/50" strokeWidth={1.2} aria-hidden />
             {canAi && justCreated(recipe.created_at) ? <PhotoPending /> : null}
           </div>
         )}
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3">
-          <Link href="/kitchen" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur" aria-label="Terug naar Kitchen">
-            ←
+        <span className="hero-shade absolute inset-0" aria-hidden />
+        <div className="absolute inset-x-5 flex items-center justify-between" style={{ top: "calc(var(--sat) + 14px)" }}>
+          <Link href="/kitchen" className="frost flex h-11 w-11 items-center justify-center rounded-full text-paper" aria-label="Terug naar Kitchen">
+            <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
           </Link>
           <div className="flex gap-2">
             {isOwner ? (
-              <Link href={`/kitchen/${recipe.id}/edit`} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur" aria-label="Recept bewerken">
-                <Pencil className="h-4 w-4" />
+              <Link href={`/kitchen/${recipe.id}/edit`} className="frost flex h-11 w-11 items-center justify-center rounded-full text-paper" aria-label="Recept bewerken">
+                <Pencil className="h-4 w-4" strokeWidth={1.6} />
               </Link>
             ) : null}
             <FavoriteButton recipeId={recipe.id} favorite={Boolean(favRow)} large />
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#232323]/90 via-[#232323]/40 to-transparent px-4 pb-4 pt-16">
+        <div className="absolute inset-x-5 bottom-7">
           <div className="flex items-center gap-2">
-            {recipe.category ? <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-water-deep">{recipe.category}</p> : null}
+            {recipe.category ? <p className="text-[13px] text-paper/90">{recipe.category}</p> : null}
             {image && recipe.image_ai ? <AiBadge /> : null}
           </div>
-          <h1 className="font-sans text-2xl font-bold leading-tight text-white">{recipe.title}</h1>
+          <h1 className="mt-1 text-balance font-display text-[40px] leading-[1.02] text-paper">{recipe.title}</h1>
         </div>
       </div>
 
-      <Page className="space-y-5 pt-3">
+      <Page className="space-y-5 pt-4">
         <div className="flex items-center gap-3">
           <Avatar name={author?.display_name ?? "Lid"} src={authorAvatar} size="sm" />
           <div className="flex-1 text-sm">
-            <p className="font-semibold">{author?.display_name ?? "Lid"}</p>
+            <p className="text-[14px] font-medium">{author?.display_name ?? "Lid"}</p>
             <p className="text-xs text-muted">{formatDateTimeNl(recipe.created_at, ctx.challenge.timezone)}</p>
           </div>
           {recipe.protein_grams != null ? (
@@ -111,7 +111,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
               <ul className="space-y-2">
                 {ingredients.map((line, i) => (
                   <li key={i} className="flex gap-3 text-[15px]">
-                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-water-deep" aria-hidden />
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ice" aria-hidden />
                     <span>{line.replace(/^[-*•]\s*/, "")}</span>
                   </li>
                 ))}
@@ -144,7 +144,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
 
 export default function RecipePage({ params }: PageProps<"/kitchen/[id]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content params={params} />
     </Suspense>
   );

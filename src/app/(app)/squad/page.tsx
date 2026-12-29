@@ -9,7 +9,7 @@ import { currentSuperBadi } from "@/lib/super-badi-server";
 import { firstName } from "@/lib/utils";
 import { Page } from "@/components/ui/page";
 import { HeroButton, PhotoHero } from "@/components/ui/photo-hero";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { Avatar } from "@/components/ui/avatar";
 import { MemberAvatar } from "@/components/ui/member-avatar";
 import { weekScore, weekStartOf } from "@/lib/checkin-plan";
@@ -72,11 +72,11 @@ async function Content() {
     <Page className="space-y-5">
       <RealtimeRefresher channel={`squad:${ctx.challenge.id}`} tables={["daily_checkins", "compliments", "squad_messages", "direct_reads"]} />
       <PhotoHero
-        src="/photos/squad.jpg"
+        src="/photos/leven/squad.jpg"
         position="50% 45%"
         eyebrow={`${ctx.challenge.name} · ${squad.length} vrienden`}
         title="Jouw squad"
-        height={300}
+        height={360}
         actions={
           <>
             <Link href="/coach" className="frost flex h-11 items-center gap-1.5 rounded-full py-1 pl-1 pr-3 text-[12.5px] font-medium text-paper" aria-label="Baddy de Coach">
@@ -102,7 +102,7 @@ async function Content() {
                   {firstName(m.name)}
                   {m.isMe ? <span className="text-muted"> (jij)</span> : null}
                 </span>
-                <span className={cn("rounded-full px-2 py-0.5 text-[10.5px] font-medium tabular-nums", m.streak > 0 ? "bg-blush text-ink" : "bg-blush/60 text-muted")}>
+                <span className={cn("rounded-full px-2 py-0.5 text-[12px] font-medium tabular-nums", m.streak > 0 ? "bg-blush text-ink" : "bg-blush/60 text-muted")}>
                   {m.streak} {m.streak === 1 ? "dag" : "dagen"}
                 </span>
               </Link>
@@ -141,7 +141,7 @@ async function Content() {
 
 export default function SquadPage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content />
     </Suspense>
   );

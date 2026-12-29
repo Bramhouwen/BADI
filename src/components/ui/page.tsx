@@ -23,19 +23,21 @@ export function PageTitle({ title, subtitle, back, action }: { title: ReactNode;
       </div>
     );
   }
+  // With a back button everything shares one line, so the button never floats alone.
   return (
-    <div className="mb-5">
-      <div className="mb-3 flex items-center justify-between">
-        <Link
-          href={back}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-sm hover:bg-blush"
-          aria-label="Terug"
-        >
-          <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
-        </Link>
-        {action}
+    <div className="mb-5 flex items-start gap-3.5">
+      <Link
+        href={back}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#e4ddcc] bg-white text-ink hover:bg-blush"
+        aria-label="Terug"
+      >
+        <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
+      </Link>
+      <div className="min-w-0 flex-1 pt-1">
+        <h1 className="text-balance font-display text-[32px] leading-[1.05] text-ink">{title}</h1>
+        {subtitle ? <p className="mt-1.5 text-[13.5px] leading-snug text-muted">{subtitle}</p> : null}
       </div>
-      {heading}
+      {action ? <div className="shrink-0">{action}</div> : null}
     </div>
   );
 }

@@ -113,11 +113,11 @@ export function StepsCard({
                 aria-label={`${formatDateNl(d, { weekday: "long", day: "numeric", month: "long" })}: ${nl.format(v)} stappen`}
                 className={cn("flex w-full flex-col items-center gap-1 rounded-[12px] py-1.5 transition", d === day ? "bg-white shadow-sm" : "", !pick && "opacity-45")}
               >
-                <span className="flex h-12 w-2.5 items-end overflow-hidden rounded-full bg-ink/10" aria-hidden>
+                <span className="flex h-12 w-2.5 items-end overflow-hidden rounded-full bg-tile-2" aria-hidden>
                   <span className={cn("block w-full rounded-full", v >= STEPS_PER_POINT ? "bg-sage" : "bg-sage/50")} style={{ height: `${Math.min(1, v / STEPS_PER_POINT) * 100}%` }} />
                 </span>
-                <span className={cn("text-[10px] font-medium uppercase", d === today ? "text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
-                <span className="text-[10px] tabular-nums text-muted">{v ? `${Math.round(v / 100) / 10}k`.replace(".", ",") : "–"}</span>
+                <span className={cn("text-[12.5px]", d === today ? "text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
+                <span className="text-[12px] tabular-nums text-muted">{v ? `${Math.round(v / 100) / 10}k`.replace(".", ",") : "–"}</span>
               </button>
             </li>
           );
@@ -129,7 +129,7 @@ export function StepsCard({
   const dayLabel = day === today ? "vandaag" : formatDateNl(day, { weekday: "long", day: "numeric", month: "long" });
   return (
     <section aria-label="Stappen deze week">
-      <h2 className="mb-2.5 px-0.5 font-display text-[19px]">Stappen deze week</h2>
+      <h2 className="mb-2.5 px-0.5 font-display text-[24px]">Stappen deze week</h2>
       <div className="glass space-y-3.5 rounded-[20px] p-4">
         <div className="flex items-end justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -138,17 +138,17 @@ export function StepsCard({
             </span>
             <span>
               <span className="block font-display text-[22px] leading-none tabular-nums text-text">{nl.format(total)}</span>
-              <span className="mt-1 block text-[11.5px] text-muted">van {nl.format(WEEKLY_STEPS_GOAL)}</span>
+              <span className="mt-1 block text-[12px] text-muted">van {nl.format(WEEKLY_STEPS_GOAL)}</span>
             </span>
           </div>
           <span className="text-right">
             <span className="block text-[13px] font-medium tabular-nums text-text">
               {points} van {WEEKLY_STEP_POINTS} punten
             </span>
-            <span className="block text-[11.5px] text-muted">{left > 0 ? `Nog ${nl.format(left)}` : "Weekdoel gehaald"}</span>
+            <span className="block text-[12px] text-muted">{left > 0 ? `Nog ${nl.format(left)}` : "Weekdoel gehaald"}</span>
           </span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-ink/10" aria-hidden>
+        <div className="h-2 overflow-hidden rounded-full bg-tile-2" aria-hidden>
           <div className="h-full rounded-full bg-sage transition-[width] duration-500" style={{ width: `${Math.min(1, total / WEEKLY_STEPS_GOAL) * 100}%` }} />
         </div>
 
@@ -181,7 +181,7 @@ export function StepsCard({
           }}
         >
           <label className="min-w-0 flex-1">
-            <span className="mb-1 block text-[11.5px] text-muted">Stappen {dayLabel}</span>
+            <span className="mb-1 block text-[12px] text-muted">Stappen {dayLabel}</span>
             <input
               type="text"
               inputMode="numeric"
@@ -196,7 +196,7 @@ export function StepsCard({
             <span className="text-[13px] font-medium">Opslaan</span>
           </button>
         </form>
-        <p className="text-[11px] leading-snug text-muted">Neem het aantal over uit de Gezondheid-app van je telefoon. Elke 10.000 stappen in de week is 1 punt, zo kun je een rustige dag later inhalen.</p>
+        <p className="text-[12px] leading-snug text-muted">Neem het aantal over uit de Gezondheid-app van je telefoon. Elke 10.000 stappen in de week is 1 punt, zo kun je een rustige dag later inhalen.</p>
       </div>
     </section>
   );

@@ -30,13 +30,13 @@ export function FavoriteButton({ recipeId, favorite, className, large }: { recip
         });
       }}
       className={cn(
-        "flex items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition",
-        large ? "h-12 w-12" : "h-9 w-9",
+        "flex items-center justify-center rounded-full transition",
+        large ? "frost h-11 w-11 text-paper" : "frost-light h-10 w-10 text-ink",
         className,
       )}
     >
       <motion.span animate={opt && !reduce ? { scale: [1, 1.3, 1] } : { scale: 1 }} transition={{ duration: 0.3 }}>
-        <Heart strokeWidth={1.6} className={cn(large ? "h-6 w-6" : "h-4.5 w-4.5", opt && "fill-[#d98b8a] text-[#d98b8a]")} />
+        <Heart strokeWidth={1.6} className={cn(large ? "h-5 w-5" : "h-4.5 w-4.5", opt && (large ? "fill-paper text-paper" : "fill-ink text-ink"))} />
       </motion.span>
     </motion.button>
   );
@@ -64,14 +64,14 @@ export function RecipeCard({
           </div>
         )}
         {recipe.category ? (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-paper/85 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur">{recipe.category}</span>
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-paper/85 px-2.5 py-1 text-[12px] font-medium text-ink backdrop-blur">{recipe.category}</span>
         ) : null}
         {imageUrl && recipe.image_ai ? <AiBadge className="absolute bottom-2.5 left-2.5" /> : null}
         <FavoriteButton recipeId={recipe.id} favorite={favorite} className="absolute right-2.5 top-2.5" />
       </div>
       <p className="mt-2 line-clamp-2 px-0.5 font-display text-[20px] leading-[1.1] text-ink">{recipe.title}</p>
       <div className="mt-1 flex items-center gap-1.5 px-0.5">
-        <Avatar name={author.name} src={author.avatar} size="xs" className="h-5 w-5 text-[9px] ring-0" />
+        <Avatar name={author.name} src={author.avatar} size="xs" className="h-5 w-5 text-[12px] ring-0" />
         <span className="text-[12px] text-muted">{firstName(author.name)}</span>
       </div>
     </Link>

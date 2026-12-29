@@ -26,7 +26,7 @@ export function SessionActions({ id, editHref }: { id: string; editHref: string 
           }
           loading={pending}
         >
-          <Repeat className="h-4 w-4" strokeWidth={1.7} /> Herhaal training
+          <Repeat className="h-4 w-4 shrink-0" strokeWidth={1.7} /> Herhaal training
         </Button>
         <Link href={editHref} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ink/10 bg-white text-[14px] font-medium text-ink shadow-sm hover:bg-blush">
           <Pencil className="h-4 w-4" strokeWidth={1.7} /> Bewerken

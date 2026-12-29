@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Download } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Page } from "@/components/ui/page";
@@ -28,12 +28,11 @@ export type Season = SeasonStats & {
 
 const nl = (n: number) => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 }).format(n);
 
-function Stat({ value, label, tone }: { value: number | string; label: string; tone?: "ice" | "gold" | "warm" }) {
-  const color = tone === "gold" ? "text-gold" : tone === "warm" ? "text-warm" : "text-water-deep";
+function Stat({ value, label }: { value: number | string; label: string }) {
   return (
     <div className="glass rounded-[24px] p-4">
-      <div className={`text-3xl font-extrabold tabular-nums tracking-tight ${color}`}>{value}</div>
-      <div className="mt-1 text-xs font-medium text-muted">{label}</div>
+      <div className="font-display text-[36px] leading-none text-ink">{value}</div>
+      <div className="mt-1.5 text-[12.5px] leading-snug text-muted">{label}</div>
     </div>
   );
 }
@@ -95,50 +94,54 @@ export function WrappedView({
   }
 
   return (
-    <div className="bg-[radial-gradient(ellipse_at_top,rgba(125,211,252,0.12),transparent_55%)]">
+    <div>
       <Page className="space-y-8 pt-6">
+        <motion.header {...fade(0)} data-hero className="relative z-[35] -mx-5 -mt-6 overflow-hidden rounded-b-[44px] bg-ink text-center text-paper">
+          <Image src="/photos/leven/winter.jpg" alt="" fill priority sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[50%_70%]" />
+          <span className="hero-shade absolute inset-0" aria-hidden />
+          <Link href="/profile" aria-label="Terug" className="frost absolute left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full text-paper" style={{ top: "calc(var(--sat) + 14px)" }}>
+            <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
+          </Link>
+          <div className="relative px-6 pb-9" style={{ paddingTop: "calc(var(--sat) + 210px)" }}>
+            <p className="text-[13px] text-paper/90">{status === "final" ? "Winter Arc Wrapped" : interim ? "Tussenstand" : "Voorlopige Wrapped"}</p>
+            <h1 className="mt-2 text-balance font-display text-[clamp(33px,9.7vw,38px)] leading-[1.02] text-paper">
+              {interim ? (
+                "De Winter Arc tot nu toe"
+              ) : (
+                <>
+                  We showed up.
+                  <br />
+                  We grew together.
+                </>
+              )}
+            </h1>
+            <p className="mx-auto mt-3 max-w-[32ch] text-[13.5px] leading-snug text-paper/90">
+              {interim
+                ? `Dag ${Math.min(dayOf.day, dayOf.total)} van ${dayOf.total}. Jullie cijfers tot en met vandaag. De volledige Wrapped volgt op ${finaleDate}.`
+                : status === "final"
+                  ? `Dit was ${challengeName}. Geen winnaar, geen podium: vier vrienden die bleven komen.`
+                  : "De finale is bezig. Dit overzicht wordt definitief zodra de laatste check-ins binnen zijn."}
+            </p>
+          </div>
+        </motion.header>
+
         {testOnly ? (
           <p className="rounded-[18px] bg-gold/25 px-4 py-3 text-center text-[13px] text-ink" role="note">
             Testweergave: alleen jij ziet dit. De squad ziet nog de aftelling tot de finale.
           </p>
         ) : null}
 
-        <motion.header {...fade(0)} className="text-center">
-          <p className="text-xs font-semibold tracking-[0.3em] text-gold">{status === "final" ? "WINTER ARC WRAPPED" : interim ? "TUSSENSTAND" : "VOORLOPIGE WRAPPED"}</p>
-          {interim ? (
-            <>
-              <h1 className="mt-2 font-display text-4xl leading-tight">De Winter Arc tot nu toe</h1>
-              <p className="mt-3 text-sm text-muted">
-                Dag {Math.min(dayOf.day, dayOf.total)} van {dayOf.total}. Jullie cijfers tot en met vandaag. De volledige Wrapped volgt op {finaleDate}.
-              </p>
-            </>
-          ) : (
-            <>
-              <h1 className="mt-2 font-display text-4xl leading-tight">
-                We showed up.
-                <br />
-                We grew together.
-              </h1>
-              <p className="mt-3 text-sm text-muted">
-                {status === "final"
-                  ? `Dit was ${challengeName}. Geen winnaar, geen podium: vier vrienden die bleven komen.`
-                  : "De finale is bezig. Dit overzicht wordt definitief zodra de laatste check-ins binnen zijn."}
-              </p>
-            </>
-          )}
-        </motion.header>
-
         <motion.section {...fade(1)}>
-          <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">Samen</h2>
-          <div className="grid grid-cols-2 gap-3">
+          <h2 className="mb-3 font-display text-[26px] leading-tight text-ink">Samen</h2>
+          <div className="grid grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2">
             <Stat value={group.totalCheckinDays} label="check-in dagen bij elkaar" />
             <Stat value={group.activeChallengeDays} label={`van ${interim ? Math.min(dayOf.day, dayOf.total) : group.challengeLength} dagen iemand actief`} />
-            <Stat value={group.fullSquadDays} label="dagen met de hele squad" tone="gold" />
-            <Stat value={group.longestStreakInGroup} label="langste streak in de groep" tone="warm" />
+            <Stat value={group.fullSquadDays} label="dagen met de hele squad" />
+            <Stat value={group.longestStreakInGroup} label="langste streak in de groep" />
             <Stat value={group.totalPhotos} label="foto's op de Wall" />
             <Stat value={group.totalRecipes} label="recepten gedeeld" />
-            <Stat value={group.totalCompliments} label="complimenten uitgedeeld" tone="gold" />
-            <Stat value={group.prizesWon} label="prijzen van het Weekrad" tone="warm" />
+            <Stat value={group.totalCompliments} label="complimenten uitgedeeld" />
+            <Stat value={group.prizesWon} label="prijzen van het Weekrad" />
             <Stat value={group.challengesDone} label="weekchallenges voltooid" />
           </div>
         </motion.section>
@@ -148,36 +151,36 @@ export function WrappedView({
             <div className="flex items-center gap-3">
               <Avatar name={me.member.display_name} src={me.avatarUrl} size="lg" ring />
               <div>
-                <p className="text-xs font-semibold tracking-[0.2em] text-water-deep">JOUW WINTER ARC</p>
-                <h2 className="text-xl font-bold">{firstName(me.member.display_name)}</h2>
+                <p className="text-[13px] text-muted">Jouw Winter Arc</p>
+                <h2 className="font-display text-[28px] leading-tight text-ink">{firstName(me.member.display_name)}</h2>
               </div>
             </div>
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">
               <div>
-                <div className="text-3xl font-extrabold tabular-nums">{me.totalDays}</div>
-                <div className="text-[11px] text-muted">dagen</div>
+                <div className="font-display text-[36px] leading-none text-ink">{me.totalDays}</div>
+                <div className="mt-1 text-[12.5px] text-muted">dagen</div>
               </div>
               <div>
-                <div className="text-3xl font-extrabold tabular-nums text-warm">{me.longestStreak}</div>
-                <div className="text-[11px] text-muted">langste streak</div>
+                <div className="font-display text-[36px] leading-none text-ink">{me.longestStreak}</div>
+                <div className="mt-1 text-[12.5px] text-muted">langste streak</div>
               </div>
               <div>
-                <div className="text-3xl font-extrabold tabular-nums text-gold">{me.complimentsReceived}</div>
-                <div className="text-[11px] text-muted">complimenten</div>
+                <div className="font-display text-[36px] leading-none text-ink">{me.complimentsReceived}</div>
+                <div className="mt-1 text-[12.5px] text-muted">complimenten</div>
               </div>
             </div>
             <div className="mt-4 grid grid-cols-3 gap-2 border-t border-ink/[0.06] pt-4 text-center">
               <div>
-                <div className="text-2xl font-extrabold tabular-nums">{nl(season.points)}</div>
-                <div className="text-[11px] text-muted">punten</div>
+                <div className="font-display text-[28px] leading-none text-ink">{nl(season.points)}</div>
+                <div className="mt-1 text-[12.5px] text-muted">punten</div>
               </div>
               <div>
-                <div className="text-2xl font-extrabold tabular-nums text-water-deep">{nl(season.steps)}</div>
-                <div className="text-[11px] text-muted">stappen</div>
+                <div className="font-display text-[28px] leading-none text-ink">{nl(season.steps)}</div>
+                <div className="mt-1 text-[12.5px] text-muted">stappen</div>
               </div>
               <div>
-                <div className="text-2xl font-extrabold tabular-nums">{season.workouts}</div>
-                <div className="text-[11px] text-muted">{season.workouts === 1 ? "workout" : "workouts"}</div>
+                <div className="font-display text-[28px] leading-none text-ink">{season.workouts}</div>
+                <div className="mt-1 text-[12.5px] text-muted">{season.workouts === 1 ? "workout" : "workouts"}</div>
               </div>
             </div>
             <ul className="mt-4 space-y-1.5 text-sm">
@@ -221,7 +224,7 @@ export function WrappedView({
             </ul>
             {season.prizes.length > 0 ? (
               <div className="mt-4 rounded-[18px] bg-white/70 p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Gewonnen met het Weekrad</p>
+                <p className="text-[13px] text-muted">Gewonnen met het Weekrad</p>
                 <ul className="mt-1.5 space-y-1 text-sm">
                   {season.prizes.map((p, i) => (
                     <li key={i}>
@@ -241,13 +244,13 @@ export function WrappedView({
         ) : null}
 
         <motion.section {...fade(3)}>
-          <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">De squad</h2>
+          <h2 className="mb-3 font-display text-[26px] leading-tight text-ink">De squad</h2>
           <ul className="space-y-2">
             {personal.map((p) => (
-              <li key={p.member.id} className="glass flex items-center gap-3 rounded-full py-2 pl-2 pr-4">
+              <li key={p.member.id} className="glass flex items-center gap-3 rounded-[22px] py-2.5 pl-3 pr-4">
                 <Avatar name={p.member.display_name} src={p.avatarUrl} size="md" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{firstName(p.member.display_name)}</p>
+                  <p className="text-[14.5px] font-medium">{firstName(p.member.display_name)}</p>
                   <p className="text-xs text-muted">
                     {p.totalDays} dagen · streak {p.longestStreak} · {p.topActivity ? `${p.topActivity.emoji} ${p.topActivity.label}` : "nog geen check-ins"}
                     {p.crowns > 0 ? ` · 👑 ${p.crowns}x Super Badi` : ""}
@@ -260,7 +263,7 @@ export function WrappedView({
 
         {!interim && memories.length > 0 ? (
           <motion.section {...fade(4)}>
-            <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">Memories</h2>
+            <h2 className="mb-3 font-display text-[26px] leading-tight text-ink">Memories</h2>
             <div className="grid grid-cols-3 gap-2">
               {memories.map((m) => (
                 <Link key={m.id} href={`/wall/${m.id}`} className="relative aspect-square overflow-hidden rounded-[18px] bg-white/70">
@@ -273,21 +276,18 @@ export function WrappedView({
 
         {interim ? (
           <motion.footer {...fade(5)} className="glass rounded-[28px] px-6 py-8 text-center">
-            <p className="text-xs font-semibold tracking-[0.3em] text-gold">{finaleDate.toUpperCase()}</p>
-            <p className="mt-2 font-display text-2xl leading-snug">De volledige Wrapped</p>
+            <p className="text-[13px] text-muted">{finaleDate}</p>
+            <p className="mt-2 font-display text-[28px] leading-[1.15] text-ink">De volledige Wrapped</p>
             <p className="mt-2 text-sm text-muted">Met jullie memories van de Wall en je recap als afbeelding.</p>
           </motion.footer>
         ) : (
-          <motion.footer {...fade(5)} className="glass rounded-[28px] px-6 py-10 text-center">
-            <p className="font-display text-2xl leading-snug">
-              WE SHOWED UP.
+          <motion.footer {...fade(5)} className="glass rounded-[28px] px-3 py-10 text-center">
+            <p className="font-display text-[25px] leading-[1.2] text-ink">
+              We showed up.
               <br />
-              WE GREW TOGETHER.
+              We grew together.
               <br />
-              <span className="text-water-deep">THIS WAS OUR WINTER ARC.</span>
-            </p>
-            <p className="mt-4 text-4xl" aria-hidden>
-              ❄️
+              This was our Winter Arc.
             </p>
           </motion.footer>
         )}

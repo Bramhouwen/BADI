@@ -40,7 +40,7 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
 
   return (
     <motion.div
-      className="fixed inset-0 z-[70] overflow-y-auto bg-[radial-gradient(ellipse_at_top,#7a4636_0%,#4a2c22_45%,#2e1d18_100%)] text-[#f8f4ee]"
+      className="fixed inset-0 z-[70] overflow-y-auto bg-[radial-gradient(ellipse_at_top,#6b5b52_0%,#443a35_45%,#2f2825_100%)] text-[#f8f4ee]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="announcement-title"
@@ -54,7 +54,7 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
 
       <div className="mx-auto flex min-h-full max-w-md flex-col items-center px-4 pb-[calc(24px+var(--sab))] pt-[calc(28px+var(--sat))]">
         <motion.p
-          className="flex items-center gap-1.5 rounded-full bg-[#f3d488]/15 px-3 py-1 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#f3d488] ring-1 ring-[#f3d488]/40"
+          className="flex items-center gap-1.5 rounded-full bg-[#f3d488]/15 px-3 py-1 text-[12.5px] text-[#f3d488] ring-1 ring-[#f3d488]/40"
           initial={reduce ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}

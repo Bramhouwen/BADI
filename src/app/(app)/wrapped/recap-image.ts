@@ -23,19 +23,19 @@ export async function renderRecapImage({
   if (!ctx) throw new Error("Canvas niet beschikbaar");
 
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#111F32");
-  bg.addColorStop(1, "#08111F");
+  bg.addColorStop(0, "#5e534c");
+  bg.addColorStop(1, "#2f2825");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
   const glow = ctx.createRadialGradient(W / 2, 300, 50, W / 2, 300, 700);
-  glow.addColorStop(0, "rgba(125,211,252,0.22)");
-  glow.addColorStop(1, "rgba(125,211,252,0)");
+  glow.addColorStop(0, "rgba(228,221,204,0.20)");
+  glow.addColorStop(1, "rgba(228,221,204,0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
   // Soft snowflakes.
-  ctx.fillStyle = "rgba(240,249,255,0.12)";
+  ctx.fillStyle = "rgba(248,244,238,0.10)";
   let seed = 7;
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
   for (let i = 0; i < 60; i++) {
@@ -44,49 +44,50 @@ export async function renderRecapImage({
     ctx.fill();
   }
 
-  const font = (weight: number, size: number) => `${weight} ${size}px Geist, Inter, -apple-system, system-ui, sans-serif`;
-  const spacing = (px: string) => {
-    if ("letterSpacing" in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = px;
-  };
+  // The app's own typefaces; next/font exposes their generated names as variables.
+  const css = getComputedStyle(document.documentElement);
+  const sans = css.getPropertyValue("--font-outfit").trim() || "system-ui";
+  const serif = css.getPropertyValue("--font-instrument").trim() || "Georgia";
+  await document.fonts.ready;
+  const font = (weight: number, size: number) =>
+    weight >= 700 ? `400 ${Math.round(size * 1.18)}px ${serif}, Georgia, serif` : `${Math.min(weight, 500)} ${size}px ${sans}, system-ui, sans-serif`;
   ctx.textAlign = "center";
-  ctx.fillStyle = "#FBBF24";
-  ctx.font = font(700, 34);
-  spacing("10px");
-  ctx.fillText("WINTER ARC WRAPPED", W / 2, 220);
-  spacing("0px");
+  ctx.fillStyle = "#e4ddcc";
+  ctx.font = font(500, 34);
+  ctx.fillText("Winter Arc Wrapped", W / 2, 220);
 
-  ctx.fillStyle = "#F0F9FF";
+  ctx.fillStyle = "#f8f4ee";
   ctx.font = font(800, 96);
   ctx.fillText(name, W / 2, 360);
-  ctx.fillStyle = "#94AFC8";
+  ctx.fillStyle = "#d3c7b5";
   ctx.font = font(500, 36);
   ctx.fillText(challengeName, W / 2, 420);
 
   const card = (y: number, h: number) => {
-    ctx.fillStyle = "#172B42";
+    ctx.fillStyle = "rgba(248,244,238,0.09)";
     roundRect(ctx, 90, y, W - 180, h, 40);
     ctx.fill();
-    ctx.strokeStyle = "rgba(125,211,252,0.35)";
+    ctx.strokeStyle = "rgba(248,244,238,0.28)";
     ctx.lineWidth = 3;
     ctx.stroke();
   };
 
   card(520, 500);
   const stats: [string, string, string][] = [
-    [String(personal.totalDays), "dagen", "#F0F9FF"],
-    [String(personal.longestStreak), "langste streak", "#FB923C"],
-    [String(personal.complimentsReceived), "complimenten", "#FBBF24"],
+    [String(personal.totalDays), "dagen", "#f8f4ee"],
+    [String(personal.longestStreak), "langste streak", "#f8f4ee"],
+    [String(personal.complimentsReceived), "complimenten", "#e4ddcc"],
   ];
   stats.forEach(([v, l, c], i) => {
     const x = 90 + ((W - 180) / 3) * (i + 0.5);
     ctx.fillStyle = c;
-    ctx.font = font(800, 120);
+    ctx.font = font(500, 104);
     ctx.fillText(v, x, 700);
-    ctx.fillStyle = "#94AFC8";
+    ctx.fillStyle = "#d3c7b5";
     ctx.font = font(500, 30);
     ctx.fillText(l, x, 760);
   });
-  ctx.fillStyle = "#7DD3FC";
+  ctx.fillStyle = "#e4ddcc";
   ctx.font = font(600, 34);
   ctx.fillText(
     personal.topActivity ? `Vaakst gekozen: ${personal.topActivity.emoji} ${personal.topActivity.label}` : "Show up for yourself.",
@@ -94,32 +95,28 @@ export async function renderRecapImage({
     870,
   );
   const nl = (n: number) => new Intl.NumberFormat("nl-NL").format(n);
-  ctx.fillStyle = "#F0F9FF";
+  ctx.fillStyle = "#f8f4ee";
   ctx.font = font(600, 34);
   const crown = season.crowns > 0 ? ` · ${season.crowns}x Super Badi` : "";
   ctx.fillText(`${nl(season.points)} punten · ${nl(season.steps)} stappen · ${season.workouts} workouts${crown}`, W / 2, 940, W - 240);
 
   card(1060, 300);
-  ctx.fillStyle = "#94AFC8";
+  ctx.fillStyle = "#d3c7b5";
   ctx.font = font(600, 28);
-  spacing("6px");
-  ctx.fillText("SAMEN MET DE SQUAD", W / 2, 1130);
-  spacing("0px");
-  ctx.fillStyle = "#F0F9FF";
-  ctx.font = font(700, 40);
+  ctx.fillText("Samen met de squad", W / 2, 1130);
+  ctx.fillStyle = "#f8f4ee";
+  ctx.font = font(500, 36);
   ctx.fillText(`${group.totalCheckinDays} check-in dagen · ${group.totalPhotos} foto's · ${group.totalRecipes} recepten`, W / 2, 1210);
   ctx.font = font(500, 34);
-  ctx.fillStyle = "#94AFC8";
+  ctx.fillStyle = "#d3c7b5";
   ctx.fillText(`${group.fullSquadDays} dagen met de hele squad actief`, W / 2, 1275);
 
-  ctx.fillStyle = "#F0F9FF";
+  ctx.fillStyle = "#f8f4ee";
   ctx.font = font(800, 64);
-  ctx.fillText("WE SHOWED UP.", W / 2, 1480);
-  ctx.fillText("WE GREW TOGETHER.", W / 2, 1560);
-  ctx.fillStyle = "#7DD3FC";
-  ctx.fillText("THIS WAS OUR WINTER ARC.", W / 2, 1640);
-  ctx.font = font(500, 80);
-  ctx.fillText("❄️", W / 2, 1790);
+  ctx.fillText("We showed up.", W / 2, 1480);
+  ctx.fillText("We grew together.", W / 2, 1560);
+  ctx.fillStyle = "#e4ddcc";
+  ctx.fillText("This was our Winter Arc.", W / 2, 1640);
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("export failed"))), "image/png"));
 }

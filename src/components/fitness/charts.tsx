@@ -4,22 +4,20 @@ import { cn } from "@/lib/utils";
 export function Bars({ data, unit, highlightLast = true }: { data: { label: string; value: number }[]; unit?: string; highlightLast?: boolean }) {
   const max = Math.max(1, ...data.map((d) => d.value));
   return (
-    <div>
-      <div className="flex h-28 items-end gap-1.5">
-        {data.map((d, i) => {
-          const h = Math.max(4, Math.round((d.value / max) * 100));
-          const last = highlightLast && i === data.length - 1;
-          return (
-            <div key={d.label + i} className="flex flex-1 flex-col items-center gap-1.5">
-              <span className="text-[10px] tabular-nums text-muted">{d.value > 0 ? d.value : ""}</span>
-              <div className="flex h-20 w-full items-end rounded-full bg-blush/70">
-                <div className={cn("w-full rounded-full transition-all", last ? "bg-sage" : "bg-ink/35")} style={{ height: `${h}%` }} aria-label={`${d.label}: ${d.value}${unit ? " " + unit : ""}`} />
-              </div>
-              <span className="text-[10px] uppercase tracking-wide text-muted">{d.label}</span>
-            </div>
-          );
-        })}
-      </div>
+    <div className="flex gap-1.5">
+      {data.map((d, i) => {
+        const last = highlightLast && i === data.length - 1;
+        const h = d.value > 0 ? Math.max(6, Math.round((d.value / max) * 100)) : 0;
+        return (
+          <div key={d.label + i} className="flex min-w-0 flex-1 flex-col items-center" aria-label={`${d.label}: ${d.value.toLocaleString("nl-NL")}${unit ? " " + unit : ""}`} role="img">
+            <span className={cn("h-5 text-[12px] leading-5", last ? "font-medium text-ink" : "text-muted")}>{d.value > 0 ? d.value.toLocaleString("nl-NL") : ""}</span>
+            <span className="flex h-24 w-full max-w-[22px] items-end overflow-hidden rounded-full bg-tile-2">
+              <span className={cn("block w-full rounded-full", last ? "bg-ink" : "bg-ice")} style={{ height: `${h}%` }} />
+            </span>
+            <span className={cn("mt-1.5 whitespace-nowrap text-[11px]", last ? "text-ink" : "text-muted")}>{d.label}</span>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -49,7 +47,7 @@ export function Line({ points, formatY, invert = false }: { points: { label: str
           <circle key={i} cx={x(i)} cy={y(p.value)} r={i === points.length - 1 ? 4.5 : 3} fill={i === points.length - 1 ? "var(--ink)" : "#ffffff"} stroke="var(--sage)" strokeWidth="2" />
         ))}
       </svg>
-      <div className="flex justify-between text-[10px] text-muted">
+      <div className="flex justify-between text-[12px] text-muted">
         <span>{points[0].label}</span>
         <span className="font-medium text-text">Laatste: {formatY(last.value)}</span>
         <span>{last.label}</span>

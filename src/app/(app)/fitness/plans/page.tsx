@@ -39,7 +39,7 @@ async function Content() {
                 <Link href={`/fitness/plans/${p.id}`} className="mb-2.5 flex items-center gap-2 px-0.5">
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-display text-[20px] leading-tight text-text">{p.name}</span>
-                    <span className="block truncate text-[11.5px] text-muted">
+                    <span className="block truncate text-[12px] text-muted">
                       {p.templates.length} {p.templates.length === 1 ? "workout" : "workouts"}
                       {p.goal ? ` · ${p.goal}` : ""}
                     </span>

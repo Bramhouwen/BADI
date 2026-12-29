@@ -7,8 +7,9 @@ import { addDays, diffDays, daysUntilFinale, formatDateNl, todayKey, wrappedStat
 import { INTERIM_WRAPPED_OPEN, computeWrapped, crownCounts, seasonStats, wheelSummary } from "@/lib/wrapped";
 import { loadBonusItems } from "@/lib/bonus";
 import { weekStartOf } from "@/lib/checkin-plan";
-import { Page, PageTitle } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { PhotoHero } from "@/components/ui/photo-hero";
+import { Page } from "@/components/ui/page";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -38,8 +39,8 @@ async function Content({ searchParams }: { searchParams: Promise<{ preview?: str
   if (status === "not_yet") {
     const d = daysUntilFinale(arc, now);
     return (
-      <Page>
-        <PageTitle title="Winter Arc Wrapped" back="/profile" />
+      <Page className="space-y-4">
+        <PhotoHero src="/photos/leven/winter.jpg" position="50% 75%" height={380} title="Winter Arc Wrapped" subtitle="Jullie winter in cijfers en foto's." back="/profile" />
         <EmptyState
           icon={Gift}
           title={`Nog ${d} ${d === 1 ? "dag" : "dagen"} tot de finale`}
@@ -176,7 +177,7 @@ async function sumWater(supabase: Awaited<ReturnType<typeof createClient>>, chal
 
 export default function WrappedPage({ searchParams }: PageProps<"/wrapped">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

@@ -7,11 +7,11 @@ export function OnlineLine({ userId, week }: { userId: string; week: string | nu
   const online = useIsOnline(userId);
   if (!online && !week) return null;
   return (
-    <p className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-muted">
+    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[13px] text-muted">
       {online ? (
         <>
           <span className="h-2 w-2 rounded-full bg-[#6f8f5f]" aria-hidden />
-          <span className="font-medium text-ink">Nu online</span>
+          <span className="whitespace-nowrap font-medium text-ink">Nu online</span>
           {week ? <span aria-hidden>·</span> : null}
         </>
       ) : null}

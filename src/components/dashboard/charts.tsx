@@ -11,7 +11,7 @@ function Tip({ children, left, align = "center" }: { children: ReactNode; left: 
   return (
     <span
       className={cn(
-        "pointer-events-none absolute -top-1 z-10 -translate-y-full whitespace-nowrap rounded-[10px] bg-[#2b1813] px-2 py-1 shadow-lg",
+        "pointer-events-none absolute -top-1 z-10 -translate-y-full whitespace-nowrap rounded-[10px] bg-[#443a35] px-2 py-1 shadow-lg",
         align === "center" ? "-translate-x-1/2" : align === "end" ? "-translate-x-full" : "",
       )}
       style={{ left }}
@@ -30,18 +30,18 @@ export interface Bar {
 }
 
 /** Column chart, one series. `goal` draws a hairline reference; `current` marks the bar of now. */
-export function Columns({ data, color = CHART.green, goal, goalLabel, current, max: maxIn, height = 120, empty = "Nog geen gegevens" }: { data: Bar[]; color?: string; goal?: number; goalLabel?: string; current?: string; max?: number; height?: number; empty?: string }) {
+export function Columns({ data, color = CHART.main, goal, goalLabel, current, max: maxIn, height = 120, empty = "Nog geen gegevens" }: { data: Bar[]; color?: string; goal?: number; goalLabel?: string; current?: string; max?: number; height?: number; empty?: string }) {
   const [active, setActive] = useState<number | null>(null);
   const max = Math.max(1, maxIn ?? 0, goal ?? 0, ...data.map((d) => d.value));
   const goalTop = goal ? (1 - goal / max) * height : null;
   return (
     <div onPointerLeave={() => setActive(null)}>
-      <div className="relative" style={{ height }}>
+      <div className={cn("relative", goalLabel && "mt-6")} style={{ height }}>
         {goalTop !== null ? (
           <div className="pointer-events-none absolute inset-x-0 border-t border-ink/25" style={{ top: goalTop }}>
             {goalLabel ? (
               <span className="absolute -top-[15px] left-0">
-                <span className="text-[10px] text-muted">{goalLabel}</span>
+                <span className="text-[11px] text-muted">{goalLabel}</span>
               </span>
             ) : null}
           </div>
@@ -65,7 +65,7 @@ export function Columns({ data, color = CHART.green, goal, goalLabel, current, m
                 aria-label={d.tip}
                 className="relative flex h-full flex-1 items-end justify-center"
               >
-                <span className="block w-full max-w-[24px] rounded-t-[4px] transition-opacity" style={{ height: h, background: color, opacity: dim ? 0.45 : 1 }} />
+                <span className="block w-full max-w-[24px] rounded-t-[4px] transition-opacity" style={{ height: h, background: dim && color === CHART.main ? CHART.soft : color, opacity: dim && color !== CHART.main ? 0.45 : 1 }} />
                 {active === i ? (
                   <Tip left={i < 2 ? "0%" : i > data.length - 3 ? "100%" : "50%"} align={i < 2 ? "start" : i > data.length - 3 ? "end" : "center"}>
                     {d.tip}
@@ -79,7 +79,7 @@ export function Columns({ data, color = CHART.green, goal, goalLabel, current, m
       <div className="mt-1.5 flex gap-[2px]" aria-hidden>
         {data.map((d) => (
           <span key={d.key} className={cn("flex-1 text-center", d.key === current ? "text-ink" : "text-muted")}>
-            <span className="text-[10px] font-medium">{d.label}</span>
+            <span className="text-[11px] font-medium">{d.label}</span>
           </span>
         ))}
       </div>
@@ -104,7 +104,7 @@ export function StackedColumns({ data, series, height = 120, unit }: { data: { k
         {series.map((s) => (
           <span key={s.key} className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: s.color }} aria-hidden />
-            <span className="text-[11.5px] text-muted">{s.label}</span>
+            <span className="text-[12px] text-muted">{s.label}</span>
           </span>
         ))}
       </div>
@@ -137,7 +137,7 @@ export function StackedColumns({ data, series, height = 120, unit }: { data: { k
       <div className="mt-1.5 flex gap-[2px]" aria-hidden>
         {data.map((d) => (
           <span key={d.key} className="flex-1 text-center">
-            <span className="text-[10px] font-medium text-muted">{d.label}</span>
+            <span className="text-[11px] font-medium text-muted">{d.label}</span>
           </span>
         ))}
       </div>
@@ -146,7 +146,7 @@ export function StackedColumns({ data, series, height = 120, unit }: { data: { k
 }
 
 /** Line with a soft area wash, an end dot and tap-to-read points. Values 0 to `max`. */
-export function Trend({ data, max, color = CHART.green, suffix = "" }: { data: { key: string; label: string; value: number }[]; max: number; color?: string; suffix?: string }) {
+export function Trend({ data, max, color = CHART.main, suffix = "" }: { data: { key: string; label: string; value: number }[]; max: number; color?: string; suffix?: string }) {
   const format = (v: number) => `${v.toLocaleString("nl-NL")}${suffix}`;
   const [active, setActive] = useState<number | null>(null);
   const w = 320;
@@ -161,7 +161,7 @@ export function Trend({ data, max, color = CHART.green, suffix = "" }: { data: {
   const shown = active ?? last;
   return (
     <div onPointerLeave={() => setActive(null)}>
-      <div className="relative">
+      <div className="relative mt-7">
         <svg viewBox={`0 0 ${w} ${h}`} className="h-[110px] w-full overflow-visible" role="img" aria-label={data.map((d) => `${d.label}: ${format(d.value)}`).join(", ")}>
           {[0, 0.5, 1].map((t) => (
             <line key={t} x1={0} x2={w} y1={padY + t * (h - padY * 2)} y2={padY + t * (h - padY * 2)} stroke={CHART.grid} strokeWidth={1} />
@@ -180,8 +180,8 @@ export function Trend({ data, max, color = CHART.green, suffix = "" }: { data: {
         </Tip>
       </div>
       <div className="mt-1.5 flex justify-between" aria-hidden>
-        <span className="text-[10px] font-medium text-muted">{data[0]?.label}</span>
-        <span className="text-[10px] font-medium text-muted">{data[last]?.label}</span>
+        <span className="text-[11px] font-medium text-muted">{data[0]?.label}</span>
+        <span className="text-[11px] font-medium text-muted">{data[last]?.label}</span>
       </div>
     </div>
   );
@@ -200,7 +200,7 @@ export function ActivityRings({ rings, size = 132 }: { rings: { label: string; v
           const f = Math.max(0, Math.min(1, ring.fraction));
           return (
             <g key={ring.label}>
-              <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={ring.color} strokeOpacity={0.16} strokeWidth={stroke} />
+              <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={CHART.track} strokeWidth={stroke} />
               {f > 0 ? <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={ring.color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${c * f} ${c}`} style={{ transition: "stroke-dasharray 700ms ease" }} /> : null}
             </g>
           );
@@ -211,8 +211,8 @@ export function ActivityRings({ rings, size = 132 }: { rings: { label: string; v
           <li key={ring.label} className="flex items-start gap-2">
             <span className="mt-[5px] h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: ring.color }} aria-hidden />
             <span className="min-w-0">
-              <span className="block text-[11.5px] text-muted">{ring.label}</span>
-              <span className="block text-[17px] font-semibold tabular-nums leading-tight text-text">{ring.value}</span>
+              <span className="block text-[12px] text-muted">{ring.label}</span>
+              <span className="block font-display text-[22px] leading-tight text-ink">{ring.value}</span>
             </span>
           </li>
         ))}
@@ -225,8 +225,7 @@ export function ActivityRings({ rings, size = 132 }: { rings: { label: string; v
 export function Heatmap({ columns, today }: { columns: ({ date: string; points: number | null } | null)[][]; today: string }) {
   const labelOf = (date: string) => formatDateNl(date, { weekday: "short", day: "numeric", month: "short" });
   const [active, setActive] = useState<string | null>(null);
-  const cell = (points: number | null) => (points === null ? "transparent" : points === 0 ? CHART.track : CHART.green);
-  const opacity = (points: number | null) => (points === null || points === 0 ? 1 : 0.25 + (points / DAILY_HABITS.length) * 0.75);
+  const cell = (points: number | null) => (points === null ? "transparent" : CHART.steps[Math.round((points / DAILY_HABITS.length) * (CHART.steps.length - 1))]);
   const activeCell = columns.flat().find((c) => c?.date === active) ?? null;
   return (
     <div onPointerLeave={() => setActive(null)}>
@@ -234,7 +233,7 @@ export function Heatmap({ columns, today }: { columns: ({ date: string; points: 
         <div className="mr-1 flex flex-col gap-[3px]" aria-hidden>
           {["ma", "di", "wo", "do", "vr", "za", "zo"].map((d, i) => (
             <span key={d} className="flex h-[15px] items-center">
-              <span className="text-[9px] text-muted">{i % 2 === 0 ? d : ""}</span>
+              <span className="text-[11px] text-muted">{i % 2 === 0 ? d : ""}</span>
             </span>
           ))}
         </div>
@@ -249,7 +248,7 @@ export function Heatmap({ columns, today }: { columns: ({ date: string; points: 
                   onClick={() => setActive(c.date)}
                   aria-label={`${labelOf(c.date)}: ${c.points === null ? "nog niet" : `${c.points} van ${DAILY_HABITS.length} punten`}`}
                   className={cn("h-[15px] w-full rounded-[4px]", c.date === today && "ring-2 ring-ink/60 ring-offset-1 ring-offset-[#ffffff]", c.points === null && "border border-dashed border-ink/15")}
-                  style={{ background: cell(c.points), opacity: opacity(c.points) }}
+                  style={{ background: cell(c.points) }}
                 />
               ) : (
                 <span key={ri} className="h-[15px]" />
@@ -260,14 +259,14 @@ export function Heatmap({ columns, today }: { columns: ({ date: string; points: 
       </div>
       <div className="mt-2.5 flex items-center justify-between gap-3">
         <span className="min-h-[16px] truncate">
-          <span className="text-[11.5px] text-muted">{activeCell ? `${labelOf(activeCell.date)}: ${activeCell.points === null ? "nog niet" : `${activeCell.points} van ${DAILY_HABITS.length} punten`}` : "Tik op een dag"}</span>
+          <span className="text-[12px] text-muted">{activeCell ? `${labelOf(activeCell.date)}: ${activeCell.points === null ? "nog niet" : `${activeCell.points} van ${DAILY_HABITS.length} punten`}` : "Tik op een dag"}</span>
         </span>
         <span className="flex shrink-0 items-center gap-1" aria-hidden>
-          <span className="text-[10px] text-muted">0</span>
+          <span className="text-[11px] text-muted">0</span>
           {[0, 1, 3, 5].map((p) => (
-            <span key={p} className="h-[11px] w-[11px] rounded-[3px]" style={{ background: cell(p), opacity: opacity(p) }} />
+            <span key={p} className="h-[11px] w-[11px] rounded-[3px]" style={{ background: cell(p) }} />
           ))}
-          <span className="text-[10px] text-muted">{DAILY_HABITS.length}</span>
+          <span className="text-[11px] text-muted">{DAILY_HABITS.length}</span>
         </span>
       </div>
     </div>
@@ -277,22 +276,22 @@ export function Heatmap({ columns, today }: { columns: ({ date: string; points: 
 /** Stat tile: label, value with unit, optional change against last week. */
 export function Stat({ label, value, unit, change, changeUnit = "", hint }: { label: string; value: string | number; unit?: string; change?: number | null; changeUnit?: string; hint?: string }) {
   return (
-    <div className="rounded-[18px] bg-[#ffffff] px-3.5 py-3 ring-1 ring-ink/[0.05]">
-      <p className="text-[11.5px] text-muted">{label}</p>
-      <p className="mt-0.5 font-sans text-[24px] font-semibold leading-tight tabular-nums text-text">
+    <div className="glass rounded-[20px] px-3.5 py-3">
+      <p className="text-[12px] text-muted">{label}</p>
+      <p className="mt-0.5 font-display text-[28px] leading-tight text-ink">
         {value}
-        {unit ? <span className="text-[13px] font-medium text-muted"> {unit}</span> : null}
+        {unit ? <span className="font-sans text-[13px] text-muted"> {unit}</span> : null}
       </p>
       {change !== undefined && change !== null ? (
         <p className="mt-0.5 text-[11px] tabular-nums text-muted">
-          <span className={cn("font-semibold", change > 0 ? "text-[#3f7a33]" : change < 0 ? "text-[#a14a1f]" : "text-muted")}>
+          <span className={cn("font-semibold", change > 0 ? "text-[#5c6a3a]" : change < 0 ? "text-[#8f4a2e]" : "text-muted")}>
             {change > 0 ? "▲" : change < 0 ? "▼" : "="} {Math.abs(change).toLocaleString("nl-NL")}
             {changeUnit}
           </span>{" "}
-          t.o.v. vorige week
+          vs. vorige week
         </p>
       ) : hint ? (
-        <p className="mt-0.5 text-[11px] text-muted">{hint}</p>
+        <p className="mt-0.5 text-[12px] text-muted">{hint}</p>
       ) : null}
     </div>
   );

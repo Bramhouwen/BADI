@@ -198,12 +198,12 @@ export function StrengthLogger({ session, exercises, last, today, mode }: { sess
       <Card className="flex items-center justify-between gap-3 p-3.5">
         {live ? (
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">Bezig</p>
+            <p className="text-[12.5px] text-muted">Bezig</p>
             <LiveClock timer={timer} />
           </div>
         ) : (
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">Duur</p>
+            <p className="text-[12.5px] text-muted">Duur</p>
             <div className="mt-1 flex items-center gap-1.5">
               <Input type="number" inputMode="numeric" min={0} max={23} value={hours || ""} placeholder="0" aria-label="Uren" className="h-10 w-14 rounded-[12px] px-2 py-0 text-center" onChange={(e) => { setHours(Math.max(0, Math.min(23, Math.round(Number(e.target.value)) || 0))); mark(); }} />
               <span className="text-[12px] text-muted">uur</span>
@@ -268,7 +268,7 @@ export function StrengthLogger({ session, exercises, last, today, mode }: { sess
               <div className="flex items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-medium text-text">{ex.name}</p>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-[12px] text-muted">
                     {muscleLabel(ex.muscle_group)}
                     {prev ? ` · vorige keer: ${prevLabel(ex.exercise_id, ex.measure)}` : ""}
                   </p>
@@ -285,7 +285,7 @@ export function StrengthLogger({ session, exercises, last, today, mode }: { sess
                 </button>
               </div>
 
-              <div className={cn("mt-3 grid items-center gap-2 px-1 text-[10.5px] font-medium uppercase tracking-wide text-muted", setGrid(ex.measure, after))}>
+              <div className={cn("mt-3 grid items-center gap-2 px-1 text-[12.5px] text-muted", setGrid(ex.measure, after))}>
                 <span>Set</span>
                 {ex.measure === "time" ? <span>Tijd</span> : (
                   <>
@@ -374,7 +374,7 @@ export function StrengthLogger({ session, exercises, last, today, mode }: { sess
           <Button size="lg" className="w-full" onClick={finish} loading={pending}>
             {after ? "Training opslaan" : "Training afronden"}
           </Button>
-          <p className="text-center text-[11px] text-muted">{savedAt ? "Concept automatisch opgeslagen." : isDirty ? "Wijzigingen worden opgeslagen…" : "Je concept wordt automatisch bewaard."}</p>
+          <p className="text-center text-[12px] text-muted">{savedAt ? "Concept automatisch opgeslagen." : isDirty ? "Wijzigingen worden opgeslagen…" : "Je concept wordt automatisch bewaard."}</p>
           <DiscardDraftButton
             id={session.id}
             variant="text"

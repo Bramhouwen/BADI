@@ -183,9 +183,9 @@ function TemplateCard({
   const [name, setName] = useState(template.name);
   return (
     <Card className="space-y-3">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
         <IconBadge icon={meta.icon} size="sm" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 basis-[calc(100%-48px)]">
           {renaming ? (
             <div className="flex gap-2">
               <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="h-10 py-0" />
@@ -196,19 +196,19 @@ function TemplateCard({
           ) : (
             <>
               <p className="truncate text-[15px] font-medium text-text">{template.name}</p>
-              <p className="text-[11px] text-muted">
+              <p className="text-[12px] text-muted">
                 {meta.label} · {template.exercises.length} {template.exercises.length === 1 ? "oefening" : "oefeningen"}
               </p>
             </>
           )}
         </div>
-        <button type="button" onClick={() => setRenaming((r) => !r)} className="soft flex h-8 w-8 items-center justify-center rounded-full" aria-label="Naam wijzigen">
+        <button type="button" onClick={() => setRenaming((r) => !r)} className="soft flex h-9 w-9 items-center justify-center rounded-full" aria-label="Naam wijzigen">
           <Pencil className="h-3.5 w-3.5" strokeWidth={1.6} />
         </button>
-        <button type="button" disabled={index === 0} onClick={() => run(() => moveTemplate(planId, template.id, "up"))} className="soft flex h-8 w-8 items-center justify-center rounded-full disabled:opacity-30" aria-label="Omhoog">
+        <button type="button" disabled={index === 0} onClick={() => run(() => moveTemplate(planId, template.id, "up"))} className="soft flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-30" aria-label="Omhoog">
           <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.6} />
         </button>
-        <button type="button" disabled={index === count - 1} onClick={() => run(() => moveTemplate(planId, template.id, "down"))} className="soft flex h-8 w-8 items-center justify-center rounded-full disabled:opacity-30" aria-label="Omlaag">
+        <button type="button" disabled={index === count - 1} onClick={() => run(() => moveTemplate(planId, template.id, "down"))} className="soft flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-30" aria-label="Omlaag">
           <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.6} />
         </button>
         <button
@@ -217,7 +217,7 @@ function TemplateCard({
             if (!confirm(`Workout “${template.name}” verwijderen?`)) return;
             run(() => deleteTemplate(template.id));
           }}
-          className="soft flex h-8 w-8 items-center justify-center rounded-full hover:text-danger"
+          className="soft flex h-9 w-9 items-center justify-center rounded-full hover:text-danger"
           aria-label="Workout verwijderen"
         >
           <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -258,48 +258,48 @@ function TemplateExerciseRowView({ row, index, count, templateId, run }: { row: 
   const [seconds, setSeconds] = useState<number | null>(row.target_seconds);
   const [weight, setWeight] = useState<string>(decimalText(row.target_weight_kg));
   return (
-    <li className="rounded-[14px] bg-blush/60 px-3 py-2">
-      <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1">
+    <li className="rounded-[18px] bg-bg-2 px-3.5 py-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 basis-full">
           <p className="truncate text-[13.5px] font-medium text-text">{row.name}</p>
-          <p className="text-[11px] text-muted">
+          <p className="text-[12px] text-muted">
             {muscleLabel(row.muscle_group)} · {targetLabel(row)}
           </p>
         </div>
         <ExerciseDemoButton name={row.name} subtitle={muscleLabel(row.muscle_group)} className="bg-white/80" />
-        <button type="button" onClick={() => setEditing((e) => !e)} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80" aria-label="Doelen aanpassen">
+        <button type="button" onClick={() => setEditing((e) => !e)} className="flex h-9 w-9 items-center justify-center rounded-full bg-white" aria-label="Doelen aanpassen">
           <Pencil className="h-3.5 w-3.5" strokeWidth={1.6} />
         </button>
-        <button type="button" disabled={index === 0} onClick={() => run(() => moveTemplateExercise(templateId, row.id, "up"))} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 disabled:opacity-30" aria-label="Omhoog">
+        <button type="button" disabled={index === 0} onClick={() => run(() => moveTemplateExercise(templateId, row.id, "up"))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white disabled:opacity-30" aria-label="Omhoog">
           <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.6} />
         </button>
-        <button type="button" disabled={index === count - 1} onClick={() => run(() => moveTemplateExercise(templateId, row.id, "down"))} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 disabled:opacity-30" aria-label="Omlaag">
+        <button type="button" disabled={index === count - 1} onClick={() => run(() => moveTemplateExercise(templateId, row.id, "down"))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white disabled:opacity-30" aria-label="Omlaag">
           <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.6} />
         </button>
-        <button type="button" onClick={() => run(() => removeTemplateExercise(row.id))} className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 hover:text-danger" aria-label="Verwijderen">
+        <button type="button" onClick={() => run(() => removeTemplateExercise(row.id))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white hover:text-danger" aria-label="Verwijderen">
           <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
         </button>
       </div>
       {editing ? (
         <div className={cn("mt-2 grid items-end gap-2", timed ? "grid-cols-[64px_1fr_auto]" : "grid-cols-[1fr_1fr_1fr_auto]")}>
           <div>
-            <Label className="mb-1 text-[11px]">Sets</Label>
+            <Label className="mb-1 text-[12px]">Sets</Label>
             <Input type="number" min={1} max={20} value={sets} onChange={(e) => setSets(Math.max(1, Math.min(20, Number(e.target.value) || 1)))} className="h-10 py-0 text-center" />
           </div>
           {timed ? (
             <div>
-              <Label className="mb-1 text-[11px]">Tijd per set</Label>
+              <Label className="mb-1 text-[12px]">Tijd per set</Label>
               <DurationInput value={seconds} onValue={setSeconds} label="Tijd per set" />
             </div>
           ) : (
             <div>
-              <Label className="mb-1 text-[11px]">Herh.</Label>
+              <Label className="mb-1 text-[12px]">Herh.</Label>
               <Input type="number" inputMode="numeric" min={1} max={500} value={reps} onChange={(e) => setReps(e.target.value)} className="h-10 py-0 text-center" placeholder="–" />
             </div>
           )}
           {timed ? null : (
             <div>
-              <Label className="mb-1 text-[11px]">kg</Label>
+              <Label className="mb-1 text-[12px]">kg</Label>
               <Input type="text" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} className="h-10 py-0 text-center" placeholder="–" />
             </div>
           )}

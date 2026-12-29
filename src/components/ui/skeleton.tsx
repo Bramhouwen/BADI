@@ -17,3 +17,18 @@ export function PageSkeleton() {
     </div>
   );
 }
+
+/** Placeholder for pages that open with a full-bleed photo, so nothing jumps when it arrives. */
+export function HeroSkeleton() {
+  return (
+    <div className="mx-auto w-full max-w-lg">
+      <div data-hero className="relative z-[35]">
+        <Skeleton className="w-full !rounded-none !rounded-b-[44px] h-[calc(var(--sat)+340px)]" />
+      </div>
+      <div className="space-y-4 px-5 pt-6">
+        <Skeleton className="h-24 w-full rounded-[24px]" />
+        <Skeleton className="h-24 w-full rounded-[24px]" />
+      </div>
+    </div>
+  );
+}

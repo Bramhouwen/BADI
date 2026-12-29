@@ -70,7 +70,7 @@ export function WorkoutPlayer({
           <div className="aspect-[2/1] w-full" />
         )}
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 shadow-sm backdrop-blur">
-          <span className="text-[11.5px] font-semibold tabular-nums text-ink">
+          <span className="text-[12px] font-semibold tabular-nums text-ink">
             {index + 1} / {items.length}
           </span>
         </span>
@@ -109,7 +109,7 @@ export function WorkoutPlayer({
               >
                 {/* Buttons inherit color from globals.css, so the colors sit on the spans. */}
                 <span className={cn("flex h-7 w-7 items-center justify-center rounded-full", s.completed ? "bg-white/25 text-white" : "bg-[#f8f4ee] text-ink")}>
-                  {s.completed ? <Check className="h-3.5 w-3.5" strokeWidth={2.4} /> : <span className="text-[11.5px] font-semibold tabular-nums">{n + 1}</span>}
+                  {s.completed ? <Check className="h-3.5 w-3.5" strokeWidth={2.4} /> : <span className="text-[12px] font-semibold tabular-nums">{n + 1}</span>}
                 </span>
                 <span className={cn("text-[13.5px] font-medium tabular-nums", s.completed ? "text-white" : "text-ink")}>{setLabel(s, ex.measure)}</span>
               </motion.button>
@@ -139,9 +139,9 @@ export function WorkoutPlayer({
             <ExerciseThumb name={next.name} className="block h-full w-full" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted">Hierna</span>
+            <span className="block text-[12.5px] text-muted">Hierna</span>
             <span className="block truncate text-[14.5px] font-medium text-text">{next.name}</span>
-            <span className="block truncate text-[11.5px] text-muted">
+            <span className="block truncate text-[12px] text-muted">
               {next.sets.length} {next.sets.length === 1 ? "set" : "sets"}
               {next.sets[0] ? ` · ${setLabel(next.sets[0], next.measure)}` : ""}
             </span>

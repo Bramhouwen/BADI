@@ -39,7 +39,7 @@ export function SharingSettings({ initial }: { initial: SharingFlags }) {
             <label key={o.key} className="flex cursor-pointer items-center gap-3 px-2.5 py-3">
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-medium text-text">{o.label}</span>
-                <span className="block text-[11.5px] leading-snug text-muted">{o.hint}</span>
+                <span className="block text-[12px] leading-snug text-muted">{o.hint}</span>
               </span>
               <input
                 type="checkbox"
@@ -53,7 +53,7 @@ export function SharingSettings({ initial }: { initial: SharingFlags }) {
                 aria-hidden
                 className={cn(
                   "relative h-[26px] w-[44px] shrink-0 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-sage/60",
-                  on ? "bg-sage" : "bg-ink/15",
+                  on ? "bg-sage" : "bg-tile-2",
                 )}
               >
                 <span className={cn("absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all", on ? "left-[21px]" : "left-[3px]")} />

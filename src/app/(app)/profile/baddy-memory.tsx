@@ -56,7 +56,7 @@ export function BaddyMemory({ initial }: { initial: Memory[] }) {
             <li key={m.id} className="flex items-start gap-2 rounded-[14px] bg-blush/60 py-2 pl-3 pr-1.5">
               <span className="min-w-0 flex-1 text-[13.5px] leading-snug text-text">
                 {m.content}
-                <span className="ml-1.5 text-[11px] text-muted">{m.source === "coach" ? "door Baddy" : "door jou"}</span>
+                <span className="ml-1.5 text-[12px] text-muted">{m.source === "coach" ? "door Baddy" : "door jou"}</span>
               </span>
               <button type="button" onClick={() => remove(m.id)} disabled={pending} aria-label={`Vergeet: ${m.content}`} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:bg-white hover:text-ink">
                 <X className="h-4 w-4" strokeWidth={1.7} />

@@ -4,9 +4,10 @@ import { requireContext } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { addDays, todayKey, weekdayShortNl } from "@/lib/dates";
 import { WATER_GOAL_ML } from "@/lib/constants";
-import { Page, PageTitle } from "@/components/ui/page";
+import { Page } from "@/components/ui/page";
+import { PhotoHero } from "@/components/ui/photo-hero";
 import { AskBaddyLink } from "@/components/coach/ask-baddy";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { WaterTracker } from "@/components/water/water-tracker";
 import { formatMl } from "@/lib/format";
@@ -37,8 +38,9 @@ async function Content() {
 
   return (
     <Page className="space-y-6">
-      <PageTitle title="Water" subtitle={`Richtlijn: ${formatMl(WATER_GOAL_ML)} per dag. Jouw behoefte kan anders zijn.`} back="/" />
+      <PhotoHero src="/photos/leven/water.jpg" position="50% 62%" height={380} title="Water" subtitle={`Richtlijn: ${formatMl(WATER_GOAL_ML)} per dag. Jouw behoefte kan anders zijn.`} back="/">
       <WaterTracker total={total} goal={WATER_GOAL_ML} variant="full" bottles={(bottleRows ?? []) as { id: string; name: string; amount_ml: number }[]} />
+      </PhotoHero>
       <AskBaddyLink question="Geef me praktische tips om dagelijks 2,5 tot 3 liter water te drinken" label="Tips van Baddy voor meer water" />
 
       <section>
@@ -53,7 +55,7 @@ async function Content() {
                   <div className="flex h-28 w-full items-end rounded-full bg-tile-2/70">
                     <div className={cn("w-full rounded-full transition-all", hit ? "bg-water-deep" : "bg-water/70")} style={{ height: `${h}%` }} aria-label={`${d}: ${formatMl(ml)}`} />
                   </div>
-                  <span className={cn("text-[11px] font-semibold uppercase", d === today ? "text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
+                  <span className={cn("text-[12px] ", d === today ? "font-medium text-ink" : "text-muted")}>{weekdayShortNl(d)}</span>
                 </div>
               );
             })}
@@ -73,7 +75,7 @@ async function Content() {
 
 export default function WaterPage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content />
     </Suspense>
   );

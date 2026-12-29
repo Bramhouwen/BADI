@@ -2,7 +2,7 @@ import Image from "next/image";
 import { cn, initials } from "@/lib/utils";
 
 const sizes = {
-  xs: "h-7 w-7 text-[11px]",
+  xs: "h-7 w-7 text-[12px]",
   sm: "h-9 w-9 text-xs",
   md: "h-12 w-12 text-sm",
   lg: "h-16 w-16 text-lg",

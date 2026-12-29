@@ -36,13 +36,22 @@ export const ACTIVITY_TYPE_KEYS = ACTIVITY_TYPES.map((a) => a.key) as ActivityTy
 
 /** The six ways to move on the Beweging page, each with its own photo. */
 export const MOVE_TILES: { key: ActivityType; label: string; meta: string; photo: string; position?: string }[] = [
-  { key: "run", label: "Hardlopen", meta: "Afstand, duur en tempo", photo: "/photos/beweging/hardlopen.jpg", position: "50% 55%" },
-  { key: "strength", label: "Kracht", meta: "Oefeningen en sets", photo: "/photos/beweging/kracht.jpg", position: "50% 35%" },
-  { key: "pilates", label: "Pilates", meta: "Mat of reformer", photo: "/photos/beweging/pilates.jpg", position: "50% 55%" },
-  { key: "yoga", label: "Mobiliteit", meta: "10 tot 20 minuten", photo: "/photos/beweging/mobiliteit.jpg", position: "50% 60%" },
-  { key: "walk", label: "Wandelen", meta: "Alleen of samen", photo: "/photos/beweging/wandelen.jpg", position: "50% 55%" },
-  { key: "swim", label: "Zwemmen", meta: "Baantjes of buiten", photo: "/photos/beweging/zwemmen.jpg", position: "45% 62%" },
+  { key: "run", label: "Hardlopen", meta: "Afstand, duur en tempo", photo: "/photos/leven/beweging/hardlopen.jpg", position: "50% 55%" },
+  { key: "strength", label: "Kracht", meta: "Oefeningen en sets", photo: "/photos/leven/beweging/kracht.jpg", position: "50% 35%" },
+  { key: "pilates", label: "Pilates", meta: "Mat of reformer", photo: "/photos/leven/beweging/pilates.jpg", position: "50% 55%" },
+  { key: "yoga", label: "Mobiliteit", meta: "10 tot 20 minuten", photo: "/photos/leven/beweging/mobiliteit.jpg", position: "50% 60%" },
+  { key: "walk", label: "Wandelen", meta: "Alleen of samen", photo: "/photos/leven/beweging/wandelen.jpg", position: "50% 55%" },
+  { key: "swim", label: "Zwemmen", meta: "Baantjes of buiten", photo: "/photos/leven/beweging/zwemmen.jpg", position: "45% 62%" },
 ];
+
+/** Lifestyle photo of an activity type, for page openers and list thumbnails. */
+export function activityPhoto(key: string): { src: string; position: string } {
+  const tile = MOVE_TILES.find((t) => t.key === key);
+  if (tile) return { src: tile.photo, position: tile.position ?? "50% 50%" };
+  if (key === "cycle") return { src: "/photos/leven/beweging/fietsen.jpg", position: "45% 65%" };
+  if (key === "hiit") return { src: "/photos/leven/beweging/hiit.jpg", position: "50% 38%" };
+  return { src: "/photos/leven/performance.jpg", position: "60% 68%" };
+}
 
 export function activityMeta(key: string): ActivityMeta {
   return ACTIVITY_TYPES.find((a) => a.key === key) ?? ACTIVITY_TYPES[ACTIVITY_TYPES.length - 1];

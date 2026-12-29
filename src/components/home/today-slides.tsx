@@ -35,14 +35,14 @@ export function TodayCarousel({ children, label }: { children: ReactNode; label:
     <section aria-label={label} aria-roledescription="carousel">
       <div ref={track} className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-px-5 px-5 pb-1">
         {slides.map((slide, i) => (
-          <div key={i} className="w-[calc(100%-30px)] shrink-0 snap-start" aria-roledescription="slide" aria-label={`${i + 1} van ${slides.length}`}>
+          <div key={i} className="w-[calc(100%-30px)] flex shrink-0 snap-start [&>*]:w-full" aria-roledescription="slide" aria-label={`${i + 1} van ${slides.length}`}>
             {slide}
           </div>
         ))}
       </div>
       <div className="mt-2.5 flex justify-center gap-1.5">
         {slides.map((_, i) => (
-          <button key={i} type="button" onClick={() => go(i)} aria-label={`Kaart ${i + 1}`} aria-current={active === i} className="flex h-4 items-center px-0.5">
+          <button key={i} type="button" onClick={() => go(i)} aria-label={`Kaart ${i + 1}`} aria-current={active === i} className="flex h-6 items-center px-0.5">
             <span className={cn("block h-1.5 rounded-full transition-all", active === i ? "w-5 bg-ink" : "w-1.5 bg-ink/20")} />
           </button>
         ))}
@@ -52,7 +52,7 @@ export function TodayCarousel({ children, label }: { children: ReactNode; label:
 }
 
 function SlideShell({ children, href, className }: { children: ReactNode; href?: string; className?: string }) {
-  const cls = cn("glass flex min-h-[172px] flex-col justify-between rounded-[22px] p-5", className);
+  const cls = cn("glass flex h-full min-h-[184px] flex-col justify-between rounded-[26px] p-5", className);
   return href ? (
     <Link href={href} className={cls}>
       {children}
@@ -65,8 +65,8 @@ function SlideShell({ children, href, className }: { children: ReactNode; href?:
 function Eyebrow({ icon: Icon, children }: { icon: typeof Flame; children: ReactNode }) {
   return (
     <p className="flex items-center gap-1.5">
-      <Icon className="h-3.5 w-3.5 text-ink/60" strokeWidth={1.8} aria-hidden />
-      <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted">{children}</span>
+      <Icon className="h-4 w-4 text-ink" strokeWidth={1.5} aria-hidden />
+      <span className="text-[13px] text-muted">{children}</span>
     </p>
   );
 }
@@ -77,14 +77,14 @@ export function WeekSlide({ fraction, earned, bonus = 0, total, streak }: { frac
     <SlideShell href="/dashboard">
       <div>
         <Eyebrow icon={Flame}>Jouw week</Eyebrow>
-        <p className="mt-2 font-sans text-[48px] font-semibold leading-none tabular-nums text-text">
+        <p className="mt-2 font-display text-[52px] leading-none text-ink">
           {Math.round(fraction * 100)}
-          <span className="text-[20px] font-medium text-muted">%</span>
+          <span className="text-[26px] text-muted">%</span>
         </p>
       </div>
       <div>
-        <div className="h-2 overflow-hidden rounded-full" style={{ background: CHART.track }} aria-hidden>
-          <div className="h-full rounded-full" style={{ width: `${Math.max(fraction > 0 ? 3 : 0, fraction * 100)}%`, background: CHART.green }} />
+        <div className="h-1.5 overflow-hidden rounded-full" style={{ background: CHART.track }} aria-hidden>
+          <div className="h-full rounded-full" style={{ width: `${Math.max(fraction > 0 ? 3 : 0, fraction * 100)}%`, background: CHART.main }} />
         </div>
         <p className="mt-2 flex items-center justify-between gap-2">
           <span className="text-[12px] text-muted">
@@ -107,14 +107,14 @@ export function StepsSlide({ total, goal, points, maxPoints }: { total: number; 
     <SlideShell href="/checkin">
       <div>
         <Eyebrow icon={Footprints}>Stappen deze week</Eyebrow>
-        <p className="mt-2 font-sans text-[40px] font-semibold leading-none tabular-nums text-text">
+        <p className="mt-2 font-display text-[44px] leading-none text-ink">
           {nl.format(total)}
-          <span className="text-[18px] font-medium text-muted"> van {nl.format(goal)}</span>
+          <span className="text-[22px] text-muted"> van {nl.format(goal)}</span>
         </p>
       </div>
       <div>
-        <div className="h-2 overflow-hidden rounded-full" style={{ background: CHART.track }} aria-hidden>
-          <div className="h-full rounded-full" style={{ width: `${fraction * 100}%`, background: CHART.green }} />
+        <div className="h-1.5 overflow-hidden rounded-full" style={{ background: CHART.track }} aria-hidden>
+          <div className="h-full rounded-full" style={{ width: `${fraction * 100}%`, background: CHART.main }} />
         </div>
         <p className="mt-2 flex items-center justify-between gap-2">
           <span className="text-[12px] text-muted">
@@ -154,22 +154,22 @@ export function WaterSlide({ total, goal }: { total: number; goal: number }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <Eyebrow icon={Droplets}>Water vandaag</Eyebrow>
-          <p className="mt-2 font-sans text-[40px] font-semibold leading-none tabular-nums text-text">
+          <p className="mt-2 font-display text-[44px] leading-none text-ink">
             {liters(ml)}
-            <span className="text-[18px] font-medium text-muted"> van {liters(goal)} l</span>
+            <span className="text-[22px] text-muted"> van {liters(goal)} l</span>
           </p>
         </div>
-        <Link href="/water" className="shrink-0 rounded-full bg-white/80 px-3 py-1.5 shadow-sm">
+        <Link href="/water" className="shrink-0 rounded-full border border-[#e4ddcc] px-3.5 py-1.5">
           <span className="text-[12px] font-medium text-ink">Water</span>
         </Link>
       </div>
       <div>
-        <div className="h-2 overflow-hidden rounded-full" style={{ background: CHART.track }} aria-hidden>
-          <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${fraction * 100}%`, background: CHART.blue }} />
+        <div className="h-1.5 overflow-hidden rounded-full" style={{ background: CHART.track }} aria-hidden>
+          <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${fraction * 100}%`, background: CHART.slate }} />
         </div>
         <div className="mt-3 flex gap-2">
           {[250, 500].map((n) => (
-            <button key={n} type="button" onClick={() => add(n)} className="flex h-9 flex-1 items-center justify-center gap-1 rounded-full bg-white shadow-sm ring-1 ring-ink/[0.06] active:scale-[0.98]">
+            <button key={n} type="button" onClick={() => add(n)} className="flex h-10 flex-1 items-center justify-center gap-1 rounded-full border border-[#e4ddcc] bg-white active:scale-[0.98]">
               <Plus className="h-3.5 w-3.5 text-ink" strokeWidth={2} />
               <span className="text-[13px] font-medium text-ink">{n} ml</span>
             </button>
@@ -192,7 +192,7 @@ export function TrainingSlide({ run, strength, runTarget, strengthTarget, last }
       </div>
       <div className="flex gap-[3px]" aria-hidden>
         {Array.from({ length: target }).map((_, i) => (
-          <span key={i} className="h-2 flex-1 rounded-full" style={{ background: i < done ? color : CHART.track }} />
+          <span key={i} className="h-1.5 flex-1 rounded-full" style={{ background: i < done ? color : CHART.track }} />
         ))}
       </div>
     </div>
@@ -206,10 +206,10 @@ export function TrainingSlide({ run, strength, runTarget, strengthTarget, last }
         </Link>
       </div>
       <div className="space-y-2.5">
-        {bar(run, runTarget, CHART.orange, "Hardlopen")}
-        {bar(strength, strengthTarget, CHART.blue, "Kracht")}
+        {bar(run, runTarget, CHART.clay, "Hardlopen")}
+        {bar(strength, strengthTarget, CHART.slate, "Kracht")}
         <p className="truncate">
-          <span className="text-[11.5px] text-muted">{last ? `Laatste: ${last}` : "Nog geen training deze challenge"}</span>
+          <span className="text-[12px] text-muted">{last ? `Laatste: ${last}` : "Nog geen training deze challenge"}</span>
         </p>
       </div>
     </SlideShell>

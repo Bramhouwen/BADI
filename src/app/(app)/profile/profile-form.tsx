@@ -13,7 +13,7 @@ export function ProfileForm({ displayName, avatarUrl, avatarPath, userId }: { di
   const [pending, start] = useTransition();
   const toast = useToast();
   return (
-    <Card>
+    <Card className="rounded-[26px] p-5">
       <form
         className="space-y-4"
         onSubmit={(e) => {

@@ -31,7 +31,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ type?: string
         {[{ key: "", label: "Alles" }, ...ACTIVITY_TYPES.map((a) => ({ key: a.key, label: a.label }))].map((f) => {
           const on = (type ?? "") === f.key;
           return (
-            <Link key={f.key} role="tab" aria-selected={on} href={f.key ? `/fitness/history?type=${f.key}` : "/fitness/history"} className={cn("shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-medium", on ? "espresso shadow-none" : "soft hover:bg-blush-2")}>
+            <Link key={f.key} role="tab" aria-selected={on} href={f.key ? `/fitness/history?type=${f.key}` : "/fitness/history"} className={cn("shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px]", on ? "border border-ink font-medium text-ink" : "border border-[#e4ddcc] text-muted hover:bg-blush/40")}>
               {f.label}
             </Link>
           );

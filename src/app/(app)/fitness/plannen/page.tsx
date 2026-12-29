@@ -3,7 +3,7 @@ import { getSquad, requireContext } from "@/lib/data";
 import { signedUrlMap } from "@/lib/storage";
 import { isValidDateKey, todayKey } from "@/lib/dates";
 import { Page } from "@/components/ui/page";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { PhotoHero } from "@/components/ui/photo-hero";
 import { PlanForm } from "@/components/agenda/plan-form";
 
@@ -19,7 +19,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
 
   return (
     <Page className="space-y-6">
-      <PhotoHero src="/photos/plannen.jpg" position="50% 62%" back={`/fitness/agenda?dag=${day}`} eyebrow="Agenda" title="Plan je beweging" height={220} />
+      <PhotoHero src="/photos/leven/plannen.jpg" position="50% 62%" back={`/fitness/agenda?dag=${day}`} eyebrow="Agenda" title="Plan je beweging" height={320} />
       <PlanForm
         defaultDate={day}
         members={squad.map((m) => ({ id: m.user_id, name: m.profile.display_name, avatar: m.profile.avatar_path ? avatars.get(m.profile.avatar_path) ?? null : null }))}
@@ -30,7 +30,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
 
 export default function PlanPage({ searchParams }: PageProps<"/fitness/plannen">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

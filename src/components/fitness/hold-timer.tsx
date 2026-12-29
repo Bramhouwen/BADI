@@ -138,10 +138,10 @@ export function HoldTimer({ setNumber, target, onDone, onEdit }: { setNumber: nu
   const progress = phase.kind === "prep" ? 1 - phase.left / PREP_SECONDS : target ? Math.min(1, phase.held / target) : 0;
   return (
     <div className="glass rounded-[22px] p-4 text-center" role="timer" aria-live="off">
-      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">{phase.kind === "prep" ? "Maak je klaar" : `Set ${setNumber} · houd vast`}</p>
+      <p className="text-[12.5px] text-muted">{phase.kind === "prep" ? "Maak je klaar" : `Set ${setNumber} · houd vast`}</p>
       <p className={cn("mt-1 font-display text-[64px] leading-none tabular-nums", phase.kind === "prep" ? "text-muted" : "text-text")}>{phase.kind === "prep" ? shown : clock(shown)}</p>
       {phase.kind === "hold" && target === null ? <p className="mt-1 text-[12px] text-muted">Tik op Stoppen als je loslaat</p> : null}
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-ink/10" aria-hidden>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-tile-2" aria-hidden>
         <div className={cn("h-full rounded-full", phase.kind === "prep" ? "bg-ink/30" : "bg-sage")} style={{ width: `${progress * 100}%` }} />
       </div>
       <div className="mt-4 flex gap-2">

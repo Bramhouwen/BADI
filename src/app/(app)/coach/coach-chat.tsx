@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowUp, Bookmark, Brain, Check, ChefHat, Dumbbell, RotateCcw, ThumbsDown, ThumbsUp } from "lucide-react";
@@ -60,7 +61,7 @@ function RefCard({ refItem }: { refItem: StoredRef }) {
         {recipe ? <ChefHat className="h-[18px] w-[18px]" strokeWidth={1.6} /> : <Dumbbell className="h-[18px] w-[18px]" strokeWidth={1.6} />}
       </span>
       <span className="min-w-0">
-        <span className="block text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted">{recipe ? "In de Kitchen" : "In Fitness"}</span>
+        <span className="block text-[12.5px] text-muted">{recipe ? "In de Kitchen" : "In Fitness"}</span>
         <span className="block truncate text-[13.5px] font-medium text-text">{refItem.name}</span>
       </span>
     </Link>
@@ -192,10 +193,13 @@ export function CoachChat({ initial, prefill, autoSend = false, available }: { i
     else setMessages([]);
   }
 
+  // Before the first message her photo fills the top of the screen.
+  const opening = messages.length === 0;
+
   return (
-    <div className="chat-thread mx-auto w-full max-w-3xl px-4" style={{ paddingTop: "calc(var(--sat) + 78px)" }}>
+    <div className="chat-thread mx-auto w-full max-w-3xl px-4" style={{ paddingTop: opening ? 0 : "calc(var(--sat) + 78px)" }}>
       {/* Full-screen header, like the squad chats: the app header and tab bar are hidden here. */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#f8f4ee]/92 backdrop-blur-md" style={{ paddingTop: "var(--sat)" }}>
+      <header className={cn("fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#f8f4ee]/92 backdrop-blur-md", opening && "hidden")} style={{ paddingTop: "var(--sat)" }}>
         <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-2.5 px-3">
           <button
             type="button"
@@ -222,15 +226,30 @@ export function CoachChat({ initial, prefill, autoSend = false, available }: { i
       </header>
 
       {!available ? (
-        <p className="soft mb-4 rounded-[16px] px-4 py-3 text-[13px] leading-snug">Baddy is nog niet gekoppeld. Zodra de beheerder een Anthropic API-sleutel heeft ingesteld, kun je hier vragen stellen.</p>
+        <p className="soft order-1 mb-4 rounded-[16px] px-4 py-3 text-[13px] leading-snug">Baddy is nog niet gekoppeld. Zodra de beheerder een Anthropic API-sleutel heeft ingesteld, kun je hier vragen stellen.</p>
       ) : null}
 
       <div className="space-y-3" style={{ paddingBottom: "calc(var(--sab) + 92px)" }} aria-live="polite">
         {messages.length === 0 ? (
-          <div className="space-y-2 pt-2">
-            <p className="px-1 text-[12.5px] text-muted">Begin met een vraag, of kies er een:</p>
+          <div className="space-y-2 pt-1">
+            <div className="relative z-[35] -mx-4 -mt-1 mb-5 overflow-hidden rounded-b-[44px] bg-ink" style={{ height: "calc(var(--sat) + 420px)" }}>
+              <Image src="/brand/baddy-large.jpg" alt="" fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover object-[50%_30%]" />
+              <span className="hero-shade absolute inset-0" aria-hidden />
+              <div className="absolute inset-x-5 flex items-center justify-between" style={{ top: "calc(var(--sat) + 14px)" }}>
+                <button type="button" onClick={() => (window.history.length > 1 ? router.back() : router.push("/squad"))} className="frost flex h-11 w-11 items-center justify-center rounded-full text-paper" aria-label="Terug">
+                  <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
+                </button>
+                <Link href="/profile#baddy-geheugen" aria-label="Wat Baddy weet" className="frost flex h-11 w-11 items-center justify-center rounded-full text-paper">
+                  <Brain className="h-[18px] w-[18px]" strokeWidth={1.6} />
+                </Link>
+              </div>
+              <div className="absolute inset-x-5 bottom-7 text-paper">
+                <p className="text-[13px] text-paper/95">Baddy, je coach</p>
+                <h1 className="mt-0.5 text-balance font-display text-[36px] leading-[1.04] text-paper">Waar kan ik je mee helpen?</h1>
+              </div>
+            </div>
             {STARTERS.map((s) => (
-              <button key={s} type="button" disabled={busy || !available} onClick={() => ask(s)} className="glass block w-full rounded-[16px] px-4 py-3 text-left text-[14px] text-text hover:bg-blush/40 disabled:opacity-60">
+              <button key={s} type="button" disabled={busy || !available} onClick={() => ask(s)} className="glass block w-full rounded-[20px] px-4 py-3.5 text-left text-[14px] text-text hover:bg-blush/40 disabled:opacity-60">
                 {s}
               </button>
             ))}

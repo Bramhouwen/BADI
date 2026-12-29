@@ -330,7 +330,7 @@ export function ChatThread(props: Props) {
           {group ? (
             <div className="flex shrink-0 -space-x-3" aria-hidden>
               {[...memberOrder.filter((id) => id !== me), me].slice(0, 3).map((id) => (
-                <Avatar key={id} name={nameOf(id)} src={members[id]?.avatar} size="sm" className="h-9 w-9 text-[11px] ring-2 ring-[#f8f4ee]" />
+                <Avatar key={id} name={nameOf(id)} src={members[id]?.avatar} size="sm" className="h-9 w-9 text-[12px] ring-2 ring-[#f8f4ee]" />
               ))}
             </div>
           ) : (
@@ -369,7 +369,7 @@ export function ChatThread(props: Props) {
         {days.map((day) => (
           <section key={day.date} className="mb-3" aria-label={day.label}>
             <div className="sticky z-10 mb-3 flex justify-center" style={{ top: "calc(var(--sat) + 70px)" }}>
-              <span className="rounded-full bg-white/90 px-3 py-1 text-[11.5px] font-medium text-ink/70 shadow-sm">{day.label}</span>
+              <span className="rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium text-ink/70 shadow-sm">{day.label}</span>
             </div>
             <div className="space-y-2">
               {day.runs.map((run) => {
@@ -388,7 +388,7 @@ export function ChatThread(props: Props) {
                         const { text: shownBody, links: appLinks } = extractAppLinks(m.body ?? "");
                         const read = !group && mine && readByPeer(m, peerLastRead);
                         const meta = (
-                          <span className={cn("float-right ml-2 mt-1.5 flex translate-y-[3px] items-center gap-0.5 text-[10.5px] tabular-nums leading-none", mine ? "text-paper/65" : "text-muted")}>
+                          <span className={cn("float-right ml-2 mt-1.5 flex translate-y-[3px] items-center gap-0.5 text-[12px] tabular-nums leading-none", mine ? "text-paper/65" : "text-muted")}>
                             {formatTime(m.created_at, tz)}
                             {mine && !group ? (
                               m.pending ? <Clock3 className="h-3 w-3" strokeWidth={2} aria-label="Wordt verstuurd" /> : read ? <CheckCheck className="h-3.5 w-3.5 text-[#9fd3a8]" strokeWidth={2.2} aria-label="Gelezen" /> : <Check className="h-3.5 w-3.5" strokeWidth={2.2} aria-label="Verstuurd" />
@@ -409,7 +409,7 @@ export function ChatThread(props: Props) {
                                 }}
                                 className={cn(
                                   "block w-fit max-w-full overflow-hidden text-left text-[14.5px] leading-snug shadow-[0_1px_1.5px_rgba(35,35,35,0.12)] transition",
-                                  mine ? "bg-[#252525] text-paper" : "bg-white text-text",
+                                  mine ? "bg-ink text-paper" : "bg-white text-text",
                                   "rounded-[16px]",
                                   first && (mine ? "rounded-tr-[5px]" : "rounded-tl-[5px]"),
                                   m.attachment_type ? "p-1" : "px-3 py-[7px]",
@@ -446,7 +446,7 @@ export function ChatThread(props: Props) {
                                       {thumb ? <Image src={thumb} alt="" fill className="object-cover" unoptimized /> : <ChefHat className="m-auto mt-3.5 h-5 w-5" strokeWidth={1.5} />}
                                     </span>
                                     <span className="min-w-0">
-                                      <span className={cn("block text-[10.5px] font-medium uppercase tracking-[0.14em]", mine ? "text-paper/70" : "text-muted")}>{m.attachment_type === "recipe" ? "Recept" : "Wall"}</span>
+                                      <span className={cn("block text-[12.5px]", mine ? "text-paper/70" : "text-muted")}>{m.attachment_type === "recipe" ? "Recept" : "Wall"}</span>
                                       <span className="block truncate text-[13.5px] font-medium">{m.attachment_name || (m.attachment_type === "recipe" ? "Bekijk recept" : "Bekijk foto")}</span>
                                     </span>
                                   </span>
@@ -482,7 +482,7 @@ export function ChatThread(props: Props) {
                                       className={cn("flex h-6 items-center gap-0.5 rounded-full bg-white px-1.5 text-[12px] shadow-sm ring-1", r.mine ? "ring-sage" : "ring-ink/[0.08]")}
                                     >
                                       <span className="text-[13px] leading-none">{r.emoji}</span>
-                                      {r.count > 1 ? <span className="text-[11px] font-medium tabular-nums text-ink/70">{r.count}</span> : null}
+                                      {r.count > 1 ? <span className="text-[12px] font-medium tabular-nums text-ink/70">{r.count}</span> : null}
                                     </button>
                                   ))}
                                 </span>
@@ -581,7 +581,7 @@ export function ChatThread(props: Props) {
                   onClick={() => pickMention(m)}
                   className="flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-3 text-text shadow-sm"
                 >
-                  <Avatar name={members[m.id]?.name ?? m.label} src={members[m.id]?.avatar} size="xs" className="h-6 w-6 text-[10px]" />
+                  <Avatar name={members[m.id]?.name ?? m.label} src={members[m.id]?.avatar} size="xs" className="h-6 w-6 text-[12px]" />
                   <span className="text-[12.5px] font-medium">@{m.label}</span>
                 </button>
               ))}
@@ -632,7 +632,7 @@ export function ChatThread(props: Props) {
               disabled={!draft.trim() || sending}
               onMouseDown={(e) => e.preventDefault()}
               aria-label="Versturen"
-              className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[#252525] text-paper shadow-[0_6px_18px_-10px_rgba(35,35,35,0.8)] transition disabled:opacity-40"
+              className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-ink text-paper shadow-[0_6px_18px_-10px_rgba(35,35,35,0.8)] transition disabled:opacity-40"
             >
               <ArrowUp className="h-5 w-5" strokeWidth={2.2} />
             </button>

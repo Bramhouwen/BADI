@@ -20,7 +20,7 @@ export function BuddySettings() {
             <label className="flex cursor-pointer items-center gap-3 py-2.5">
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-medium text-text">{r.label}</span>
-                <span className="block text-[11.5px] text-muted">{r.hint}</span>
+                <span className="block text-[12px] text-muted">{r.hint}</span>
               </span>
               <input
                 type="checkbox"
@@ -31,14 +31,14 @@ export function BuddySettings() {
                   writeBuddyPrefs({ ...current, [r.key]: !current[r.key] });
                 }}
               />
-              <span aria-hidden className={cn("relative h-[26px] w-[44px] shrink-0 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-sage/60", prefs[r.key] ? "bg-sage" : "bg-ink/15")}>
+              <span aria-hidden className={cn("relative h-[26px] w-[44px] shrink-0 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-sage/60", prefs[r.key] ? "bg-sage" : "bg-tile-2")}>
                 <span className={cn("absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-all", prefs[r.key] ? "left-[21px]" : "left-[3px]")} />
               </span>
             </label>
           </li>
         ))}
       </ul>
-      <p className="pb-2 pt-1 text-[11.5px] text-muted">Geldt voor dit toestel. Herinneringen krijg je van Baddy, niet van je poppetje.</p>
+      <p className="pb-2 pt-1 text-[12px] text-muted">Geldt voor dit toestel. Herinneringen krijg je van Baddy, niet van je poppetje.</p>
     </div>
   );
 }

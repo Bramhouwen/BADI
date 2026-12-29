@@ -39,17 +39,17 @@ export function ActivityGrid({ grids, showWorkouts, showCheckins }: { grids: Rec
       <ol className={cn("mt-3.5 grid gap-y-2.5", mode === "month" ? "grid-cols-7 gap-x-1.5" : "grid-cols-7 gap-x-2")} aria-label="Activiteit per dag">
         {days.map((d) => (
           <li key={d.date} className="flex flex-col items-center gap-1">
-            {mode !== "month" ? <span className={cn("text-[10px] font-medium uppercase tracking-wide", d.isToday ? "text-ink" : "text-muted")}>{weekdayShortNl(d.date)}</span> : null}
+            {mode !== "month" ? <span className={cn("text-[12.5px]", d.isToday ? "text-ink" : "text-muted")}>{weekdayShortNl(d.date)}</span> : null}
             <span
               aria-label={`${d.date}${d.workout ? ", training" : ""}${d.checkin ? ", check-in" : ""}`}
               className={cn(
-                "flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-medium tabular-nums",
+                "flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-medium tabular-nums",
                 d.future
                   ? "bg-blush/50 text-muted/50"
                   : d.workout
                     ? "bg-sage text-white"
                     : d.checkin
-                      ? "border border-sage bg-sage/15 text-ink"
+                      ? "border border-ice bg-ice/45 text-ink"
                       : "bg-blush text-muted",
                 d.isToday && !d.workout && !d.checkin && "ring-1 ring-ink/30",
               )}
@@ -60,7 +60,7 @@ export function ActivityGrid({ grids, showWorkouts, showCheckins }: { grids: Rec
         ))}
       </ol>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-muted">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12px] text-muted">
         <span className="tabular-nums">
           {active} van {past} dagen actief
         </span>
@@ -71,7 +71,7 @@ export function ActivityGrid({ grids, showWorkouts, showCheckins }: { grids: Rec
         ) : null}
         {showCheckins ? (
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full border border-sage bg-sage/15" aria-hidden /> check-in
+            <span className="h-2.5 w-2.5 rounded-full border border-ice bg-ice/45" aria-hidden /> check-in
           </span>
         ) : null}
       </div>

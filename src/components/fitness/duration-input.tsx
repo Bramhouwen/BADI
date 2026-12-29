@@ -32,9 +32,9 @@ export function DurationInput({ value, onValue, label, max = 3600, className }: 
   return (
     <div className={cn("flex items-center gap-1.5", className)} role="group" aria-label={label}>
       <Input type="number" inputMode="numeric" min={0} value={text.min} placeholder="0" aria-label={`${label}, minuten`} className={field} onChange={(e) => change({ ...text, min: e.target.value })} />
-      <span className="text-[11.5px] text-muted">min</span>
+      <span className="text-[12px] text-muted">min</span>
       <Input type="number" inputMode="numeric" min={0} max={59} value={text.sec} placeholder="0" aria-label={`${label}, seconden`} className={field} onChange={(e) => change({ ...text, sec: e.target.value })} />
-      <span className="text-[11.5px] text-muted">sec</span>
+      <span className="text-[12px] text-muted">sec</span>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import { Wordmark } from "@/components/ui/wordmark";
 import { redirect } from "next/navigation";
 import { getContext, requireUser } from "@/lib/data";
@@ -14,10 +15,14 @@ async function Content() {
   const ctx = await getContext();
   if (ctx) redirect("/");
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col px-5 pb-10" style={{ paddingTop: "calc(var(--sat) + 32px)" }}>
+    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col px-5 pb-10" style={{ paddingTop: "calc(var(--sat) + 16px)" }}>
       <div className="mb-8 text-center">
-        <Wordmark size={52} tagline="samen naar de eindstreep" className="mx-auto mb-6" />
-        <h1 className="font-display text-[30px]">Welkom bij BADI</h1>
+        <div className="relative mb-7 h-[240px] w-full overflow-hidden rounded-[30px] bg-ink">
+          <Image src="/photos/leven/squad.jpg" alt="" fill priority sizes="(max-width: 384px) 100vw, 384px" className="object-cover object-[50%_40%]" />
+          <span className="absolute inset-0 bg-gradient-to-b from-[#252525]/30 to-[#252525]/60" aria-hidden />
+          <Wordmark size={48} tagline="samen naar de eindstreep" light className="absolute inset-x-0 bottom-6" />
+        </div>
+        <h1 className="font-display text-[36px] leading-tight text-ink">Welkom bij BADI</h1>
         <p className="mt-2 text-sm text-muted">
           Je bent ingelogd, maar zit nog niet in een squad. Start een nieuwe challenge of gebruik de uitnodigingslink van je vrienden.
         </p>

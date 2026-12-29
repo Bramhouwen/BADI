@@ -20,7 +20,7 @@ export function OnboardingForms({ challengeLabel }: { challengeLabel: string }) 
             <Link2 className="h-5 w-5" />
           </div>
           <div className="flex-1">
-            <h2 className="font-semibold">Ik heb een uitnodiging</h2>
+            <h2 className="font-display text-[24px] leading-tight text-ink">Ik heb een uitnodiging</h2>
             <p className="mt-0.5 text-sm text-muted">Plak de link of code die je van de beheerder kreeg.</p>
             <form
               className="mt-3 space-y-3"
@@ -53,7 +53,7 @@ export function OnboardingForms({ challengeLabel }: { challengeLabel: string }) 
             <Sparkles className="h-5 w-5" />
           </div>
           <div className="flex-1">
-            <h2 className="font-semibold">Start een nieuwe challenge</h2>
+            <h2 className="font-display text-[24px] leading-tight text-ink">Start een nieuwe challenge</h2>
             <p className="mt-0.5 text-sm text-muted">
               Jij wordt beheerder en nodigt daarna drie vrienden uit. Periode: {challengeLabel}.
             </p>

@@ -42,8 +42,8 @@ export function ImagePicker({ bucket, pathPrefix, name = "image_path", initialUr
     try {
       if (!file.type.startsWith("image/")) throw new Error("Kies een afbeelding.");
       const compressed = await imageCompression(file, {
-        maxSizeMB: bucket === "avatars" ? 0.3 : 0.9,
-        maxWidthOrHeight: bucket === "avatars" ? 512 : 1600,
+        maxSizeMB: bucket === "avatars" ? 0.5 : 0.9,
+        maxWidthOrHeight: bucket === "avatars" ? 1080 : 1600,
         useWebWorker: true,
         fileType: "image/jpeg",
         initialQuality: 0.84,
@@ -81,7 +81,7 @@ export function ImagePicker({ bucket, pathPrefix, name = "image_path", initialUr
       <input type="hidden" name={name} value={path ?? ""} />
       <input ref={inputRef} id={id} type="file" accept="image/*" className="sr-only" onChange={(e) => handleFile(e.target.files?.[0])} />
       {preview ? (
-        <div className={cn("relative overflow-hidden border border-ink/10 bg-white/70", round ? "mx-auto h-28 w-28 rounded-full" : cn("rounded-[24px]", ratio))}>
+        <div className={cn("relative overflow-hidden border border-ink/10 bg-white/70", round ? "mx-auto h-32 w-32 rounded-full" : cn("rounded-[24px]", ratio))}>
           <Image src={preview} alt="Gekozen foto" fill className="object-cover" unoptimized />
           <button
             type="button"
@@ -97,8 +97,8 @@ export function ImagePicker({ bucket, pathPrefix, name = "image_path", initialUr
         <label
           htmlFor={id}
           className={cn(
-            "glass flex cursor-pointer flex-col items-center justify-center gap-2 border-dashed text-text/80 transition hover:border-water-deep hover:text-text",
-            round ? "mx-auto h-28 w-28 rounded-full" : cn("rounded-[24px]", ratio),
+            "glass flex cursor-pointer flex-col items-center justify-center gap-2 text-ink transition hover:bg-blush/40",
+            round ? "mx-auto h-32 w-32 rounded-full" : cn("rounded-[24px]", ratio),
           )}
         >
           {busy ? (
@@ -106,10 +106,10 @@ export function ImagePicker({ bucket, pathPrefix, name = "image_path", initialUr
           ) : (
             <>
               <span className="flex gap-3">
-                <Camera className="h-6 w-6" />
-                <ImagePlus className="h-6 w-6" />
+                <Camera className="h-6 w-6" strokeWidth={1.4} />
+                {round ? null : <ImagePlus className="h-6 w-6" strokeWidth={1.4} />}
               </span>
-              {!round ? <span className="text-sm font-medium">{label}</span> : null}
+              <span className={round ? "text-[12px]" : "text-sm font-medium"}>{round ? "Jouw foto" : label}</span>
             </>
           )}
         </label>

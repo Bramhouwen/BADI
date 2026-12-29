@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import { INTERIM_WRAPPED_OPEN } from "@/lib/wrapped";
 import Link from "next/link";
-import Image from "next/image";
-import { CalendarDays, ChefHat, Droplet, Dumbbell } from "lucide-react";
+import { ArrowRight, CalendarDays, ChefHat, Droplet, Dumbbell } from "lucide-react";
 import { getSquad, requireContext, rotateMembers } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { signedUrlMap } from "@/lib/storage";
@@ -23,11 +22,12 @@ import { currentSuperBadi } from "@/lib/super-badi-server";
 import { loadBonusItems } from "@/lib/bonus";
 import { firstName } from "@/lib/utils";
 import { Page } from "@/components/ui/page";
+import { PhotoHero } from "@/components/ui/photo-hero";
 import { Card, SectionTitle } from "@/components/ui/card";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { HeroSkeleton } from "@/components/ui/skeleton";
 import { HeroCard } from "@/components/home/hero-card";
 import { WEEKLY_TARGETS, dailyScore, weekScore, weekStartOf, WEEKLY_STEPS_GOAL, WEEKLY_STEP_POINTS, stepPoints, stepsByDay } from "@/lib/checkin-plan";
-import { AskField, BADDY_PHOTO } from "@/components/coach/baddy-ask";
+import { BADDY_PHOTO } from "@/components/coach/baddy-ask";
 import { Avatar } from "@/components/ui/avatar";
 import { StepsSlide, TodayCarousel, TrainingSlide, WaterSlide, WeekSlide } from "@/components/home/today-slides";
 import { trainingWeeks } from "@/lib/dashboard";
@@ -203,8 +203,28 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
     });
   }
 
+  // Before the start and after the finale the day card makes way for this one.
+  const phaseCard =
+    phase === "before" ? (
+        <Card variant="dark" className="rounded-[24px] p-5">
+          <p className="text-[12.5px] text-muted">Binnenkort</p>
+          <p className="mt-2 font-display text-[28px] leading-tight">De challenge start over {daysUntilStart(ctx.challenge, now)} dagen.</p>
+          <p className="mt-1 text-[13px] text-muted">Nodig je squad vast uit en bekijk de zeven principes.</p>
+        </Card>
+    ) : (
+        <Card variant="dark" className="flex items-center justify-between gap-3 rounded-[24px] p-5">
+          <div>
+            <p className="font-display text-[26px] leading-tight">{ctx.challenge.name} is afgerond.</p>
+            <p className="mt-1 text-[13px] text-muted">Bekijk samen de Wrapped.</p>
+          </div>
+          <Link href="/wrapped" className="on-tile flex h-11 shrink-0 items-center rounded-full bg-paper px-4 text-[13px] font-medium">
+            Wrapped
+          </Link>
+        </Card>
+    );
+
   return (
-    <Page className="space-y-4"><div className="h-1" />
+    <Page className="space-y-6">
       <WelcomeToast />
       {(() => {
         const items: SplashItem[] = [];
@@ -235,32 +255,42 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
       })()}
       <RealtimeRefresher channel={`home:${ctx.challenge.id}`} tables={["daily_checkins", "wall_posts", "recipes"]} />
 
-      <section className="relative -mt-1 overflow-hidden rounded-[30px] bg-ink" aria-label="Welkom">
-        <Image src="/photos/ochtend.jpg" alt="" fill priority sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[40%_72%]" />
-        <span className="absolute inset-0 bg-gradient-to-b from-[#252525]/65 via-[#443a35]/40 to-[#443a35]/90" aria-hidden />
-        <div className="relative flex flex-col gap-5 px-5 pb-5 pt-6">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-[12.5px] tracking-[0.04em] text-paper/90">{formatDateNl(today, { weekday: "long", day: "numeric", month: "long" })}</p>
-            {phase === "during" ? (
-              <span className="frost rounded-full px-3 py-1 text-[12px] font-medium tabular-nums text-paper">
-                Dag {day} · {finale === 0 ? "finale" : `nog ${finale}`}
+      <PhotoHero
+        src="/photos/leven/ochtend.jpg"
+        position="45% 60%"
+        height={420}
+        align="center"
+        center={<span className="first-letter:uppercase inline-block">{formatDateNl(today, { weekday: "long", day: "numeric", month: "long" })}</span>}
+        title={`${greeting(now, ctx.challenge.timezone).replace("!", "")}, ${firstName(ctx.profile.display_name)}`}
+        subtitle={
+          <>
+            {phase === "during" ? <p>{finale === 0 ? `Dag ${day}, de finale` : `Dag ${day} · nog ${finale} tot de finale`}</p> : null}
+            <Link href="/coach" className="frost mt-5 flex h-[58px] items-center gap-3 rounded-full py-1.5 pl-1.5 pr-1.5 text-left">
+              <Avatar name="Baddy" src={BADDY_PHOTO} className="h-[44px] w-[44px] ring-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[12.5px] leading-tight text-paper/90">Baddy, je coach</span>
+                <span className="block truncate text-[14.5px] font-medium leading-snug text-paper">Waar kan ik je mee helpen?</span>
               </span>
-            ) : null}
-          </div>
-          <div className="pt-6 text-center">
-            <p className="font-display text-[22px] leading-none text-paper/90">{greeting(now, ctx.challenge.timezone).replace("!", ",")}</p>
-            <h1 className="mt-1.5 truncate font-display text-[46px] leading-[1.02] text-paper">{firstName(ctx.profile.display_name)}</h1>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <Link href="/coach" aria-label="Open je gesprek met Baddy" className="relative shrink-0">
-              <Avatar name="Baddy" src={BADDY_PHOTO} size="md" className="h-11 w-11 ring-2 ring-paper/70" />
+              <span className="on-tile flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-paper">
+                <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.6} aria-hidden />
+              </span>
             </Link>
-            <div className="min-w-0 flex-1">
-              <AskField placeholder="Vraag Baddy iets" />
-            </div>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      >
+        {phase === "during" ? (
+          <HeroCard
+            checkedIn={Boolean(todayCheckin)}
+            activities={dailyScore(todayCheckin?.activities ?? [], Boolean(jokerRow)).done}
+            canEdit={canEditToday}
+            streak={myStats.current}
+            waterMl={waterTotal}
+            trainings={thisTrainingWeek.run + thisTrainingWeek.strength + thisTrainingWeek.other}
+          />
+        ) : (
+          phaseCard
+        )}
+      </PhotoHero>
 
       {brief && mySprite ? (
         <BuddyCard
@@ -270,32 +300,6 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
           dayKey={`${ctx.userId}:${today}`}
         />
       ) : null}
-
-      {phase === "during" ? (
-        <TodayCarousel label="Vandaag">
-          <HeroCard checkedIn={Boolean(todayCheckin)} activities={dailyScore(todayCheckin?.activities ?? [], Boolean(jokerRow)).done} note={todayCheckin?.note ?? null} canEdit={canEditToday} />
-          <WeekSlide fraction={myWeek.fraction} earned={myWeek.earned} bonus={myWeek.bonus} total={myWeek.total} streak={myStats.current} />
-          <StepsSlide total={mySteps} goal={WEEKLY_STEPS_GOAL} points={stepPoints(mySteps)} maxPoints={WEEKLY_STEP_POINTS} />
-          <WaterSlide total={waterTotal} goal={WATER_GOAL_ML} />
-          <TrainingSlide run={thisTrainingWeek.run} strength={thisTrainingWeek.strength} runTarget={WEEKLY_TARGETS.run} strengthTarget={WEEKLY_TARGETS.strength} last={lastWorkout ? `${activityMeta(lastWorkout.activity_type).label}, ${formatDateNl(lastWorkout.workout_date, { weekday: "long", day: "numeric", month: "short" })}` : null} />
-        </TodayCarousel>
-      ) : phase === "before" ? (
-        <Card variant="dark" className="rounded-[24px] p-5">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted">Binnenkort</p>
-          <p className="mt-2 font-display text-[26px] italic leading-tight">De challenge start over {daysUntilStart(ctx.challenge, now)} dagen.</p>
-          <p className="mt-1 text-[13px] text-muted">Nodig je squad vast uit en bekijk de zeven principes.</p>
-        </Card>
-      ) : (
-        <Card variant="dark" className="flex items-center justify-between gap-3 rounded-[24px] p-5">
-          <div>
-            <p className="font-display text-[24px] italic leading-tight">{ctx.challenge.name} is afgerond.</p>
-            <p className="mt-1 text-[13px] text-muted">Bekijk samen de Wrapped.</p>
-          </div>
-          <Link href="/wrapped" className="on-tile flex h-11 shrink-0 items-center rounded-full bg-paper px-4 text-[13px] font-medium">
-            Wrapped
-          </Link>
-        </Card>
-      )}
 
       <section aria-label="Ontdek">
         <SectionTitle>Ontdek</SectionTitle>
@@ -316,10 +320,22 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
         </ul>
       </section>
 
+      {phase === "during" ? (
+        <section aria-label="Deze week">
+          <SectionTitle>Deze week</SectionTitle>
+          <TodayCarousel label="Deze week">
+            <WeekSlide fraction={myWeek.fraction} earned={myWeek.earned} bonus={myWeek.bonus} total={myWeek.total} streak={myStats.current} />
+            <StepsSlide total={mySteps} goal={WEEKLY_STEPS_GOAL} points={stepPoints(mySteps)} maxPoints={WEEKLY_STEP_POINTS} />
+            <WaterSlide total={waterTotal} goal={WATER_GOAL_ML} />
+            <TrainingSlide run={thisTrainingWeek.run} strength={thisTrainingWeek.strength} runTarget={WEEKLY_TARGETS.run} strengthTarget={WEEKLY_TARGETS.strength} last={lastWorkout ? `${activityMeta(lastWorkout.activity_type).label}, ${formatDateNl(lastWorkout.workout_date, { weekday: "long", day: "numeric", month: "short" })}` : null} />
+          </TodayCarousel>
+        </section>
+      ) : null}
+
       {INTERIM_WRAPPED_OPEN && wrapped === "not_yet" && phase === "during" ? (
         <Link href="/wrapped" className="block">
           <Card className="ring-1 ring-gold/50">
-            <p className="text-[11px] font-medium tracking-[0.2em] text-muted">TUSSENSTAND</p>
+            <p className="text-[12px] font-medium tracking-[0.2em] text-muted">TUSSENSTAND</p>
             <p className="mt-1 font-semibold">Bekijk jullie Winter Arc tot nu toe.</p>
           </Card>
         </Link>
@@ -328,7 +344,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
       {wrapped !== "not_yet" && today <= "2027-01-31" ? (
         <Link href="/wrapped" className="block">
           <Card className="ring-1 ring-gold/50">
-            <p className="text-[11px] font-medium tracking-[0.2em] text-muted">WINTER ARC WRAPPED</p>
+            <p className="text-[12px] font-medium tracking-[0.2em] text-muted">WINTER ARC WRAPPED</p>
             <p className="mt-1 font-semibold">{wrapped === "preliminary" ? "De finale is hier. Bekijk alvast jullie voorlopige Wrapped." : "Jullie Wrapped staat klaar."}</p>
           </Card>
         </Link>
@@ -349,7 +365,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
 
 export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<HeroSkeleton />}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

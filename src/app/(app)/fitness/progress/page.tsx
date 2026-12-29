@@ -78,12 +78,12 @@ async function Content() {
         ) : (
           <div className="space-y-2.5">
             <Card>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted">Afstand per training</p>
+              <p className="mb-2 text-[13px] text-muted">Afstand per training</p>
               <Bars data={running.runs.slice(-8).map((r) => ({ label: formatDateNl(r.date, { day: "numeric", month: "short" }).replace(".", ""), value: Math.round(r.meters / 100) / 10 }))} unit="km" />
             </Card>
             {running.runs.filter((r) => r.pace).length >= 2 ? (
               <Card>
-                <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted">Gemiddeld tempo (lager is sneller)</p>
+                <p className="mb-2 text-[13px] text-muted">Gemiddeld tempo (lager is sneller)</p>
                 <Line points={running.runs.filter((r) => r.pace).slice(-10).map((r) => ({ label: formatDateNl(r.date, { day: "numeric", month: "short" }).replace(".", ""), value: r.pace as number }))} formatY={(v) => formatPace(v)} invert />
               </Card>
             ) : null}
@@ -101,9 +101,9 @@ async function Content() {
           <div className="space-y-2.5">
             {records.map((r) => (
               <Card key={r.exerciseId}>
-                <div className="flex items-baseline justify-between">
-                  <p className="text-[14px] font-medium text-text">{r.name}</p>
-                  <p className="text-[12px] text-muted">
+                <div>
+                  <p className="text-[14.5px] font-medium text-text">{r.name}</p>
+                  <p className="mt-0.5 text-[12.5px] text-muted">
                     max <span className="font-medium text-text">{formatKg(r.maxWeightKg)}</span> · beste volume <span className="font-medium text-text">{formatVolume(r.bestSessionVolumeKg)}</span>
                   </p>
                 </div>
@@ -125,14 +125,14 @@ async function Content() {
       {prs.length > 0 ? (
         <section>
           <SectionTitle>Persoonlijke records</SectionTitle>
-          <div className="space-y-2">
+          <div className="glass divide-y divide-[#efe9df] rounded-[24px] px-4">
             {prs.map((p) => (
-              <div key={p.label} className="glass flex items-center justify-between rounded-[16px] px-4 py-2.5">
+              <div key={p.label} className="flex items-center justify-between gap-3 py-3">
                 <div>
-                  <p className="text-[13px] font-medium text-text">{p.label}</p>
-                  {p.sub ? <p className="text-[11px] text-muted">{p.sub}</p> : null}
+                  <p className="text-[14px] text-text">{p.label}</p>
+                  {p.sub ? <p className="text-[12px] text-muted">{p.sub}</p> : null}
                 </div>
-                <p className="font-display text-[20px] text-text">{p.value}</p>
+                <p className="shrink-0 font-display text-[24px] leading-none text-ink">{p.value}</p>
               </div>
             ))}
           </div>

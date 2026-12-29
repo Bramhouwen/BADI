@@ -14,7 +14,7 @@ function GroupAvatar({ people, me }: { people: ChatPerson[]; me: string }) {
   return (
     <span className="grid h-[52px] w-[52px] shrink-0 grid-cols-2 gap-[2px] overflow-hidden rounded-full bg-white p-[3px] ring-1 ring-ink/[0.06]" aria-hidden>
       {shown.map((p) => (
-        <Avatar key={p.id} name={p.name} src={p.avatar} size="xs" className="h-full w-full rounded-full text-[9px] ring-0" />
+        <Avatar key={p.id} name={p.name} src={p.avatar} size="xs" className="h-full w-full rounded-full text-[12px] ring-0" />
       ))}
     </span>
   );
@@ -41,12 +41,12 @@ function Row({ item, people, me, today, tz, active }: { item: ChatListItem; peop
         <span className="min-w-0 flex-1 border-b border-ink/[0.06] pb-2.5 pt-0.5">
           <span className="flex items-baseline justify-between gap-2">
             <span className="truncate text-[15.5px] font-semibold text-text">{item.title}</span>
-            {item.at ? <span className={cn("shrink-0 text-[11.5px] tabular-nums", item.unread ? "font-semibold text-sage" : "text-muted")}>{listTime(item.at, today, tz)}</span> : null}
+            {item.at ? <span className={cn("shrink-0 text-[12px] tabular-nums", item.unread ? "font-semibold text-sage" : "text-muted")}>{listTime(item.at, today, tz)}</span> : null}
           </span>
           <span className="mt-0.5 flex items-center justify-between gap-2">
             <span className={cn("truncate text-[13px]", typing ? "font-medium text-sage" : item.unread ? "text-ink" : "text-muted")}>{typing ?? item.preview ?? "Nog geen berichten"}</span>
             {item.unread ? (
-              <span className="flex h-[20px] min-w-[20px] shrink-0 items-center justify-center rounded-full bg-sage px-1.5 text-[11px] font-semibold tabular-nums text-white" aria-label={`${item.unread} ongelezen`}>
+              <span className="flex h-[20px] min-w-[20px] shrink-0 items-center justify-center rounded-full bg-sage px-1.5 text-[12px] font-semibold tabular-nums text-white" aria-label={`${item.unread} ongelezen`}>
                 {item.unread > 99 ? "99+" : item.unread}
               </span>
             ) : null}
