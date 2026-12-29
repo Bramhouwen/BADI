@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, ClipboardList, History, PlayCircle, Plus, TrendingUp } from "lucide-react";
 import { requireContext } from "@/lib/data";
 import { todayKey } from "@/lib/dates";
-import { draftStatus, formatMinutes, weekStats } from "@/lib/fitness";
+import { MOVE_TILES, draftStatus, formatMinutes, weekStats } from "@/lib/fitness";
 import { loadPlans, loadSessions } from "@/lib/fitness/data";
 import { trainingWeeks } from "@/lib/dashboard";
 import { WEEKLY_TARGETS } from "@/lib/checkin-plan";
@@ -18,7 +18,7 @@ import { WorkoutRow } from "@/components/fitness/workout-card";
 import { InProgress, type OpenDraft } from "@/components/fitness/in-progress";
 import { AskBaddyLink } from "@/components/coach/ask-baddy";
 
-export const metadata = { title: "Fitness" };
+export const metadata = { title: "Beweging" };
 
 function WeekStat({ value, target, label }: { value: string; target?: number; label: string }) {
   return (
@@ -56,11 +56,11 @@ async function Content() {
 
   return (
     <Page className="space-y-6">
-      <PageTitle title="Fitness" />
+      <PageTitle title="Beweging" subtitle="Alles telt, zolang je beweegt." />
 
-      <section className="relative -mt-2 overflow-hidden rounded-[24px] bg-[#4f453e] shadow-[0_16px_34px_-20px_rgba(35,35,35,0.65)]" aria-label="Deze week">
-        <Image src="/photos/squat.jpg" alt="" fill sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[70%_25%] opacity-45" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#2f2925] via-[#2f2925]/70 to-[#2f2925]/30" />
+      <section className="relative -mt-2 overflow-hidden rounded-[24px] bg-[#443a35] shadow-[0_16px_34px_-20px_rgba(35,35,35,0.65)]" aria-label="Deze week">
+        <Image src="/photos/beweging/kracht.jpg" alt="" fill sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[50%_30%] opacity-50" priority />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#252525] via-[#252525]/65 to-[#252525]/25" />
         <div className="relative p-5">
           <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-paper/70">Deze week</p>
           <div className="mt-3 flex gap-3">
@@ -76,6 +76,24 @@ async function Content() {
       </section>
 
       <InProgress drafts={open} />
+
+      <section aria-label="Kies je beweging">
+        <SectionTitle>Kies je beweging</SectionTitle>
+        <ul className="grid grid-cols-2 gap-2.5">
+          {MOVE_TILES.map((t) => (
+            <li key={t.key}>
+              <Link href={t.key === "strength" ? "/fitness/start" : `/fitness/start/${t.key}`} className="group relative block h-[132px] overflow-hidden rounded-[22px] bg-ink">
+                <Image src={t.photo} alt="" fill sizes="(max-width: 512px) 50vw, 240px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" style={{ objectPosition: t.position }} />
+                <span className="absolute inset-0 bg-gradient-to-t from-[#252525]/80 via-[#252525]/15 to-transparent" aria-hidden />
+                <span className="absolute inset-x-3.5 bottom-3 flex flex-col">
+                  <span className="font-display text-[24px] leading-none text-paper">{t.label}</span>
+                  <span className="mt-1 truncate text-[12px] text-paper/90">{t.meta}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section>
         <SectionTitle action={workouts.length > 0 ? <Link href="/fitness/plans" className="text-[13px] text-muted">{"Alle schema's"}</Link> : undefined}>Jouw workouts</SectionTitle>

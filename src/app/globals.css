@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  /* Marathon palette: milk paper, oat surfaces, taupe accents, mocha and charcoal ink. */
-  --bg: #fbf7f4;
-  --bg-2: #f7f2ed;
-  --paper: #fbf7f4;
-  --blush: #ece6dc;
-  --blush-2: #e5ded2;
-  --sand: #e5ded2;
-  --sage-card: #ddd6ca;
-  --card: #fffdfb;
-  --card-2: #fffdfb;
-  --ink: #4f453e;
-  --ink-2: #685d54;
-  --text: #232323;
-  --muted: #8a7c6f;
-  --border: rgba(35, 35, 35, 0.08);
-  --ice: #b9c3c6;
-  --ice-bright: #9fadb2;
-  --water: #c3ccce;
-  --water-deep: #8d9ea4;
-  --sage: #8f957f;
-  --success: #7d8a6e;
-  --warm: #a39382;
+  /* Lifestyle palette: Vanilla paper, Soft Dune surfaces, Classic Taupe accents, Umber and Black ink. */
+  --bg: #f8f4ee;
+  --bg-2: #f3eee6;
+  --paper: #f8f4ee;
+  --blush: #e4ddcc;
+  --blush-2: #d9d0bf;
+  --sand: #e4ddcc;
+  --sage-card: #e4ddcc;
+  --card: #ffffff;
+  --card-2: #ffffff;
+  --ink: #443a35;
+  --ink-2: #5e534c;
+  --text: #252525;
+  --muted: #6b5f57;
+  --border: rgba(68, 58, 53, 0.1);
+  --ice: #c5b49d;
+  --ice-bright: #a8977f;
+  --water: #c9c1b3;
+  --water-deep: #8f8270;
+  --sage: #443a35;
+  --success: #6e7a5e;
+  --warm: #c5b49d;
   --gold: #b89a6a;
-  --danger: #b0604f;
-  --tile: #fffdfb;
-  --tile-2: #f1ebe3;
-  --ink-muted: #8a7c6f;
+  --danger: #a5574a;
+  --tile: #ffffff;
+  --tile-2: #efe9df;
+  --ink-muted: #6b5f57;
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
-  --nav-h: 62px;
+  --nav-h: 64px;
 }
 
 @theme inline {
@@ -62,7 +62,7 @@
   --color-ink-muted: var(--ink-muted);
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-instrument), "Iowan Old Style", Georgia, serif;
-  --radius-card: 24px;
+  --radius-card: 26px;
   --radius-tile: 20px;
   --shadow-glow: 0 0 0 1px rgba(163, 147, 130, 0.35), 0 10px 40px -10px rgba(104, 93, 84, 0.4);
 }
@@ -78,10 +78,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   overscroll-behavior-y: none;
-  background:
-    radial-gradient(70% 40% at 10% 0%, rgba(229, 222, 210, 0.55) 0%, rgba(229, 222, 210, 0) 70%),
-    linear-gradient(180deg, #fbf7f4 0%, #f5efe8 100%);
-  background-attachment: fixed;
+  background: var(--bg);
   min-height: 100dvh;
 }
 
@@ -106,7 +103,7 @@ textarea {
 }
 
 ::selection {
-  background: rgba(163, 147, 130, 0.35);
+  background: rgba(197, 180, 157, 0.45);
 }
 
 h1,
@@ -114,21 +111,32 @@ h2,
 .font-display {
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
+}
+h1 {
+  font-weight: 300;
+}
+/* Cormorant has a small x-height: size it up so it reads like the old serif at the same font-size. */
+h1,
+h2,
+.font-display {
+  font-size-adjust: 0.46;
+  /* Cormorant defaults to old-style figures; numbers (timers, scores) read better as lining figures. */
+  font-variant-numeric: lining-nums;
 }
 
 /* Plain white card with a hairline border and a soft, warm shadow. */
 .glass {
-  background: #fffdfb;
-  border: 1px solid rgba(35, 35, 35, 0.06);
-  box-shadow: 0 10px 28px -22px rgba(79, 69, 62, 0.45);
+  background: #ffffff;
+  border: 1px solid #e4ddcc;
+  box-shadow: 0 14px 30px -26px rgba(68, 58, 53, 0.5);
 }
 
 /* White tile (active chips, stat tiles). */
 .tile {
-  background: #fffdfb;
+  background: #ffffff;
   color: var(--ink);
-  border: 1px solid rgba(35, 35, 35, 0.06);
+  border: 1px solid #e4ddcc;
   box-shadow: 0 6px 18px -14px rgba(79, 69, 62, 0.4);
 }
 .tile .text-muted,
@@ -148,12 +156,26 @@ h2,
 
 /* Charcoal-mocha surface with milk text (primary button, nav bar, hero card). */
 .espresso {
-  background: linear-gradient(160deg, #4f453e 0%, #232323 100%);
+  background: #443a35;
   color: var(--paper);
-  box-shadow: 0 14px 30px -18px rgba(35, 35, 35, 0.55);
+  box-shadow: 0 18px 34px -22px rgba(37, 37, 37, 0.6);
 }
 .espresso .text-muted {
-  color: rgba(251, 247, 244, 0.7);
+  color: rgba(248, 244, 238, 0.78);
+}
+
+/* Frosted glass over photos and the floating tab bar. */
+.frost {
+  background: rgba(248, 244, 238, 0.2);
+  border: 1px solid rgba(248, 244, 238, 0.45);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.frost-light {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(197, 180, 157, 0.45);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
 .espresso .text-text,
 .espresso .text-ink {
@@ -185,7 +207,7 @@ h2,
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #efe9e1 0%, #faf6f2 50%, #efe9e1 100%);
+  background: linear-gradient(90deg, #ece6db 0%, #f8f4ee 50%, #ece6db 100%);
   background-size: 800px 100%;
   animation: shimmer 1.6s linear infinite;
   border-radius: 16px;

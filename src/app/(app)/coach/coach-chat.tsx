@@ -195,7 +195,7 @@ export function CoachChat({ initial, prefill, autoSend = false, available }: { i
   return (
     <div className="chat-thread mx-auto w-full max-w-3xl px-4" style={{ paddingTop: "calc(var(--sat) + 78px)" }}>
       {/* Full-screen header, like the squad chats: the app header and tab bar are hidden here. */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#fbf7f4]/92 backdrop-blur-md" style={{ paddingTop: "var(--sat)" }}>
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#f8f4ee]/92 backdrop-blur-md" style={{ paddingTop: "var(--sat)" }}>
         <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-2.5 px-3">
           <button
             type="button"
@@ -308,7 +308,7 @@ export function CoachChat({ initial, prefill, autoSend = false, available }: { i
           e.preventDefault();
           void ask(draft);
         }}
-        className="fixed inset-x-0 bottom-0 z-30 flex justify-center bg-gradient-to-t from-[#fbf7f4] via-[#fbf7f4]/95 to-transparent px-3 pt-3"
+        className="fixed inset-x-0 bottom-0 z-30 flex justify-center bg-gradient-to-t from-[#f8f4ee] via-[#f8f4ee]/95 to-transparent px-3 pt-3"
         style={{ paddingBottom: "calc(var(--sab) + 8px)" }}
       >
         <div className="flex w-full max-w-3xl items-end gap-1.5 rounded-[24px] bg-white p-1.5 pl-4 shadow-[0_6px_18px_-12px_rgba(35,35,35,0.45)] ring-1 ring-ink/[0.05]">

@@ -26,8 +26,8 @@ export function PageTitle({ title, subtitle, back, action }: { title: ReactNode;
           {action}
         </div>
       ) : null}
-      <h1 className="font-display text-[27px] leading-[1.15]">{title}</h1>
-      {subtitle ? <p className="mt-1 text-[13px] leading-snug text-muted">{subtitle}</p> : null}
+      <h1 className="font-display text-[36px] leading-[1.05] text-ink">{title}</h1>
+      {subtitle ? <p className="mt-1.5 text-[13.5px] leading-snug text-muted">{subtitle}</p> : null}
     </div>
   );
 }

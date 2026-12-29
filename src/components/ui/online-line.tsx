@@ -10,7 +10,7 @@ export function OnlineLine({ userId, week }: { userId: string; week: string | nu
     <p className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-muted">
       {online ? (
         <>
-          <span className="h-2 w-2 rounded-full bg-[#4caf6a]" aria-hidden />
+          <span className="h-2 w-2 rounded-full bg-[#6f8f5f]" aria-hidden />
           <span className="font-medium text-ink">Nu online</span>
           {week ? <span aria-hidden>·</span> : null}
         </>

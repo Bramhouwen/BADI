@@ -61,7 +61,7 @@ export function WorkoutPlayer({
 
   return (
     <motion.section key={ex.key} initial={reduce || ex.key === firstKey ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="space-y-4" aria-label={ex.name}>
-      <div className="relative overflow-hidden rounded-[24px] bg-[#fbf7f4] ring-1 ring-ink/[0.05]">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#f8f4ee] ring-1 ring-ink/[0.05]">
         {media ? (
           <ExerciseVideo media={media} label={`Uitvoering van ${ex.name}`} className="aspect-square w-full" />
         ) : figure ? (
@@ -108,7 +108,7 @@ export function WorkoutPlayer({
                 )}
               >
                 {/* Buttons inherit color from globals.css, so the colors sit on the spans. */}
-                <span className={cn("flex h-7 w-7 items-center justify-center rounded-full", s.completed ? "bg-white/25 text-white" : "bg-[#fbf7f4] text-ink")}>
+                <span className={cn("flex h-7 w-7 items-center justify-center rounded-full", s.completed ? "bg-white/25 text-white" : "bg-[#f8f4ee] text-ink")}>
                   {s.completed ? <Check className="h-3.5 w-3.5" strokeWidth={2.4} /> : <span className="text-[11.5px] font-semibold tabular-nums">{n + 1}</span>}
                 </span>
                 <span className={cn("text-[13.5px] font-medium tabular-nums", s.completed ? "text-white" : "text-ink")}>{setLabel(s, ex.measure)}</span>
@@ -135,7 +135,7 @@ export function WorkoutPlayer({
 
       {next ? (
         <button type="button" onClick={() => onIndex(index + 1)} className="glass flex w-full items-center gap-3 rounded-[18px] p-2 pr-3 text-left hover:bg-blush/40">
-          <span className="block h-[56px] w-[56px] shrink-0 overflow-hidden rounded-[13px] bg-[#fbf7f4]">
+          <span className="block h-[56px] w-[56px] shrink-0 overflow-hidden rounded-[13px] bg-[#f8f4ee]">
             <ExerciseThumb name={next.name} className="block h-full w-full" />
           </span>
           <span className="min-w-0 flex-1">

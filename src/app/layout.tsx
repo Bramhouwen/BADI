@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { ToastProvider } from "@/components/ui/toast";
 import { ServiceWorkerRegistrar } from "@/components/app/service-worker";
 import "./globals.css";
@@ -10,11 +10,11 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
+const instrument = Cormorant_Garamond({
   variable: "--font-instrument",
   subsets: ["latin"],
   display: "swap",
-  weight: "400",
+  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
 });
 
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf7f4",
+  themeColor: "#f8f4ee",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,

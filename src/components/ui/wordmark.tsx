@@ -17,13 +17,13 @@ export function Wordmark({
   className?: string;
 }) {
   return (
-    <span className={cn("inline-flex flex-col items-center leading-none", light ? "text-[#fbf7f4]" : "text-ink", className)}>
+    <span className={cn("inline-flex flex-col items-center leading-none", light ? "text-[#f8f4ee]" : "text-ink", className)}>
       <span className="font-sans font-semibold lowercase" style={{ fontSize: size, letterSpacing: "-0.04em" }}>
         badi
       </span>
       {tagline ? (
         <span
-          className={cn("mt-[0.45em] font-sans font-medium uppercase", light ? "text-[#fbf7f4]/80" : "text-muted")}
+          className={cn("mt-[0.45em] font-sans font-medium uppercase", light ? "text-[#f8f4ee]/80" : "text-muted")}
           style={{ fontSize: Math.max(8, Math.round(size * 0.24)), letterSpacing: "0.32em" }}
         >
           {tagline}

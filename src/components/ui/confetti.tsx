@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useReducedMotion } from "motion/react";
 
-const COLORS = ["#b89a6a", "#a39382", "#685d54", "#e5ded2", "#4f453e", "#8f957f"];
+const COLORS = ["#b89a6a", "#a39382", "#685d54", "#e5ded2", "#443a35", "#8f957f"];
 
 /** A short burst of falling paper; nothing with reduced motion. */
 export function Confetti({ pieces = 70, colors = COLORS }: { pieces?: number; colors?: string[] }) {

@@ -168,7 +168,7 @@ export function Trend({ data, max, color = CHART.green, suffix = "" }: { data: {
           ))}
           <path d={area} fill={color} opacity={0.1} />
           <path d={line} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={x(shown)} cy={y(data[shown].value)} r={5} fill={color} stroke="#fffdfb" strokeWidth={2} />
+          <circle cx={x(shown)} cy={y(data[shown].value)} r={5} fill={color} stroke="#ffffff" strokeWidth={2} />
         </svg>
         <div className="absolute inset-0 flex">
           {data.map((d, i) => (
@@ -248,7 +248,7 @@ export function Heatmap({ columns, today }: { columns: ({ date: string; points: 
                   onPointerEnter={() => setActive(c.date)}
                   onClick={() => setActive(c.date)}
                   aria-label={`${labelOf(c.date)}: ${c.points === null ? "nog niet" : `${c.points} van ${DAILY_HABITS.length} punten`}`}
-                  className={cn("h-[15px] w-full rounded-[4px]", c.date === today && "ring-2 ring-ink/60 ring-offset-1 ring-offset-[#fffdfb]", c.points === null && "border border-dashed border-ink/15")}
+                  className={cn("h-[15px] w-full rounded-[4px]", c.date === today && "ring-2 ring-ink/60 ring-offset-1 ring-offset-[#ffffff]", c.points === null && "border border-dashed border-ink/15")}
                   style={{ background: cell(c.points), opacity: opacity(c.points) }}
                 />
               ) : (
@@ -277,7 +277,7 @@ export function Heatmap({ columns, today }: { columns: ({ date: string; points: 
 /** Stat tile: label, value with unit, optional change against last week. */
 export function Stat({ label, value, unit, change, changeUnit = "", hint }: { label: string; value: string | number; unit?: string; change?: number | null; changeUnit?: string; hint?: string }) {
   return (
-    <div className="rounded-[18px] bg-[#fffdfb] px-3.5 py-3 ring-1 ring-ink/[0.05]">
+    <div className="rounded-[18px] bg-[#ffffff] px-3.5 py-3 ring-1 ring-ink/[0.05]">
       <p className="text-[11.5px] text-muted">{label}</p>
       <p className="mt-0.5 font-sans text-[24px] font-semibold leading-tight tabular-nums text-text">
         {value}

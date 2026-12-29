@@ -1,8 +1,8 @@
-import { Activity, Bike, Dumbbell, Flame, Footprints, Leaf, Route, type LucideIcon } from "lucide-react";
+import { Activity, Bike, Dumbbell, Flame, Footprints, Leaf, PersonStanding, Route, Waves, type LucideIcon } from "lucide-react";
 import type { ActivityKey } from "./constants";
 import { addDays, diffDays, formatDateNl, type DateKey } from "./dates";
 
-export type ActivityType = "run" | "walk" | "cycle" | "strength" | "hiit" | "yoga" | "other";
+export type ActivityType = "run" | "walk" | "cycle" | "strength" | "hiit" | "yoga" | "pilates" | "swim" | "other";
 export type MuscleGroup = "legs" | "chest" | "back" | "shoulders" | "arms" | "core" | "mobility" | "cardio" | "other";
 
 /** How an exercise is logged: weight × repetitions, or how long you hold it (plank). */
@@ -26,11 +26,23 @@ export const ACTIVITY_TYPES: ActivityMeta[] = [
   { key: "cycle", label: "Fietsen", hint: "Afstand, duur en snelheid", icon: Bike, kind: "cardio", checkin: ["moved"] },
   { key: "strength", label: "Krachttraining", hint: "Oefeningen, sets en gewichten", icon: Dumbbell, kind: "strength", checkin: ["strength"] },
   { key: "hiit", label: "HIIT", hint: "Intervallen op tijd", icon: Flame, kind: "duration", checkin: ["moved"] },
-  { key: "yoga", label: "Yoga en mobiliteit", hint: "Rustig bewegen en rekken", icon: Leaf, kind: "duration", checkin: ["moved"] },
+  { key: "swim", label: "Zwemmen", hint: "Afstand en duur", icon: Waves, kind: "cardio", checkin: ["moved"] },
+  { key: "pilates", label: "Pilates", hint: "Mat of reformer, op tijd", icon: PersonStanding, kind: "duration", checkin: ["moved"] },
+  { key: "yoga", label: "Mobiliteit en yoga", hint: "Rustig bewegen en rekken", icon: Leaf, kind: "duration", checkin: ["moved"] },
   { key: "other", label: "Overig", hint: "Elke andere training", icon: Activity, kind: "duration", checkin: ["moved"] },
 ];
 
 export const ACTIVITY_TYPE_KEYS = ACTIVITY_TYPES.map((a) => a.key) as ActivityType[];
+
+/** The six ways to move on the Beweging page, each with its own photo. */
+export const MOVE_TILES: { key: ActivityType; label: string; meta: string; photo: string; position?: string }[] = [
+  { key: "run", label: "Hardlopen", meta: "Afstand, duur en tempo", photo: "/photos/beweging/hardlopen.jpg", position: "50% 55%" },
+  { key: "strength", label: "Kracht", meta: "Oefeningen en sets", photo: "/photos/beweging/kracht.jpg", position: "50% 35%" },
+  { key: "pilates", label: "Pilates", meta: "Mat of reformer", photo: "/photos/beweging/pilates.jpg", position: "50% 55%" },
+  { key: "yoga", label: "Mobiliteit", meta: "10 tot 20 minuten", photo: "/photos/beweging/mobiliteit.jpg", position: "50% 60%" },
+  { key: "walk", label: "Wandelen", meta: "Alleen of samen", photo: "/photos/beweging/wandelen.jpg", position: "50% 45%" },
+  { key: "swim", label: "Zwemmen", meta: "Baantjes of buiten", photo: "/photos/beweging/zwemmen.jpg", position: "45% 62%" },
+];
 
 export function activityMeta(key: string): ActivityMeta {
   return ACTIVITY_TYPES.find((a) => a.key === key) ?? ACTIVITY_TYPES[ACTIVITY_TYPES.length - 1];

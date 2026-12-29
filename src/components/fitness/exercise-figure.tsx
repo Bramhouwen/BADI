@@ -5,7 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { GROUND, type Motion, type Prop } from "@/lib/exercise-motion/library";
 import { blendFront, blendSide, cyclePosition, frontJoints, sideJoints, type FrontJoints, type Pt, type SideJoints } from "@/lib/exercise-motion/skeleton";
 
-const INK = "#2f2925";
+const INK = "#252525";
 const PROP = "#9b8579";
 const IRON = "#2b1813";
 

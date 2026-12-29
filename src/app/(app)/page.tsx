@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { INTERIM_WRAPPED_OPEN } from "@/lib/wrapped";
 import Link from "next/link";
+import Image from "next/image";
 import { getSquad, requireContext, rotateMembers } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { signedUrlMap } from "@/lib/storage";
@@ -233,19 +234,32 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
       })()}
       <RealtimeRefresher channel={`home:${ctx.challenge.id}`} tables={["daily_checkins", "wall_posts", "recipes"]} />
 
-      <div className="flex items-end justify-between gap-3 px-1">
-        <div className="min-w-0 flex-1">
-          <p className="font-display text-[19px] leading-none text-text/80">{greeting(now, ctx.challenge.timezone).replace("!", ",")}</p>
-          <h1 className="mt-1 truncate font-display text-[36px] leading-[1.05] text-text">{firstName(ctx.profile.display_name)}</h1>
+      <section className="relative -mt-1 overflow-hidden rounded-[30px] bg-ink" aria-label="Welkom">
+        <Image src="/photos/ochtend.jpg" alt="" fill priority sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[40%_72%]" />
+        <span className="absolute inset-0 bg-gradient-to-b from-[#252525]/65 via-[#443a35]/40 to-[#443a35]/90" aria-hidden />
+        <div className="relative flex flex-col gap-5 px-5 pb-5 pt-6">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[12.5px] tracking-[0.04em] text-paper/90">{formatDateNl(today, { weekday: "long", day: "numeric", month: "long" })}</p>
+            {phase === "during" ? (
+              <span className="frost rounded-full px-3 py-1 text-[12px] font-medium tabular-nums text-paper">
+                Dag {day} · {finale === 0 ? "finale" : `nog ${finale}`}
+              </span>
+            ) : null}
+          </div>
+          <div className="pt-6 text-center">
+            <p className="font-display text-[22px] leading-none text-paper/90">{greeting(now, ctx.challenge.timezone).replace("!", ",")}</p>
+            <h1 className="mt-1.5 truncate font-display text-[46px] leading-[1.02] text-paper">{firstName(ctx.profile.display_name)}</h1>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <Link href="/coach" aria-label="Open je gesprek met Baddy" className="relative shrink-0">
+              <Avatar name="Baddy" src={BADDY_PHOTO} size="md" className="h-11 w-11 ring-2 ring-paper/70" />
+            </Link>
+            <div className="min-w-0 flex-1">
+              <AskField placeholder="Vraag Baddy iets" />
+            </div>
+          </div>
         </div>
-        {phase === "during" ? (
-          <span className="mb-1.5 shrink-0 rounded-full bg-white/70 px-3 py-1 shadow-sm ring-1 ring-ink/[0.05]">
-            <span className="text-[12px] font-medium tabular-nums text-ink">
-              Dag {day} · {finale === 0 ? "finale" : `nog ${finale}`}
-            </span>
-          </span>
-        ) : null}
-      </div>
+      </section>
 
       {brief && mySprite ? (
         <BuddyCard
@@ -299,15 +313,6 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
           </Card>
         </Link>
       ) : null}
-
-      <section aria-label="Vraag Baddy" className="flex items-center gap-2.5">
-        <Link href="/coach" aria-label="Open je gesprek met Baddy" className="relative shrink-0">
-          <Avatar name="Baddy" src={BADDY_PHOTO} size="md" className="h-11 w-11 ring-2 ring-sage/50" />
-        </Link>
-        <div className="min-w-0 flex-1">
-          <AskField placeholder="Vraag Baddy iets" />
-        </div>
-      </section>
 
       <section>
         <SectionTitle action={<Link href="/squad" className="text-[13px] text-muted">Chats</Link>}>Jouw squad</SectionTitle>

@@ -322,7 +322,7 @@ export function ChatThread(props: Props) {
   return (
     <>
       {/* Header */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#fbf7f4]/92 backdrop-blur-md md:left-[320px]" style={{ paddingTop: "var(--sat)" }}>
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#f8f4ee]/92 backdrop-blur-md md:left-[320px]" style={{ paddingTop: "var(--sat)" }}>
         <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-2.5 px-3">
           <Link href="/squad" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-blush md:hidden" aria-label="Terug naar chats">
             <ArrowLeft className="h-5 w-5" strokeWidth={1.7} />
@@ -330,7 +330,7 @@ export function ChatThread(props: Props) {
           {group ? (
             <div className="flex shrink-0 -space-x-3" aria-hidden>
               {[...memberOrder.filter((id) => id !== me), me].slice(0, 3).map((id) => (
-                <Avatar key={id} name={nameOf(id)} src={members[id]?.avatar} size="sm" className="h-9 w-9 text-[11px] ring-2 ring-[#fbf7f4]" />
+                <Avatar key={id} name={nameOf(id)} src={members[id]?.avatar} size="sm" className="h-9 w-9 text-[11px] ring-2 ring-[#f8f4ee]" />
               ))}
             </div>
           ) : (
@@ -409,7 +409,7 @@ export function ChatThread(props: Props) {
                                 }}
                                 className={cn(
                                   "block w-fit max-w-full overflow-hidden text-left text-[14.5px] leading-snug shadow-[0_1px_1.5px_rgba(35,35,35,0.12)] transition",
-                                  mine ? "bg-[#2f2925] text-paper" : "bg-white text-text",
+                                  mine ? "bg-[#252525] text-paper" : "bg-white text-text",
                                   "rounded-[16px]",
                                   first && (mine ? "rounded-tr-[5px]" : "rounded-tl-[5px]"),
                                   m.attachment_type ? "p-1" : "px-3 py-[7px]",
@@ -565,7 +565,7 @@ export function ChatThread(props: Props) {
           e.preventDefault();
           submit();
         }}
-        className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#fbf7f4] via-[#fbf7f4]/95 to-transparent px-2.5 pt-3 md:left-[320px]"
+        className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#f8f4ee] via-[#f8f4ee]/95 to-transparent px-2.5 pt-3 md:left-[320px]"
         style={{ paddingBottom: "calc(var(--sab) + 8px)" }}
       >
         <div className="mx-auto flex max-w-3xl flex-col gap-1.5">
@@ -632,7 +632,7 @@ export function ChatThread(props: Props) {
               disabled={!draft.trim() || sending}
               onMouseDown={(e) => e.preventDefault()}
               aria-label="Versturen"
-              className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[#2f2925] text-paper shadow-[0_6px_18px_-10px_rgba(35,35,35,0.8)] transition disabled:opacity-40"
+              className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[#252525] text-paper shadow-[0_6px_18px_-10px_rgba(35,35,35,0.8)] transition disabled:opacity-40"
             >
               <ArrowUp className="h-5 w-5" strokeWidth={2.2} />
             </button>

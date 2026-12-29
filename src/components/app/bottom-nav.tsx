@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/fitness", label: "Fitness", icon: Dumbbell },
+  { href: "/fitness", label: "Beweging", icon: Dumbbell },
   { href: "/checkin", label: "Check-in", icon: Flame },
   { href: "/kitchen", label: "Kitchen", icon: ChefHat },
   { href: "/squad", label: "Squad", icon: Users },
@@ -34,24 +34,24 @@ function useKeyboardOpen() {
 
 function NavItems({ pathname, badges }: { pathname: string | null; badges?: Partial<Record<string, ReactNode>> }) {
   return (
-    <ul className="flex items-stretch px-1.5 py-1">
+    <ul className="flex items-center gap-1 px-2 py-2">
       {items.map(({ href, label, icon: Icon }) => {
         const active = pathname !== null && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
         return (
-          <li key={href} className="flex-1">
+          <li key={href} className="flex flex-1 justify-center">
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
+              aria-label={label}
+              title={label}
               className={cn(
-                "flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-medium tracking-wide transition-colors",
-                active ? "text-paper" : "text-paper/55 hover:text-paper/85",
+                "relative flex h-12 w-12 items-center justify-center rounded-full transition-colors",
+                active ? "bg-ink text-paper" : "text-ink hover:bg-blush/70",
               )}
             >
-              <span className="relative">
-                <Icon className="h-[20px] w-[20px]" strokeWidth={active ? 1.8 : 1.5} aria-hidden />
-                {!active ? badges?.[href] : null}
-              </span>
-              <span>{label}</span>
+              <Icon className="h-[21px] w-[21px]" strokeWidth={1.5} aria-hidden />
+              {!active ? <span className="absolute right-2 top-2">{badges?.[href]}</span> : null}
+              <span className="sr-only">{label}</span>
             </Link>
           </li>
         );
@@ -76,7 +76,7 @@ export function BottomNav({ squadBadge }: { squadBadge?: ReactNode }) {
       className={cn("pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 transition-transform duration-200", keyboardOpen && "translate-y-[140%]")}
       style={{ paddingBottom: "calc(var(--sab) + 8px)" }}
     >
-      <div className="espresso pointer-events-auto w-full max-w-lg rounded-[24px]">
+      <div className="frost-light pointer-events-auto w-full max-w-[360px] rounded-full shadow-[0_18px_40px_-20px_rgba(37,37,37,0.45)]">
         <Suspense fallback={<NavItems pathname={null} badges={badges} />}>
           <ActiveNavItems badges={badges} />
         </Suspense>

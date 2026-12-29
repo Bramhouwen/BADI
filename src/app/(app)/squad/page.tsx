@@ -89,7 +89,7 @@ async function Content() {
         }
       />
 
-      <section aria-label="Leden" className="sticky top-[calc(var(--sat)+60px)] z-20 rounded-[22px] bg-[#fbf7f4] px-3 py-3 shadow-[0_12px_28px_-20px_rgba(35,35,35,0.45)] ring-1 ring-ink/[0.05]">
+      <section aria-label="Leden" className="sticky top-[calc(var(--sat)+60px)] z-20 rounded-[22px] bg-[#f8f4ee] px-3 py-3 shadow-[0_12px_28px_-20px_rgba(35,35,35,0.45)] ring-1 ring-ink/[0.05]">
         <ul className="grid grid-cols-4 gap-1 pt-3">
           {members.map((m) => (
             <li key={m.id}>

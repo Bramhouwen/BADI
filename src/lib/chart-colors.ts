@@ -1,6 +1,6 @@
 /**
  * Dashboard chart colours, validated for colour vision deficiency on the card
- * surface (#fffdfb): green, blue and orange; green and orange are never
+ * surface (#ffffff): green, blue and orange; green and orange are never
  * neighbours, and every chart also has labels or a legend.
  */
 export const CHART = {

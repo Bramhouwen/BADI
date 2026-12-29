@@ -6,7 +6,7 @@ import { z } from "zod";
 import type Anthropic from "@anthropic-ai/sdk";
 import { RECIPE_CATEGORIES } from "@/lib/constants";
 
-const ACTIVITY_TYPES = ["run", "walk", "cycle", "strength", "hiit", "yoga", "other"] as const;
+const ACTIVITY_TYPES = ["run", "walk", "cycle", "strength", "hiit", "yoga", "pilates", "swim", "other"] as const;
 const MUSCLE_GROUPS = ["legs", "chest", "back", "shoulders", "arms", "core", "mobility", "cardio", "other"] as const;
 
 export const saveRecipeInput = z.object({

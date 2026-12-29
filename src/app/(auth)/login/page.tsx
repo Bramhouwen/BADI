@@ -10,7 +10,7 @@ export default function LoginPage() {
     <main className="min-h-dvh">
       <section className="relative h-[52dvh] min-h-[380px] w-full overflow-hidden">
         <Image src="/photos/login-hero.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#232323]/35 via-[#232323]/20 to-[#fbf7f4]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#232323]/35 via-[#232323]/20 to-[#f8f4ee]" />
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-8 text-center" style={{ paddingTop: "var(--sat)" }}>
           <Wordmark size={64} light className="drop-shadow-[0_8px_24px_rgba(35,35,35,0.35)]" />
           <p className="mt-5 font-display text-[30px] italic leading-tight text-white drop-shadow-[0_2px_12px_rgba(35,35,35,0.5)]">

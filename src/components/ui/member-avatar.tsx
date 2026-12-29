@@ -64,7 +64,7 @@ export function MemberAvatar({
       {crown ? <SuperBadiCrown outer={outer} /> : null}
       {online ? (
         <span
-          className="absolute rounded-full bg-[#4caf6a] ring-2 ring-white"
+          className="absolute rounded-full bg-[#6f8f5f] ring-2 ring-white"
           style={{ width: Math.max(10, Math.round(size * 0.22)), height: Math.max(10, Math.round(size * 0.22)), right: 3, bottom: 3 }}
           aria-hidden
         />

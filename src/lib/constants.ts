@@ -53,7 +53,7 @@ export const ACTIVITIES: { key: ActivityKey; emoji: string; label: string; hint:
   { key: "alcohol", emoji: "🍷", label: "Geen alcohol", hint: "Of zet een joker in", kind: "daily" },
   { key: "run", emoji: "🏃", label: "Hardlopen", hint: "Doel: 3 keer per week", kind: "weekly" },
   { key: "strength", emoji: "🏋️", label: "Krachttraining", hint: "Doel: 3 keer per week", kind: "weekly" },
-  { key: "moved", emoji: "🚴", label: "Andere training", hint: "Wandelen, fietsen, yoga", kind: "extra" },
+  { key: "moved", emoji: "🚴", label: "Andere training", hint: "Wandelen, zwemmen, pilates, yoga", kind: "extra" },
 ];
 
 export const ACTIVITY_KEYS = ACTIVITIES.map((a) => a.key) as ActivityKey[];

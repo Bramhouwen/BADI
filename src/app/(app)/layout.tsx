@@ -2,7 +2,6 @@ import { AppHeader } from "@/components/app/header";
 import { Suspense } from "react";
 import { BottomNav } from "@/components/app/bottom-nav";
 import { SquadUnreadDot } from "@/components/app/squad-unread";
-import { BaddyBubble } from "@/components/coach/baddy-bubble";
 import { PresenceJoin } from "@/components/app/presence";
 import { HideOnChat } from "@/components/app/hide-on-chat";
 import { MessageSpriteJoin } from "@/components/sprite/message-sprite-join";
@@ -17,7 +16,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <main className="flex-1" style={{ paddingBottom: "calc(var(--nav-h) + var(--sab) + 20px)" }}>
         {children}
       </main>
-      <BaddyBubble />
+      {/* Baddy lives in the pages themselves (Home, Squad, Kitchen); no floating bubble over the content. */}
       <Suspense fallback={null}>
         <PresenceJoin />
       </Suspense>

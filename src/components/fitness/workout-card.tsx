@@ -11,7 +11,7 @@ export function WorkoutCard({ template, planName, className }: { template: Templ
   const meta = activityMeta(template.activity_type);
   const Icon = meta.icon;
   return (
-    <Link href={`/fitness/workouts/${template.id}`} className={cn("group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-[#4f453e] shadow-[0_14px_30px_-20px_rgba(35,35,35,0.7)]", className)}>
+    <Link href={`/fitness/workouts/${template.id}`} className={cn("group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-[#443a35] shadow-[0_14px_30px_-20px_rgba(35,35,35,0.7)]", className)}>
       {cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- small static poster
         <img src={cover.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
