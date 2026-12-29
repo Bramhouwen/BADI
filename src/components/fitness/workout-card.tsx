@@ -11,7 +11,7 @@ export function WorkoutCard({ template, planName, className }: { template: Templ
   const meta = activityMeta(template.activity_type);
   const Icon = meta.icon;
   return (
-    <Link href={`/fitness/workouts/${template.id}`} className={cn("group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-[#6a3b2f] shadow-[0_14px_30px_-20px_rgba(95,53,41,0.7)]", className)}>
+    <Link href={`/fitness/workouts/${template.id}`} className={cn("group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-[#4f453e] shadow-[0_14px_30px_-20px_rgba(35,35,35,0.7)]", className)}>
       {cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- small static poster
         <img src={cover.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
@@ -20,7 +20,7 @@ export function WorkoutCard({ template, planName, className }: { template: Templ
           <Icon className="h-10 w-10 text-paper/30" strokeWidth={1.4} />
         </span>
       )}
-      <span className="absolute inset-0 bg-gradient-to-t from-[#3b2019]/85 via-[#3b2019]/25 to-transparent" />
+      <span className="absolute inset-0 bg-gradient-to-t from-[#232323]/85 via-[#232323]/25 to-transparent" />
       <span className="absolute inset-x-0 bottom-0 block p-3.5">
         {planName ? <span className="block truncate text-[10px] font-medium uppercase tracking-[0.18em] text-paper/70">{planName}</span> : null}
         <span className="mt-0.5 block font-display text-[20px] leading-[1.1] text-paper">{template.name}</span>

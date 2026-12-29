@@ -19,5 +19,5 @@ export async function SquadUnreadDot() {
   const directCount = ((toMe ?? []) as { user_id: string; created_at: string }[]).filter((m) => !readAt.has(m.user_id) || m.created_at > readAt.get(m.user_id)!).length;
   const count = (groupCount ?? 0) + directCount;
   if (!count) return null;
-  return <span className="absolute -right-1.5 -top-1 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[#6a3b2f]" aria-label={`${count} nieuwe berichten`} />;
+  return <span className="absolute -right-1.5 -top-1 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[#4f453e]" aria-label={`${count} nieuwe berichten`} />;
 }

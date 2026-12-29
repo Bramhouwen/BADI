@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { WINTER_ARC } from "@/lib/constants";
 import { getSquad, requireContext } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { signedUrlMap } from "@/lib/storage";
@@ -23,24 +24,26 @@ async function Content({ searchParams }: { searchParams: Promise<{ preview?: str
   const ctx = await requireContext();
   const now = new Date();
   const today = todayKey(now, ctx.challenge.timezone);
+  // Wrapped looks back on the Winter Arc, whatever the challenge runs now.
+  const arc = { ...ctx.challenge, ...WINTER_ARC };
   // Demo mode only: /wrapped?preview=1 shows the Wrapped layout before the finale.
-  const realStatus = isDemo() && sp.preview === "1" ? "preliminary" : wrappedStatus(ctx.challenge, now);
+  const realStatus = isDemo() && sp.preview === "1" ? "preliminary" : wrappedStatus(arc, now);
   const isAdmin = ctx.membership.role === "admin" || isDemo();
-  const started = today >= ctx.challenge.start_date;
+  const started = today >= arc.start_date;
   // The interim Wrapped: for everyone once opened, before that only for the admin as a test.
   const interimTest = !INTERIM_WRAPPED_OPEN && isAdmin && sp.tussenstand === "1";
   const interim = realStatus === "not_yet" && started && (INTERIM_WRAPPED_OPEN || interimTest);
   const status = interim ? "interim" : realStatus;
 
   if (status === "not_yet") {
-    const d = daysUntilFinale(ctx.challenge, now);
+    const d = daysUntilFinale(arc, now);
     return (
       <Page>
         <PageTitle title="Winter Arc Wrapped" back="/profile" />
         <EmptyState
           icon={Gift}
           title={`Nog ${d} ${d === 1 ? "dag" : "dagen"} tot de finale`}
-          body={`Op ${formatDateNl(ctx.challenge.end_date)} verschijnt hier jullie voorlopige Wrapped. De definitieve versie volgt zodra de laatste check-in is afgerond.`}
+          body={`Op ${formatDateNl(arc.end_date)} verschijnt hier jullie voorlopige Wrapped. De definitieve versie volgt zodra de laatste check-in is afgerond.`}
           action={
             isAdmin && started ? (
               <div className="flex flex-col items-center gap-2">
@@ -61,7 +64,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ preview?: str
   }
 
   const supabase = await createClient();
-  const { start_date: start, end_date: end } = ctx.challenge;
+  const { start_date: start, end_date: end } = arc;
   const until = status === "final" ? end : today;
   const [
     { data: jokerRows },
@@ -99,13 +102,13 @@ async function Content({ searchParams }: { searchParams: Promise<{ preview?: str
     posts,
     recipes: (recipeRows ?? []) as Pick<Recipe, "user_id">[],
     compliments: (complimentRows ?? []) as Pick<Compliment, "sender_id" | "receiver_id">[],
-    challenge: ctx.challenge,
-    today: status === "final" ? addDays(ctx.challenge.end_date, 1) : today,
+    challenge: arc,
+    today: status === "final" ? addDays(arc.end_date, 1) : today,
   });
   result.group.totalCompliments = typeof groupComplimentCount === "number" ? groupComplimentCount : result.group.totalCompliments;
 
   const season = seasonStats({
-    challenge: ctx.challenge,
+    challenge: arc,
     until,
     checkins: checkins.filter((c) => c.user_id === ctx.userId),
     jokers: ((jokerRows ?? []) as { exception_date: string }[]).map((j) => j.exception_date),
@@ -127,9 +130,9 @@ async function Content({ searchParams }: { searchParams: Promise<{ preview?: str
     <WrappedView
       status={status}
       testOnly={interimTest}
-      endDate={ctx.challenge.end_date}
-      dayOf={{ day: diffDays(ctx.challenge.start_date, today) + 1, total: diffDays(ctx.challenge.start_date, ctx.challenge.end_date) + 1 }}
-      challengeName={ctx.challenge.name}
+      endDate={arc.end_date}
+      dayOf={{ day: diffDays(arc.start_date, today) + 1, total: diffDays(arc.start_date, arc.end_date) + 1 }}
+      challengeName={arc.name}
       meId={ctx.userId}
       group={{
         ...result.group,

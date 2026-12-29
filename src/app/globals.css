@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  /* Airy, warm palette: near-white paper, blush surfaces, espresso ink, sage accent. */
-  --bg: #f6ece4;
-  --bg-2: #fbf5f0;
-  --paper: #fbf3ec;
-  --blush: #efdfd4;
-  --blush-2: #e6cdbd;
-  --sand: #e9d6c7;
-  --sage-card: #d3d8c2;
-  --card: #ffffff;
-  --card-2: #ffffff;
-  --ink: #6e4034;
-  --ink-2: #8a5447;
-  --text: #3b2a24;
-  --muted: #9b7f74;
-  --border: rgba(110, 64, 52, 0.1);
-  --ice: #a9c3d4;
-  --ice-bright: #8fb0c6;
-  --water: #b9cfdd;
-  --water-deep: #7fa3bd;
-  --sage: #8c9e7a;
-  --success: #7f9a72;
-  --warm: #cf9a7c;
-  --gold: #d2b27a;
-  --danger: #c76a62;
-  --tile: #ffffff;
-  --tile-2: #f6e9e4;
-  --ink-muted: #9a7f77;
+  /* Marathon palette: milk paper, oat surfaces, taupe accents, mocha and charcoal ink. */
+  --bg: #fbf7f4;
+  --bg-2: #f7f2ed;
+  --paper: #fbf7f4;
+  --blush: #ece6dc;
+  --blush-2: #e5ded2;
+  --sand: #e5ded2;
+  --sage-card: #ddd6ca;
+  --card: #fffdfb;
+  --card-2: #fffdfb;
+  --ink: #4f453e;
+  --ink-2: #685d54;
+  --text: #232323;
+  --muted: #8a7c6f;
+  --border: rgba(35, 35, 35, 0.08);
+  --ice: #b9c3c6;
+  --ice-bright: #9fadb2;
+  --water: #c3ccce;
+  --water-deep: #8d9ea4;
+  --sage: #8f957f;
+  --success: #7d8a6e;
+  --warm: #a39382;
+  --gold: #b89a6a;
+  --danger: #b0604f;
+  --tile: #fffdfb;
+  --tile-2: #f1ebe3;
+  --ink-muted: #8a7c6f;
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
   --nav-h: 62px;
@@ -60,11 +60,11 @@
   --color-sand: var(--sand);
   --color-sage-card: var(--sage-card);
   --color-ink-muted: var(--ink-muted);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument), "Iowan Old Style", Georgia, serif;
   --radius-card: 24px;
   --radius-tile: 20px;
-  --shadow-glow: 0 0 0 1px rgba(143, 184, 214, 0.35), 0 10px 40px -10px rgba(91, 143, 184, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(163, 147, 130, 0.35), 0 10px 40px -10px rgba(104, 93, 84, 0.4);
 }
 
 html {
@@ -79,9 +79,8 @@ body {
   font-family: var(--font-sans);
   overscroll-behavior-y: none;
   background:
-    radial-gradient(60% 35% at 15% 0%, rgba(232, 200, 184, 0.5) 0%, rgba(232, 200, 184, 0) 70%),
-    radial-gradient(50% 30% at 95% 25%, rgba(214, 184, 160, 0.45) 0%, rgba(214, 184, 160, 0) 70%),
-    linear-gradient(180deg, #f8efe8 0%, #f3e6db 100%);
+    radial-gradient(70% 40% at 10% 0%, rgba(229, 222, 210, 0.55) 0%, rgba(229, 222, 210, 0) 70%),
+    linear-gradient(180deg, #fbf7f4 0%, #f5efe8 100%);
   background-attachment: fixed;
   min-height: 100dvh;
 }
@@ -107,7 +106,7 @@ textarea {
 }
 
 ::selection {
-  background: rgba(143, 184, 214, 0.4);
+  background: rgba(163, 147, 130, 0.35);
 }
 
 h1,
@@ -115,22 +114,22 @@ h2,
 .font-display {
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
 }
 
 /* Plain white card with a hairline border and a soft, warm shadow. */
 .glass {
-  background: linear-gradient(180deg, #fdf8f4 0%, #faf2ec 100%);
-  border: 1px solid rgba(110, 64, 52, 0.07);
-  box-shadow: 0 8px 24px -20px rgba(110, 64, 52, 0.4);
+  background: #fffdfb;
+  border: 1px solid rgba(35, 35, 35, 0.06);
+  box-shadow: 0 10px 28px -22px rgba(79, 69, 62, 0.45);
 }
 
 /* White tile (active chips, stat tiles). */
 .tile {
-  background: #fdf8f4;
+  background: #fffdfb;
   color: var(--ink);
-  border: 1px solid rgba(110, 64, 52, 0.07);
-  box-shadow: 0 6px 18px -14px rgba(110, 64, 52, 0.4);
+  border: 1px solid rgba(35, 35, 35, 0.06);
+  box-shadow: 0 6px 18px -14px rgba(79, 69, 62, 0.4);
 }
 .tile .text-muted,
 .tile .text-text\/90 {
@@ -147,14 +146,14 @@ h2,
   color: var(--ink);
 }
 
-/* Espresso surface with cream text (primary button, nav bar, hero card). */
+/* Charcoal-mocha surface with milk text (primary button, nav bar, hero card). */
 .espresso {
-  background: linear-gradient(160deg, #78463a 0%, #5f3529 100%);
+  background: linear-gradient(160deg, #4f453e 0%, #232323 100%);
   color: var(--paper);
-  box-shadow: 0 14px 30px -18px rgba(95, 53, 41, 0.6);
+  box-shadow: 0 14px 30px -18px rgba(35, 35, 35, 0.55);
 }
 .espresso .text-muted {
-  color: rgba(251, 241, 238, 0.72);
+  color: rgba(251, 247, 244, 0.7);
 }
 .espresso .text-text,
 .espresso .text-ink {
@@ -186,7 +185,7 @@ h2,
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #f3e8e3 0%, #fbf4f1 50%, #f3e8e3 100%);
+  background: linear-gradient(90deg, #efe9e1 0%, #faf6f2 50%, #efe9e1 100%);
   background-size: 800px 100%;
   animation: shimmer 1.6s linear infinite;
   border-radius: 16px;
@@ -194,10 +193,10 @@ h2,
 
 @keyframes glow-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(143, 184, 214, 0.6);
+    box-shadow: 0 0 0 0 rgba(163, 147, 130, 0.55);
   }
   100% {
-    box-shadow: 0 0 0 28px rgba(143, 184, 214, 0);
+    box-shadow: 0 0 0 28px rgba(163, 147, 130, 0);
   }
 }
 
@@ -241,7 +240,7 @@ main:has(.chat-thread) {
   padding-bottom: 0 !important;
 }
 
-/* Weekrad confetti */
+/* Confetti for celebrations */
 @keyframes confetti-fall {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg);
@@ -256,23 +255,4 @@ main:has(.chat-thread) {
   animation-name: confetti-fall;
   animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
   animation-fill-mode: forwards;
-}
-
-/* Weekrad jackpot: a slow gold glow around the prize */
-@keyframes jackpot-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(226, 182, 86, 0.55), 0 0 28px 4px rgba(226, 182, 86, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(226, 182, 86, 0.15), 0 0 46px 12px rgba(226, 182, 86, 0.5);
-  }
-}
-.jackpot-glow {
-  animation: jackpot-glow 2.4s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .jackpot-glow {
-    animation: none;
-  }
 }

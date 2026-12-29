@@ -13,7 +13,6 @@ function hiddenOn(path: string): boolean {
   if (path === "/" || path.startsWith("/coach") || path.startsWith("/squad") || path.startsWith("/profile") || path.startsWith("/checkin")) return true;
   if (path.endsWith("/new") || path.endsWith("/edit")) return true;
   if (path.startsWith("/fitness/workout") || path.startsWith("/fitness/start/")) return true;
-  if (path.startsWith("/wereld")) return true;
   return false;
 }
 
@@ -45,7 +44,7 @@ function Bubble() {
         style={{ bottom: `calc(var(--nav-h) + var(--sab) + ${offset}px)` }}
       >
         <span className="relative block">
-          <Avatar name="Baddy" src={BADDY_PHOTO} size="lg" className="h-14 w-14 shadow-[0_12px_26px_-12px_rgba(95,53,41,0.7)] ring-[3px] ring-white" />
+          <Avatar name="Baddy" src={BADDY_PHOTO} size="lg" className="h-14 w-14 shadow-[0_12px_26px_-12px_rgba(35,35,35,0.7)] ring-[3px] ring-white" />
           <span className="espresso absolute -left-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full shadow-none ring-2 ring-white" aria-hidden>
             <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
           </span>

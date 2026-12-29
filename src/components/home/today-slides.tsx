@@ -209,7 +209,7 @@ export function TrainingSlide({ run, strength, runTarget, strengthTarget, last }
         {bar(run, runTarget, CHART.orange, "Hardlopen")}
         {bar(strength, strengthTarget, CHART.blue, "Kracht")}
         <p className="truncate">
-          <span className="text-[11.5px] text-muted">{last ? `Laatste: ${last}` : "Nog geen training deze Winter Arc"}</span>
+          <span className="text-[11.5px] text-muted">{last ? `Laatste: ${last}` : "Nog geen training deze challenge"}</span>
         </p>
       </div>
     </SlideShell>

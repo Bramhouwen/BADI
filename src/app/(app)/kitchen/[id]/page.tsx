@@ -75,7 +75,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
             <FavoriteButton recipeId={recipe.id} favorite={Boolean(favRow)} large />
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b1a14]/90 via-[#2b1a14]/40 to-transparent px-4 pb-4 pt-16">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#232323]/90 via-[#232323]/40 to-transparent px-4 pb-4 pt-16">
           <div className="flex items-center gap-2">
             {recipe.category ? <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-water-deep">{recipe.category}</p> : null}
             {image && recipe.image_ai ? <AiBadge /> : null}

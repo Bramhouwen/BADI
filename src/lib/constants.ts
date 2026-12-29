@@ -1,11 +1,15 @@
 export const APP_NAME = "BADI";
-export const TAGLINE = "Run Squat.";
+export const TAGLINE = "Samen naar de eindstreep.";
 export const TIMEZONE = "Europe/Amsterdam";
 
+/** A new squad trains towards the marathon: from 29-12-2026 to race day. */
+/** The Winter Arc period, for its Wrapped: the squad's challenge row now runs the marathon. */
+export const WINTER_ARC = { name: "Winter Arc 2026", start_date: "2026-11-01", end_date: "2026-12-31" } as const;
+
 export const DEFAULT_CHALLENGE = {
-  name: "Winter Arc 2026",
-  start_date: "2026-11-01",
-  end_date: "2026-12-31",
+  name: "Marathon Amsterdam 2027",
+  start_date: "2026-12-29",
+  end_date: "2027-10-31",
   timezone: TIMEZONE,
 } as const;
 
@@ -64,7 +68,7 @@ export const REACTIONS: { key: ReactionKey; emoji: string; label: string }[] = [
   { key: "fire", emoji: "🔥", label: "Vuur" },
   { key: "muscle", emoji: "💪", label: "Sterk" },
   { key: "heart", emoji: "❤️", label: "Liefde" },
-  { key: "snow", emoji: "❄️", label: "Winter Arc" },
+  { key: "snow", emoji: "🏁", label: "Eindstreep" },
   { key: "clap", emoji: "👏", label: "Applaus" },
 ];
 
@@ -73,7 +77,7 @@ export const REACTION_KEYS = REACTIONS.map((r) => r.key) as ReactionKey[];
 export const PRESET_COMPLIMENTS = [
   "🔥 Lekker bezig!",
   "💪 Trots op je!",
-  "❄️ Keep showing up!",
+  "🏁 Samen naar de eindstreep!",
   "👏 Goed dat je blijft doorgaan!",
   "❤️ Jij motiveert me!",
 ] as const;

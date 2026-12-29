@@ -62,7 +62,7 @@ async function Content() {
     steps.filter((l) => l.log_date >= lastWeekStart && l.log_date < start),
     bonusItems,
   );
-  // Only Winter Arc weeks: a line through empty weeks before the start says nothing.
+  // Only challenge weeks: a line through empty weeks before the start says nothing.
   const arcWeeks = Math.max(1, Math.min(8, Math.floor((Date.parse(start) - Date.parse(weekStartOf(ctx.challenge.start_date))) / (7 * 86400000)) + 1));
   const scores = weekScoreSeries(today, checkins, jokers, arcWeeks, steps);
   const days = weekDays(start, points);
@@ -108,7 +108,7 @@ async function Content() {
           {thisWeek.earned} van {thisWeek.total} punten{thisWeek.bonus ? ` + ${thisWeek.bonus} bonus` : ""} · vorige week {Math.round(prevWeek.fraction * 100)}%
         </p>
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Bonus deze week">
-          {BONUS_KINDS.map((k) => {
+          {BONUS_KINDS.filter((k) => k !== "challenge" || bonusThisWeek[k] > 0).map((k) => {
             const done = bonusThisWeek[k] > 0;
             return (
               <li key={k} className={done ? "flex items-center gap-1 on-tile rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-medium" : "flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] opacity-75 ring-1 ring-white/30"}>
@@ -168,7 +168,7 @@ async function Content() {
           <Stat label="Trainingen deze week" value={trainingsThisWeek} change={delta(trainingsThisWeek, trainingsLastWeek)} />
           <Stat label="Minuten deze week" value={now8.minutes} unit="min" change={delta(now8.minutes, prev8.minutes)} changeUnit=" min" />
           <Stat label="Hardlopen deze week" value={now8.runKm.toLocaleString("nl-NL")} unit="km" change={delta(now8.runKm, prev8.runKm)} changeUnit=" km" />
-          <Stat label="Totaal Winter Arc" value={totalMinutes} unit="min" hint={`${sessions.length} trainingen · ${totalRunKm.toLocaleString("nl-NL")} km gelopen`} />
+          <Stat label="Totaal challenge" value={totalMinutes} unit="min" hint={`${sessions.length} trainingen · ${totalRunKm.toLocaleString("nl-NL")} km gelopen`} />
         </div>
         <div className="mt-2.5">
           <Card>
@@ -211,7 +211,7 @@ async function Content() {
       </section>
 
       <section aria-label="Kalender">
-        <SectionTitle>Winter Arc kalender</SectionTitle>
+        <SectionTitle>Challengekalender</SectionTitle>
         <Card>
           <Heatmap columns={heatmap(ctx.challenge.start_date, ctx.challenge.end_date, today, points)} today={today} />
           <p className="mt-2 text-[11.5px] text-muted">

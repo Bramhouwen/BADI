@@ -1,6 +1,6 @@
 import { Suspense } from "react";
+import { Wordmark } from "@/components/ui/wordmark";
 import Link from "next/link";
-import Image from "next/image";
 import { requireContext } from "@/lib/data";
 import { todayKey } from "@/lib/dates";
 import { loadChatList, loadPeople } from "@/lib/chat-data";
@@ -23,10 +23,10 @@ async function Sidebar() {
 export default function ChatLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[320px] overflow-y-auto border-r border-ink/[0.07] bg-[#f3e7de] px-2 pb-6 md:block" style={{ paddingTop: "calc(var(--sat) + 12px)" }} aria-label="Chats">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[320px] overflow-y-auto border-r border-ink/[0.07] bg-[#f5efe8] px-2 pb-6 md:block" style={{ paddingTop: "calc(var(--sat) + 12px)" }} aria-label="Chats">
         <div className="mb-3 flex items-center justify-between px-2.5">
           <Link href="/" aria-label="BADI home">
-            <Image src="/brand/wordmark-tagline-dark.png" alt="BADI" width={84} height={29} className="h-[24px] w-auto" />
+            <Wordmark size={22} />
           </Link>
           <Link href="/squad" className="text-[12.5px] font-medium text-muted hover:text-ink">
             Squad

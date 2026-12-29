@@ -63,7 +63,7 @@ export function RecipeCard({
             <ChefHat className="h-10 w-10 text-ink/50" strokeWidth={1.3} aria-hidden />
           </div>
         )}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b1a14]/85 via-[#2b1a14]/35 to-transparent p-3 pt-10">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#232323]/85 via-[#232323]/35 to-transparent p-3 pt-10">
           {recipe.category ? <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-water-deep">{recipe.category}</p> : null}
           <p className="line-clamp-2 text-sm font-semibold leading-tight text-white">{recipe.title}</p>
           <div className="mt-1.5 flex items-center gap-1.5">

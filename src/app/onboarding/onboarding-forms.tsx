@@ -53,7 +53,7 @@ export function OnboardingForms({ challengeLabel }: { challengeLabel: string }) 
             <Sparkles className="h-5 w-5" />
           </div>
           <div className="flex-1">
-            <h2 className="font-semibold">Start een nieuwe Winter Arc</h2>
+            <h2 className="font-semibold">Start een nieuwe challenge</h2>
             <p className="mt-0.5 text-sm text-muted">
               Jij wordt beheerder en nodigt daarna drie vrienden uit. Periode: {challengeLabel}.
             </p>

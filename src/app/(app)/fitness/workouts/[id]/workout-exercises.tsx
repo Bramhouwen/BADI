@@ -21,7 +21,7 @@ export function WorkoutExercises({ items }: { items: WorkoutExerciseItem[] }) {
           const demo = hasDemo(e.name);
           const body = (
             <>
-              <span className="relative block h-[64px] w-[64px] shrink-0 overflow-hidden rounded-[14px] bg-[#fbf3ec]">
+              <span className="relative block h-[64px] w-[64px] shrink-0 overflow-hidden rounded-[14px] bg-[#fbf7f4]">
                 {demo ? <ExerciseThumb name={e.name} className="block h-full w-full" /> : null}
                 <span className="absolute left-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-white/90 px-1">
                   <span className="text-[10.5px] font-semibold tabular-nums text-ink">{i + 1}</span>

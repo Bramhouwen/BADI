@@ -11,7 +11,7 @@ export function friendlyError(error: unknown): string {
     INVITE_USED: "Deze uitnodiging is al gebruikt.",
     INVITE_EXPIRED: "Deze uitnodiging is verlopen. Vraag een nieuwe link.",
     INVITE_EMAIL_MISMATCH: "Deze uitnodiging hoort bij een ander e-mailadres.",
-    CHECKIN_OUTSIDE_CHALLENGE: "Deze datum valt buiten de Winter Arc periode.",
+    CHECKIN_OUTSIDE_CHALLENGE: "Deze datum valt buiten de challengeperiode.",
     CHECKIN_OUTSIDE_WINDOW: "Je kunt alleen vandaag of gisteren inchecken.",
     CHECKIN_DATE_IMMUTABLE: "De datum van een check-in kun je niet wijzigen.",
     COMPLIMENT_TOO_FAST: "Rustig aan, wacht even voor je nog een compliment stuurt.",

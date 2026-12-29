@@ -109,15 +109,15 @@ export const WEEK_POINTS = DAILY_HABITS.length * 7 + WEEKLY_STEP_POINTS + WEEKLY
 /**
  * Bonus points on top of the week: something extra. A photo on the Wall
  * counts once per day, up to WALL_DAYS_PER_WEEK days; a shared recipe once a
- * week; reaching the weekly steps goal once; so does a completed extra week
- * challenge from the Weekrad.
+ * week; reaching the weekly steps goal once. "challenge" is a completed week
+ * challenge from the former Weekrad: no new ones, but earned ones keep counting.
  */
 export const BONUS_POINTS = 5;
 export const WALL_DAYS_PER_WEEK = 3;
 export const BONUS_KINDS = ["wall", "recipe", "steps", "challenge"] as const;
 export type BonusKind = (typeof BONUS_KINDS)[number];
 export const BONUS_LABELS: Record<BonusKind, string> = { wall: "Foto op de Wall", recipe: "Recept gedeeld", steps: "Stappendoel gehaald", challenge: "Weekchallenge" };
-export const BONUS_RULES: Record<BonusKind, string> = { wall: "+5 per dag, max 3x per week", recipe: "+5, 1x per week", steps: "+5 bij 70.000 stappen", challenge: "+5 via het Weekrad" };
+export const BONUS_RULES: Record<BonusKind, string> = { wall: "+5 per dag, max 3x per week", recipe: "+5, 1x per week", steps: "+5 bij 70.000 stappen", challenge: "+5" };
 export interface BonusItem {
   kind: BonusKind;
   date: DateKey;

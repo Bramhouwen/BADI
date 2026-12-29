@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CELEBRATE_EVENT, celebrationText, clearPendingCelebration, takePendingCelebration, type Celebration } from "@/lib/celebrate";
 import type { SpriteSheet } from "@/lib/sprites";
-import { Confetti } from "@/components/wheel/confetti";
+import { Confetti } from "@/components/ui/confetti";
 import { Sprite } from "./sprite";
 import { useBuddyPrefs } from "@/lib/buddy-prefs";
 
@@ -54,7 +54,7 @@ export function Celebrations({ sheet }: { sheet: SpriteSheet }) {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
             >
-              <span className="mb-1 max-w-[260px] rounded-[20px] bg-white px-4 py-2.5 text-center text-[15px] font-semibold leading-snug text-text shadow-[0_14px_30px_-18px_rgba(95,53,41,0.6)] ring-1 ring-ink/[0.06]" role="status">
+              <span className="mb-1 max-w-[260px] rounded-[20px] bg-white px-4 py-2.5 text-center text-[15px] font-semibold leading-snug text-text shadow-[0_14px_30px_-18px_rgba(35,35,35,0.6)] ring-1 ring-ink/[0.06]" role="status">
                 {shown.text}
               </span>
               <Sprite sheet={sheet} anim={shown.anim} height={150} />

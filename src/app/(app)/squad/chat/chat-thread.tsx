@@ -322,7 +322,7 @@ export function ChatThread(props: Props) {
   return (
     <>
       {/* Header */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#f6ece4]/92 backdrop-blur-md md:left-[320px]" style={{ paddingTop: "var(--sat)" }}>
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-ink/[0.06] bg-[#fbf7f4]/92 backdrop-blur-md md:left-[320px]" style={{ paddingTop: "var(--sat)" }}>
         <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-2.5 px-3">
           <Link href="/squad" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-blush md:hidden" aria-label="Terug naar chats">
             <ArrowLeft className="h-5 w-5" strokeWidth={1.7} />
@@ -330,7 +330,7 @@ export function ChatThread(props: Props) {
           {group ? (
             <div className="flex shrink-0 -space-x-3" aria-hidden>
               {[...memberOrder.filter((id) => id !== me), me].slice(0, 3).map((id) => (
-                <Avatar key={id} name={nameOf(id)} src={members[id]?.avatar} size="sm" className="h-9 w-9 text-[11px] ring-2 ring-[#f6ece4]" />
+                <Avatar key={id} name={nameOf(id)} src={members[id]?.avatar} size="sm" className="h-9 w-9 text-[11px] ring-2 ring-[#fbf7f4]" />
               ))}
             </div>
           ) : (
@@ -408,8 +408,8 @@ export function ChatThread(props: Props) {
                                   setSelected(selected === m.id ? null : m.id);
                                 }}
                                 className={cn(
-                                  "block w-fit max-w-full overflow-hidden text-left text-[14.5px] leading-snug shadow-[0_1px_1.5px_rgba(95,53,41,0.12)] transition",
-                                  mine ? "bg-[#5f3529] text-paper" : "bg-white text-text",
+                                  "block w-fit max-w-full overflow-hidden text-left text-[14.5px] leading-snug shadow-[0_1px_1.5px_rgba(35,35,35,0.12)] transition",
+                                  mine ? "bg-[#2f2925] text-paper" : "bg-white text-text",
                                   "rounded-[16px]",
                                   first && (mine ? "rounded-tr-[5px]" : "rounded-tl-[5px]"),
                                   m.attachment_type ? "p-1" : "px-3 py-[7px]",
@@ -421,7 +421,7 @@ export function ChatThread(props: Props) {
                                 {/* Buttons inherit font and colour (globals.css), so the bubble content sets its own. */}
                                 <span className={cn("block", mine ? "text-paper" : "text-text")}>
                                 {group && !mine && first ? (
-                                  <span className={cn("block text-[12.5px] font-semibold", m.attachment_type && "px-2 pt-1")} style={{ color: run.user_id === BADDY_ID ? "#8c9e7a" : colorOf(run.user_id) }}>
+                                  <span className={cn("block text-[12.5px] font-semibold", m.attachment_type && "px-2 pt-1")} style={{ color: run.user_id === BADDY_ID ? "#8f957f" : colorOf(run.user_id) }}>
                                     {run.user_id === BADDY_ID ? "Baddy de Coach" : member?.name ?? "Lid"}
                                   </span>
                                 ) : null}
@@ -501,7 +501,7 @@ export function ChatThread(props: Props) {
 
                             {selected === m.id ? (
                               <div className={cn("relative z-20 mt-2 flex flex-col gap-1.5", mine ? "items-end" : "items-start", msgReactions.length > 0 && "mt-5")}>
-                                <div className="flex items-center gap-0.5 rounded-full bg-white px-1.5 py-1 shadow-[0_10px_24px_-12px_rgba(95,53,41,0.5)] ring-1 ring-ink/[0.06]">
+                                <div className="flex items-center gap-0.5 rounded-full bg-white px-1.5 py-1 shadow-[0_10px_24px_-12px_rgba(35,35,35,0.5)] ring-1 ring-ink/[0.06]">
                                   {QUICK_REACTIONS.map((e) => (
                                     <button key={e} type="button" onClick={() => react(m.id, e)} aria-label={`Reageer met ${e}`} className={cn("flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-blush active:scale-90", reactions[m.id]?.some((r) => r.emoji === e && r.mine) && "bg-sage/25")}>
                                       <span className="text-[21px] leading-none">{e}</span>
@@ -550,7 +550,7 @@ export function ChatThread(props: Props) {
         {typingText || baddySince ? (
           <div className="mt-2 flex items-end gap-1.5" aria-label={typingText ?? "Baddy typt"}>
             {group ? <Avatar name={baddySince ? "Baddy" : typingNames[0] ?? "?"} src={baddySince ? members[BADDY_ID]?.avatar : members[typingIds[0]]?.avatar} size="xs" className="mb-0.5 h-7 w-7" /> : null}
-            <span className="flex items-center gap-1 rounded-[16px] rounded-tl-[5px] bg-white px-3.5 py-3 shadow-[0_1px_1.5px_rgba(95,53,41,0.12)]">
+            <span className="flex items-center gap-1 rounded-[16px] rounded-tl-[5px] bg-white px-3.5 py-3 shadow-[0_1px_1.5px_rgba(35,35,35,0.12)]">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${i * 140}ms`, animationDuration: "1s" }} />
               ))}
@@ -565,7 +565,7 @@ export function ChatThread(props: Props) {
           e.preventDefault();
           submit();
         }}
-        className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#f6ece4] via-[#f6ece4]/95 to-transparent px-2.5 pt-3 md:left-[320px]"
+        className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#fbf7f4] via-[#fbf7f4]/95 to-transparent px-2.5 pt-3 md:left-[320px]"
         style={{ paddingBottom: "calc(var(--sab) + 8px)" }}
       >
         <div className="mx-auto flex max-w-3xl flex-col gap-1.5">
@@ -589,7 +589,7 @@ export function ChatThread(props: Props) {
           ) : null}
           {emojiOpen ? <EmojiPicker onPick={insertEmoji} /> : null}
           <div className="flex items-end gap-1.5">
-            <div className="flex min-h-[46px] flex-1 items-end gap-0.5 rounded-[23px] bg-white px-1.5 shadow-[0_6px_18px_-12px_rgba(95,53,41,0.45)] ring-1 ring-ink/[0.05]">
+            <div className="flex min-h-[46px] flex-1 items-end gap-0.5 rounded-[23px] bg-white px-1.5 shadow-[0_6px_18px_-12px_rgba(35,35,35,0.45)] ring-1 ring-ink/[0.05]">
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
@@ -632,7 +632,7 @@ export function ChatThread(props: Props) {
               disabled={!draft.trim() || sending}
               onMouseDown={(e) => e.preventDefault()}
               aria-label="Versturen"
-              className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[#5f3529] text-paper shadow-[0_6px_18px_-10px_rgba(95,53,41,0.8)] transition disabled:opacity-40"
+              className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full bg-[#2f2925] text-paper shadow-[0_6px_18px_-10px_rgba(35,35,35,0.8)] transition disabled:opacity-40"
             >
               <ArrowUp className="h-5 w-5" strokeWidth={2.2} />
             </button>

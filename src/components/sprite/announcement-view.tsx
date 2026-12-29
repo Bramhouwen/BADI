@@ -5,12 +5,12 @@ import { motion, useReducedMotion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import type { WelcomeMessage } from "@/lib/welcome";
 import type { SpriteSheet } from "@/lib/sprites";
-import { Confetti } from "@/components/wheel/confetti";
+import { Confetti } from "@/components/ui/confetti";
 import type { AnnouncementContent } from "./welcome-splash";
 import { Sprite } from "./sprite";
 import { useTyped } from "./use-typed";
 
-const CONFETTI = ["#f3d488", "#e2b656", "#fbf3ec", "#cf9a7c", "#8c9e7a", "#7fa3bd"];
+const CONFETTI = ["#f3d488", "#e2b656", "#fbf7f4", "#a39382", "#8f957f", "#7fa3bd"];
 
 /**
  * The big announcement: a dark full screen with confetti, the character
@@ -40,7 +40,7 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
 
   return (
     <motion.div
-      className="fixed inset-0 z-[70] overflow-y-auto bg-[radial-gradient(ellipse_at_top,#7a4636_0%,#4a2c22_45%,#2e1d18_100%)] text-[#fbf3ec]"
+      className="fixed inset-0 z-[70] overflow-y-auto bg-[radial-gradient(ellipse_at_top,#7a4636_0%,#4a2c22_45%,#2e1d18_100%)] text-[#fbf7f4]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="announcement-title"
@@ -63,7 +63,7 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
         </motion.p>
         <motion.h1
           id="announcement-title"
-          className="mt-3 text-center font-display text-[38px] leading-[1.05] text-[#fbf3ec]"
+          className="mt-3 text-center font-display text-[38px] leading-[1.05] text-[#fbf7f4]"
           initial={reduce ? false : { opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.25, type: "spring", stiffness: 220, damping: 18 }}
@@ -84,7 +84,7 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
           <div className="mb-10 min-h-[120px] flex-1">
             {talking ? (
               <motion.div
-                className="relative rounded-[22px] rounded-bl-[6px] bg-[#fbf7f2] px-4 py-3 text-text shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]"
+                className="relative rounded-[22px] rounded-bl-[6px] bg-[#fbf7f4] px-4 py-3 text-text shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]"
                 initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, x: -8 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
@@ -104,7 +104,7 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
         </p>
 
         <motion.div className="mt-4 w-full" initial={{ opacity: 0 }} animate={{ opacity: done ? 1 : 0 }} transition={{ duration: 0.3 }} aria-hidden={!done}>
-          <p className="text-center text-[14px] font-medium text-[#fbf3ec]/85">{content.intro}</p>
+          <p className="text-center text-[14px] font-medium text-[#fbf7f4]/85">{content.intro}</p>
           <ul className="mt-3 space-y-2.5">
             {content.features.map((f, i) => (
               <motion.li
@@ -118,8 +118,8 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
                   {f.icon}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[15px] font-semibold text-[#fbf3ec]">{f.title}</span>
-                  <span className="mt-0.5 block text-[13px] leading-snug text-[#fbf3ec]/75">{f.body}</span>
+                  <span className="block text-[15px] font-semibold text-[#fbf7f4]">{f.title}</span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-[#fbf7f4]/75">{f.body}</span>
                 </span>
               </motion.li>
             ))}
@@ -129,8 +129,8 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
         <motion.button
           type="button"
           onClick={onClose}
-          className="mt-6 h-[54px] w-full shrink-0 rounded-full bg-[#f3d488] text-[16px] font-semibold text-[#3b2a24] shadow-[0_14px_30px_-14px_rgba(243,212,136,0.7)] transition-transform active:scale-[0.98]"
-          style={{ pointerEvents: done ? "auto" : "none", color: "#3b2a24" }}
+          className="mt-6 h-[54px] w-full shrink-0 rounded-full bg-[#f3d488] text-[16px] font-semibold text-[#232323] shadow-[0_14px_30px_-14px_rgba(243,212,136,0.7)] transition-transform active:scale-[0.98]"
+          style={{ pointerEvents: done ? "auto" : "none", color: "#232323" }}
           tabIndex={done ? 0 : -1}
           initial={{ opacity: 0 }}
           animate={{ opacity: done ? 1 : 0 }}
@@ -139,7 +139,7 @@ export function AnnouncementView({ sheet, message, content, onClose }: { sheet: 
           {content.cta}
         </motion.button>
         {!done ? (
-          <button type="button" onClick={onClose} className="mt-2 text-[13px] text-[#fbf3ec]/60 underline-offset-2 hover:underline">
+          <button type="button" onClick={onClose} className="mt-2 text-[13px] text-[#fbf7f4]/60 underline-offset-2 hover:underline">
             Overslaan
           </button>
         ) : null}

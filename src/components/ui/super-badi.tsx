@@ -39,7 +39,7 @@ export function SuperBadiCrown({ outer }: { outer: number }) {
       height={h}
       viewBox="-1.5 -1.5 27 18"
       className="pointer-events-none absolute z-10 overflow-visible"
-      style={{ left: x - w / 2, top: y - h, transform: "rotate(30deg)", transformOrigin: "50% 100%", filter: "drop-shadow(0 1px 2px rgba(95, 53, 41, 0.4))" }}
+      style={{ left: x - w / 2, top: y - h, transform: "rotate(30deg)", transformOrigin: "50% 100%", filter: "drop-shadow(0 1px 2px rgba(35,35,35, 0.4))" }}
       aria-hidden
     >
       <GoldGradient id={id} />

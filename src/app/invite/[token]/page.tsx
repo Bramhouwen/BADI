@@ -1,6 +1,6 @@
 import { Suspense } from "react";
+import { Wordmark } from "@/components/ui/wordmark";
 import Link from "next/link";
-import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import { getContext } from "@/lib/data";
 import { PageSkeleton } from "@/components/ui/skeleton";
@@ -23,7 +23,7 @@ async function Content({ params }: { params: Promise<{ token: string }> }) {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col items-center justify-center px-5 text-center" style={{ paddingTop: "var(--sat)" }}>
-      <Image src="/brand/logo-full-dark.png" alt="BADI" width={150} height={125} priority className="mb-6 h-auto w-[130px]" />
+      <Wordmark size={52} tagline="samen naar de eindstreep" className="mb-8" />
       {!info || !info.challenge_name ? (
         <>
           <h1 className="text-2xl font-bold">Deze uitnodiging bestaat niet</h1>
@@ -37,7 +37,7 @@ async function Content({ params }: { params: Promise<{ token: string }> }) {
       ) : ctx ? (
         <>
           <h1 className="text-2xl font-bold">Je zit al in een squad</h1>
-          <p className="mt-2 text-sm text-muted">Je bent al lid van {ctx.challenge.name}. Eén Winter Arc per persoon.</p>
+          <p className="mt-2 text-sm text-muted">Je bent al lid van {ctx.challenge.name}. Eén challenge per persoon.</p>
           <Link href="/" className="mt-6">
             <Button>Naar de app</Button>
           </Link>
@@ -47,7 +47,7 @@ async function Content({ params }: { params: Promise<{ token: string }> }) {
           <p className="text-xs font-semibold tracking-[0.2em] text-water-deep">UITNODIGING</p>
           <h1 className="mt-2 text-2xl font-bold">{info.inviter_name} nodigt je uit voor {info.challenge_name}</h1>
           <p className="mt-2 text-sm text-muted">
-            Vier vrienden, één winter. Show up for yourself, inspire the others, grow together.
+            Vier vrienden, één marathon. Samen naar de eindstreep.
           </p>
           {user ? (
             <AcceptInviteButton token={token} />

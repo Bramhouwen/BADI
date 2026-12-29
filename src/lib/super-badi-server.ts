@@ -21,7 +21,7 @@ export async function currentSuperBadi(ctx: AppContext): Promise<Set<string>> {
   const weekStart = weekStartOf(today);
   const lastWeek = addDays(weekStart, -7);
   const lastEnd = addDays(weekStart, -1);
-  // No finished Winter Arc week yet.
+  // No finished challenge week yet.
   if (lastEnd < ctx.challenge.start_date || lastWeek > ctx.challenge.end_date) return new Set();
 
   const { data: stored, error: readError } = await supabase.from("super_badi_awards").select("user_ids").eq("challenge_id", ctx.challenge.id).eq("week_start", lastWeek).maybeSingle();

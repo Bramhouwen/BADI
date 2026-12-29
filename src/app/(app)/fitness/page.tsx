@@ -58,9 +58,9 @@ async function Content() {
     <Page className="space-y-6">
       <PageTitle title="Fitness" />
 
-      <section className="relative -mt-2 overflow-hidden rounded-[24px] bg-[#6a3b2f] shadow-[0_16px_34px_-20px_rgba(95,53,41,0.65)]" aria-label="Deze week">
+      <section className="relative -mt-2 overflow-hidden rounded-[24px] bg-[#4f453e] shadow-[0_16px_34px_-20px_rgba(35,35,35,0.65)]" aria-label="Deze week">
         <Image src="/photos/squat.jpg" alt="" fill sizes="(max-width: 512px) 100vw, 512px" className="object-cover object-[70%_25%] opacity-45" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#4a281f] via-[#4a281f]/70 to-[#4a281f]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#2f2925] via-[#2f2925]/70 to-[#2f2925]/30" />
         <div className="relative p-5">
           <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-paper/70">Deze week</p>
           <div className="mt-3 flex gap-3">

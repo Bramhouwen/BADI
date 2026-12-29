@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "4mb" },
   },
   partialPrefetching: true,
+  // The Weekrad and World of Badi are gone: old links in notifications and pushes land on home.
+  redirects() {
+    return [
+      { source: "/wheel/:path*", destination: "/", permanent: false },
+      { source: "/wereld/:path*", destination: "/", permanent: false },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

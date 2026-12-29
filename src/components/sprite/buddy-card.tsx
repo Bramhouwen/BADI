@@ -70,7 +70,7 @@ export function BuddyCard({ sheet, status, brief, dayKey }: { sheet: SpriteSheet
         <span className="absolute bottom-1 left-1/2 -z-10 h-2.5 w-16 -translate-x-1/2 rounded-[50%] bg-ink/12 blur-[2px]" aria-hidden />
       </motion.button>
 
-      <div className="relative mb-4 min-w-0 flex-1 rounded-[22px] rounded-bl-[6px] bg-white/90 px-3.5 py-3 shadow-[0_14px_30px_-22px_rgba(95,53,41,0.55)] ring-1 ring-ink/[0.05]">
+      <div className="relative mb-4 min-w-0 flex-1 rounded-[22px] rounded-bl-[6px] bg-white/90 px-3.5 py-3 shadow-[0_14px_30px_-22px_rgba(35,35,35,0.55)] ring-1 ring-ink/[0.05]">
         {brief.items.length === 0 ? (
           <p className="text-[13px] text-muted">Geen nieuws vandaag.</p>
         ) : (

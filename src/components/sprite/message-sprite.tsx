@@ -125,7 +125,7 @@ export function MessageSprite({ me, challengeId, senders }: { me: string; challe
             <AnimatePresence>
               {arrived ? (
                 <motion.span
-                  className="relative mb-12 max-w-[230px] rounded-[20px] rounded-bl-[6px] bg-white px-3.5 py-2.5 shadow-[0_14px_30px_-18px_rgba(95,53,41,0.6)] ring-1 ring-ink/[0.06]"
+                  className="relative mb-12 max-w-[230px] rounded-[20px] rounded-bl-[6px] bg-white px-3.5 py-2.5 shadow-[0_14px_30px_-18px_rgba(35,35,35,0.6)] ring-1 ring-ink/[0.06]"
                   initial={{ opacity: 0, scale: 0.9, x: -6 }}
                   animate={{ opacity: 1, scale: 1, x: 0 }}
                   transition={{ type: "spring", stiffness: 340, damping: 24 }}

@@ -39,7 +39,7 @@ export function ExerciseVideo({ media, label, className }: { media: ExerciseMedi
       preload="metadata"
       controls={Boolean(reduce)}
       aria-label={label}
-      className={cn("block bg-[#efe3d6] object-cover", className)}
+      className={cn("block bg-[#ece6dc] object-cover", className)}
     />
   );
 }

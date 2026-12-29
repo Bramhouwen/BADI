@@ -13,7 +13,6 @@ const base: BuddyFacts = {
   stepsGoal: 70_000,
   lastWorkoutDate: null,
   superBadi: false,
-  canSpin: false,
   unreadFrom: [],
   complimentsUnread: 0,
   squadNew: null,
@@ -26,9 +25,9 @@ const texts = (f: BuddyFacts) => buddyBrief(f).items.map((i) => i.text).join(" |
 
 describe("buddy brief", () => {
   it("never reminds you of what you still have to do", () => {
-    const all = texts({ ...base, weekSteps: 10_000, canSpin: true, weekday: 3, hour: 21 });
+    const all = texts({ ...base, weekSteps: 10_000, weekday: 3, hour: 21 });
     expect(all).not.toMatch(/nog \d|te gaan|staat nog open|vergeet/i);
-    expect(buddyBrief({ ...base, canSpin: true, weekday: 3 }).items).toHaveLength(0);
+    expect(buddyBrief({ ...base, weekday: 3 }).items).toHaveLength(0);
   });
 
   it("brings news first, with a link to it", () => {
@@ -53,10 +52,9 @@ describe("buddy brief", () => {
     expect(b.items[0].text).toBe("Sam en Noor stuurden je een bericht.");
   });
 
-  it("mentions Super Badi and a new spin only on Monday", () => {
-    expect(texts({ ...base, weekday: 0, superBadi: true, canSpin: true })).toContain("Super Badi");
-    expect(texts({ ...base, weekday: 0, superBadi: true, canSpin: true })).toContain("Weekrad");
-    expect(texts({ ...base, weekday: 2, superBadi: true, canSpin: true })).toBe("");
+  it("mentions Super Badi only on Monday", () => {
+    expect(texts({ ...base, weekday: 0, superBadi: true })).toContain("Super Badi");
+    expect(texts({ ...base, weekday: 2, superBadi: true })).toBe("");
     expect(buddyBrief({ ...base, weekday: 0, superBadi: true }).anim).toBe("cheer");
   });
 

@@ -29,7 +29,7 @@ export function InviteManager({ spots, open }: { spots: number; open: { id: stri
     if (!link) return;
     if (navigator.share) {
       try {
-        await navigator.share({ title: "BADI", text: "Doe je mee met onze Winter Arc in BADI? ❄️", url: link });
+        await navigator.share({ title: "BADI", text: "Doe je mee met onze challenge in BADI? Samen naar de eindstreep.", url: link });
       } catch {
         /* cancelled */
       }

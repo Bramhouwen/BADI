@@ -25,7 +25,7 @@ export function buildSeed(): Store {
   const today = todayKey();
   const d = (n: number) => addDays(today, -n);
   const start = d(11);
-  const end = today < "2026-12-31" ? "2026-12-31" : addDays(today, 50);
+  const end = today < "2027-10-31" ? "2027-10-31" : addDays(today, 50);
 
   const profiles: Row[] = [
     { id: DEMO_USER_ID, display_name: "Bram", avatar_path: null, created_at: iso(start), updated_at: iso(start) },
@@ -35,7 +35,7 @@ export function buildSeed(): Store {
   ];
 
   const challenges: Row[] = [
-    { id: DEMO_CHALLENGE_ID, name: "Winter Arc 2026", start_date: start, end_date: end, timezone: "Europe/Amsterdam", created_by: DEMO_USER_ID, created_at: iso(start) },
+    { id: DEMO_CHALLENGE_ID, name: "Marathon Amsterdam 2027", start_date: start, end_date: end, timezone: "Europe/Amsterdam", created_by: DEMO_USER_ID, created_at: iso(start) },
   ];
 
   const memberships: Row[] = [DEMO_USER_ID, SAM, ALEX, NOOR].map((user_id, i) => ({
@@ -73,13 +73,13 @@ export function buildSeed(): Store {
   const recipes: Row[] = [
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: SAM, title: "Protein Pancakes 🥞", description: "Snel ontbijt met veel eiwit. Perfect na een ochtendtraining.", ingredients: "200 g magere kwark\n2 eieren\n50 g havermout\n1 banaan\nSnuf kaneel", instructions: "Alles mixen tot een glad beslag. Bak kleine pannenkoekjes in een hete pan met een beetje olie, twee minuten per kant.", category: "Ontbijt", protein_grams: 38, image_path: "demo/recipe-pancakes.jpg", created_at: iso(d(8), 8), updated_at: iso(d(8), 8) },
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: ALEX, title: "Chicken Rice Bowl 🥑", description: "Meal prep voor drie dagen. Kip, rijst, avocado en veel groente.", ingredients: "500 g kipfilet\n300 g basmatirijst\n2 avocado's\n1 komkommer\n200 g edamame\nSojasaus en sesam", instructions: "Kip kruiden en grillen. Rijst koken. Alles in bakjes verdelen, avocado er pas op de dag zelf bij.", category: "Middageten", protein_grams: 45, image_path: "demo/recipe-bowl.jpg", created_at: iso(d(5), 12), updated_at: iso(d(5), 12) },
-    { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: DEMO_USER_ID, title: "High Protein Pasta 🍝", description: "Comfort food die toch in de Winter Arc past.", ingredients: "100 g linzenpasta\n150 g rundergehakt (mager)\n200 g passata\n1 ui, 2 tenen knoflook\nCottage cheese", instructions: null, category: "Avondeten", protein_grams: 52, image_path: "demo/recipe-pasta.jpg", created_at: iso(d(3), 18), updated_at: iso(d(3), 18) },
+    { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: DEMO_USER_ID, title: "High Protein Pasta 🍝", description: "Comfort food die toch in je trainingsschema past.", ingredients: "100 g linzenpasta\n150 g rundergehakt (mager)\n200 g passata\n1 ui, 2 tenen knoflook\nCottage cheese", instructions: null, category: "Avondeten", protein_grams: 52, image_path: "demo/recipe-pasta.jpg", created_at: iso(d(3), 18), updated_at: iso(d(3), 18) },
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: DEMO_USER_ID, title: "Overnight oats met skyr en blauwe bessen", description: "Vijf minuten werk de avond ervoor.", ingredients: "60 g havermout\n150 g skyr", instructions: null, category: "Ontbijt", protein_grams: 28, image_path: "static:/recipes/overnight-oats.jpg", created_at: iso(d(2), 7), updated_at: iso(d(2), 7) },
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: NOOR, title: "Greek Yogurt Breakfast 🍓", description: "Mijn vaste ontbijt. Twee minuten werk.", ingredients: "250 g Griekse yoghurt 0%\n100 g aardbeien\n20 g walnoten\n1 el honing", instructions: null, category: "Ontbijt", protein_grams: 27, image_path: "demo/recipe-yogurt.jpg", created_at: iso(d(1), 7, 30), updated_at: iso(d(1), 7, 30) },
   ];
 
   const wall_posts: Row[] = [
-    { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: SAM, image_path: "demo/wall-gym.jpg", caption: "Dag 1 van de Winter Arc. We gaan ervoor! 🔥", created_at: iso(d(11), 18), updated_at: iso(d(11), 18) },
+    { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: SAM, image_path: "demo/wall-gym.jpg", caption: "Dag 1 richting de marathon. We gaan ervoor! 🔥", created_at: iso(d(11), 18), updated_at: iso(d(11), 18) },
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: NOOR, image_path: "demo/wall-walk.jpg", caption: "Koud, grijs en toch 12.000 stappen.", created_at: iso(d(7), 16), updated_at: iso(d(7), 16) },
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: ALEX, image_path: "demo/wall-meal.jpg", caption: "Meal prep zondag. Drie dagen klaar.", created_at: iso(d(4), 14), updated_at: iso(d(4), 14) },
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: DEMO_USER_ID, image_path: "demo/wall-run.jpg", caption: "Eerste 5 km van het seizoen. Langzaam, maar gelopen.", created_at: iso(d(2), 8, 15), updated_at: iso(d(2), 8, 15) },
@@ -253,84 +253,16 @@ export function buildSeed(): Store {
   const checkin_sources: Row[] = [];
   for (const c of daily_checkins) for (const a of c.activities as string[]) checkin_sources.push({ id: demoId(), user_id: c.user_id, challenge_id: DEMO_CHALLENGE_ID, checkin_date: c.checkin_date, activity: a, source: "manual", workout_session_id: null, created_at: c.created_at });
 
-  const wheel_categories: Row[] = (
-    [
-      ["small", 35],
-      ["medium", 20],
-      ["large", 8],
-      ["jackpot", 2],
-      ["challenge", 35],
-    ] as const
-  ).map(([key, weight]) => ({ challenge_id: DEMO_CHALLENGE_ID, key, weight }));
-  const prize = (category: string, brand: string, name: string, extra: Partial<Row> = {}): Row => ({
-    id: demoId(),
-    challenge_id: DEMO_CHALLENGE_ID,
-    category,
-    brand,
-    name,
-    weight: 10,
-    description: null,
-    value_cents: null,
-    url: null,
-    image_path: null,
-    variant_label: null,
-    variants: [],
-    needs_code: false,
-    stock: 5,
-    weekly_max: null,
-    cost_cents: 0,
-    sponsored_cents: 0,
-    shipping_cents: 0,
-    active: true,
-    created_at: iso(start),
-    updated_at: iso(start),
-    ...extra,
-  });
-  const demo = (t: string) => `Demotekst: ${t}`;
-  // Same pool and product pages as migration 0024; values are the shop prices
-  // found on 06-11-2026 where there was one. Partner prizes have no brand yet.
-  const prizes: Row[] = [
-    prize("small", "Upfront", "Eiwitreep", { image_path: "static:/prizes/upfront-eiwitreep.jpg", weight: 30, description: demo("een losse eiwitreep voor na je training."), url: "https://upfront.nl/products/eiwitreep-1" }),
-    prize("small", "Upfront", "Meat Jerky", { image_path: "static:/prizes/upfront-meat-jerky.jpg", weight: 20, value_cents: 350, cost_cents: 350, description: demo("een zakje beef of turkey jerky."), url: "https://upfront.nl/products/meat-snacks" }),
-    prize("small", "Upfront", "Hazelnootpasta", { image_path: "static:/prizes/upfront-hazelnootpasta.jpg", weight: 20, value_cents: 450, cost_cents: 450, description: demo("een pot hazelnootpasta."), url: "https://upfront.nl/products/hazelnootpasta" }),
-    prize("small", "Frank & Charlie", "Drankje naar keuze", { weight: 20, image_path: "static:/prizes/frank-charlie-drankje.jpg", description: demo("een drankje naar keuze bij koffiebar Frank & Charlie in Enschede."), url: "https://www.frankencharlie.nl" }),
-    prize("small", "Partner", "Gezonde snack", { weight: 10, active: false, stock: 0 }),
-    prize("medium", "Oot Granola", "Cinnamon Bun granola", { image_path: "static:/prizes/oot-granola.jpg", value_cents: 690, cost_cents: 690, description: demo("een zak granola met kaneel."), url: "https://www.oot.nl/products/cinnamon-bun-granola" }),
-    prize("medium", "Upfront", "Pindakaas", { image_path: "static:/prizes/upfront-pindakaas.jpg", value_cents: 600, cost_cents: 600, description: demo("een pot pindakaas."), url: "https://upfront.nl/products/pindakaas" }),
-    prize("medium", "Orangefit", "Fit Shaker", { image_path: "static:/prizes/orangefit-fit-shaker.jpg", weight: 20, description: demo("een shaker voor je eiwitshake."), url: "https://www.orangefit.nl/producten/accessoires/fit-shaker" }),
-    prize("medium", "Orangefit", "Fit Socks", { image_path: "static:/prizes/orangefit-sportsokken.jpg", variant_label: "Maat", description: demo("een paar sportsokken."), url: "https://www.orangefit.nl/producten/accessoires/fit-socks" }),
-    prize("medium", "Cabau Lifestyle", "Shaker", { image_path: "static:/prizes/cabau-shaker.jpg", variant_label: "Kleur", variants: ["Beige", "Butter Yellow", "Transparant Pink"], value_cents: 695, cost_cents: 695, description: demo("een shaker met zeefje."), url: "https://cabaulifestyle.com/products/shaker" }),
-    prize("large", "Oot Granola", "Granola Starter Pack", { image_path: "static:/prizes/oot-starter-pack.jpg", value_cents: 2460, cost_cents: 2460, description: demo("vier zakken granola om te proberen."), url: "https://www.oot.nl/products/granola-starterpack" }),
-    prize("large", "Cabau Lifestyle", "Bloom Water Bottle", { image_path: "static:/prizes/cabau-bloom-waterfles.jpg", weight: 5, variant_label: "Kleur", variants: ["Sage Green", "Beige", "Soft Pink"], value_cents: 1895, cost_cents: 1895, shipping_cents: 495, description: demo("een waterfles met een bloem als maatstreep."), url: "https://cabaulifestyle.com/products/bloom-water-bottle" }),
-    prize("large", "Flowee", "Lavendel oogkussen", { image_path: "static:/prizes/flowee-oogkussen.jpg", description: demo("een oogkussen met lavendel en lijnzaad."), url: "https://yoga-pilatesshop.nl/en/product/eye-pillow-flowee/" }),
-    prize("large", "Upfront", "Eiwitreep Mixdoos", { image_path: "static:/prizes/upfront-mixdoos.jpg", value_cents: 2000, cost_cents: 2000, description: demo("een doos met verschillende eiwitrepen."), url: "https://upfront.nl/products/protein-bars-mixdoos" }),
-    prize("large", "Partner", "Gezond lifestylepakket", { active: false, stock: 0 }),
-    prize("jackpot", "air up", "Starter set", { weight: 5, variant_label: "Kleur", description: demo("een waterfles met geurpods."), url: "https://shop.air-up.com/nl/en" }),
-    prize("jackpot", "Loavies", "Sportset (top en legging)", { weight: 2, variant_label: "Maat", variants: ["S", "M", "L"], stock: 2, description: demo("een top en legging die bij elkaar horen."), url: "https://www.loavies.com/nl/sportswear/" }),
-    prize("jackpot", "ELVOU", "Cadeaubon", { needs_code: true, value_cents: 2500, cost_cents: 2500, description: demo("een tegoedbon om online te besteden; de code komt in je prijzenkast."), url: "https://elvou.com/en/products/elvou-giftcard" }),
-    prize("jackpot", "Orangefit", "Protein Pakket", { image_path: "static:/prizes/orangefit-proteinepakket.jpg", variant_label: "Smaak", description: demo("proteïne in twee smaken met een Fit Shaker."), url: "https://www.orangefit.nl/producten/eiwitshakes/protein-pakket" }),
-    prize("jackpot", "Flowee", "Spijkermat met kussen", { image_path: "static:/prizes/flowee-relaxpakket.jpg", description: demo("een spijkermat met bijpassend kussen."), url: "https://yoga-pilatesshop.nl/en/brand/flowee/" }),
-    prize("jackpot", "Cabau Lifestyle", "Stainless Duo: fles en beker", { image_path: "static:/prizes/cabau-premium-pakket.jpg", value_cents: 3895, cost_cents: 3895, description: demo("een stalen fles en beker."), url: "https://cabaulifestyle.com/products/the-stainless-duo" }),
-  ];
+  // Winter Arc history for Wrapped: two Weekrad spins (the Weekrad itself is gone).
   const wheel_spins: Row[] = [
-    { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: SAM, week_start: d(11), category: "medium", prize_id: prizes[5].id, prize_brand: "Oot Granola", prize_name: "Cinnamon Bun granola", cost_cents: 690, challenge_key: null, challenge_completed_at: null, variant: null, status: "delivered", created_at: iso(d(11), 9), claimed_at: iso(d(11), 9), delivered_at: iso(d(8), 12) },
+    { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: SAM, week_start: d(11), category: "medium", prize_id: null, prize_brand: "Oot Granola", prize_name: "Cinnamon Bun granola", cost_cents: 690, challenge_key: null, challenge_completed_at: null, variant: null, status: "delivered", created_at: iso(d(11), 9), claimed_at: iso(d(11), 9), delivered_at: iso(d(8), 12) },
     { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: NOOR, week_start: d(4), category: "challenge", prize_id: null, prize_brand: null, prize_name: null, cost_cents: 0, challenge_key: "relax", challenge_completed_at: null, variant: null, status: "challenge", created_at: iso(d(4), 8), claimed_at: null, delivered_at: null },
   ];
 
   return {
-    wheel_categories,
-    prizes,
     wheel_spins,
-    wheel_codes: [],
     super_badi_awards: [],
     sprite_releases: [],
-    // World of Badi: Sam and Alex walk around live in demo mode (src/components/world/world-link.ts); Noor is offline on the sofa.
-    world_profiles: [
-      { user_id: SAM, challenge_id: DEMO_CHALLENGE_ID, sprite: "anne", scene: "woonkamer", x: 1300, y: 900, activity: null, updated_at: iso(start) },
-      { user_id: ALEX, challenge_id: DEMO_CHALLENGE_ID, sprite: "daphne", scene: "buiten", x: 900, y: 520, activity: null, updated_at: iso(start) },
-      { user_id: NOOR, challenge_id: DEMO_CHALLENGE_ID, sprite: "irene", scene: "woonkamer", x: 1095, y: 562, activity: "zit-3", updated_at: new Date(Date.now() - 2 * 3600_000).toISOString() },
-    ],
-    wheel_settings: [{ challenge_id: DEMO_CHALLENGE_ID, budget_cents: 15000, budget_period: "month", updated_at: iso(start) }],
     profiles,
     water_entries,
     step_logs,

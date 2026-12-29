@@ -13,12 +13,12 @@ interface Props {
 /** Espresso hero with brand photography, like "Today's workout" in the design. */
 export function HeroCard({ checkedIn, activities, note, canEdit }: Props) {
   return (
-    <section className="relative overflow-hidden rounded-[22px] bg-[#6a3b2f] text-paper shadow-[0_16px_34px_-20px_rgba(95,53,41,0.65)]" aria-label="Check-in van vandaag">
+    <section className="relative overflow-hidden rounded-[22px] bg-[#4f453e] text-paper shadow-[0_16px_34px_-20px_rgba(35,35,35,0.65)]" aria-label="Check-in van vandaag">
       <div className="absolute inset-y-0 right-0 w-[58%]">
         <Image src="/photos/runner.jpg" alt="" fill sizes="(max-width: 512px) 55vw, 280px" className="object-cover object-[60%_20%]" priority />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#6a3b2f] via-[#6a3b2f]/45 to-[#6a3b2f]/0" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#6a3b2f]/75 via-[#6a3b2f]/10 to-transparent" />
-        <div className="absolute inset-0 bg-[#8a5447]/20 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4f453e] via-[#4f453e]/45 to-[#4f453e]/0" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#4f453e]/75 via-[#4f453e]/10 to-transparent" />
+        <div className="absolute inset-0 bg-[#685d54]/20 mix-blend-multiply" />
       </div>
       <div className="relative flex min-h-[172px] flex-col justify-between p-5">
         <div>

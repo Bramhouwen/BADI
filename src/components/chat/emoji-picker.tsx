@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function EmojiPicker({ onPick, className }: { onPick: (emoji: string) => void; className?: string }) {
   const [group, setGroup] = useState(0);
   return (
-    <div className={cn("rounded-[20px] bg-white/95 p-2 shadow-[0_18px_40px_-20px_rgba(95,53,41,0.55)] ring-1 ring-ink/[0.06] backdrop-blur", className)}>
+    <div className={cn("rounded-[20px] bg-white/95 p-2 shadow-[0_18px_40px_-20px_rgba(35,35,35,0.55)] ring-1 ring-ink/[0.06] backdrop-blur", className)}>
       <div className="no-scrollbar mb-1.5 flex gap-1 overflow-x-auto text-[12px] font-medium" role="tablist" aria-label="Emoji-groepen">
         {EMOJI_GROUPS.map((g, i) => (
           <button

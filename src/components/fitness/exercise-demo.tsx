@@ -26,7 +26,7 @@ export function ExerciseDemoSheet({ name, subtitle, open, onClose }: { name: str
         {media ? (
           <ExerciseVideo media={media} label={`Uitvoering van ${name}`} className="aspect-square w-full rounded-[22px]" />
         ) : motion ? (
-          <div className="rounded-[22px] bg-[#fbf3ec] ring-1 ring-ink/[0.05]">
+          <div className="rounded-[22px] bg-[#fbf7f4] ring-1 ring-ink/[0.05]">
             <ExerciseFigure motion={motion} label={`Uitvoering van ${name}`} className="mx-auto block h-[240px] w-full max-w-[300px]" />
           </div>
         ) : null}
@@ -59,7 +59,7 @@ export function ExerciseDemoButton({ name, subtitle, className }: { name: string
           setOpen(true);
         }}
         aria-label={`Bekijk uitvoering van ${name}`}
-        className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#fbf3ec] text-ink ring-1 ring-ink/[0.08] hover:bg-blush", className)}
+        className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#fbf7f4] text-ink ring-1 ring-ink/[0.08] hover:bg-blush", className)}
       >
         <Play className="h-3.5 w-3.5 translate-x-[1px]" strokeWidth={2.2} fill="currentColor" />
       </button>
@@ -72,7 +72,7 @@ export function ExerciseDemoButton({ name, subtitle, className }: { name: string
 export function ExerciseThumb({ name, className }: { name: string; className?: string }) {
   const media = exerciseMedia(name);
   // eslint-disable-next-line @next/next/no-img-element -- small static posters, already sized for this use
-  if (media) return <img src={media.poster} alt="" loading="lazy" decoding="async" className={cn("bg-[#efe3d6] object-cover", className)} />;
+  if (media) return <img src={media.poster} alt="" loading="lazy" decoding="async" className={cn("bg-[#ece6dc] object-cover", className)} />;
   const motion = motionFor(name);
   if (!motion) return null;
   return <ExerciseFigure motion={motion} animate={false} label={name} className={className} />;

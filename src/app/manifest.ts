@@ -4,13 +4,13 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "BADI",
     short_name: "BADI",
-    description: "Run. Squat. Better together. Vier vrienden, één winter.",
+    description: "Vier vrienden, één marathon. Samen naar de eindstreep.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#f7ede7",
-    theme_color: "#f7ede7",
+    background_color: "#fbf7f4",
+    theme_color: "#fbf7f4",
     lang: "nl",
     categories: ["health", "lifestyle", "social"],
     icons: [

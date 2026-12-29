@@ -5,13 +5,7 @@
  */
 import { buildSeed, demoId, type Row, type Store } from "./seed";
 import { DEMO_CHALLENGE_ID, DEMO_USER_ID } from "./index";
-import { personalRecords, weekStartOf, type RecordSession } from "@/lib/checkin-plan";
-import { todayKey } from "@/lib/dates";
-import { ITEMS } from "@/lib/world/items";
-import { SPACES, spaceItem } from "@/lib/world/spaces";
-import { SUPER_BADI_COINS } from "@/lib/super-badi";
-import { coinsForDay, dayRecords } from "@/lib/world/missions";
-import { availablePrizes, expectedCost, isDuplicateWin, swapOptions, wheelOdds, WHEEL_CHALLENGES, type OwnedSpin, type PrizeLike, type WheelCategory } from "@/lib/wheel";
+import { personalRecords, type RecordSession } from "@/lib/checkin-plan";
 
 type Result = { data: unknown; error: { message: string } | null; count: number | null };
 
@@ -314,24 +308,6 @@ function squadMemberStats(s: Store, pUser: string): Result {
 }
 
 
-const DEMO_PRICES: Record<string, number> = Object.fromEntries([...ITEMS.map((i) => [i.id, i.price] as const), ...SPACES.map((sp) => [spaceItem(sp.id), sp.price] as const)]);
-
-/** Demo coins for the demo user, with the same rules as world_coins_earned in the database. */
-function demoWorldCoins(s: Store): number {
-  const mine = (t: string) => (s[t] ?? []).filter((r) => r.user_id === DEMO_USER_ID);
-  const days = dayRecords({
-    checkins: mine("daily_checkins") as { checkin_date: string }[],
-    workouts: mine("workout_sessions").filter((r) => r.status === "completed") as { workout_date: string }[],
-    water: mine("water_entries") as { log_date: string; amount_ml: number }[],
-    steps: mine("step_logs") as { log_date: string; steps: number }[],
-  });
-  let n = 0;
-  for (const d of days.values()) n += coinsForDay(d);
-  // 500 for every week as Super Badi.
-  n += (s.super_badi_awards ?? []).filter((a) => (a.user_ids as string[]).includes(DEMO_USER_ID)).length * SUPER_BADI_COINS;
-  return n;
-}
-
 function rpc(name: string, args: Record<string, unknown> = {}): Promise<Result> {
   const s = store();
   const ok = (data: unknown): Result => ({ data, error: null, count: null });
@@ -341,7 +317,7 @@ function rpc(name: string, args: Record<string, unknown> = {}): Promise<Result> 
       return Promise.resolve(ok(DEMO_TOKEN));
     case "preview_invitation":
       return Promise.resolve(
-        ok(args.p_token === DEMO_TOKEN ? [{ challenge_name: "Winter Arc 2026", inviter_name: "Bram", valid: false, reason: "MEMBER_LIMIT_REACHED" }] : []),
+        ok(args.p_token === DEMO_TOKEN ? [{ challenge_name: "Marathon Amsterdam 2027", inviter_name: "Bram", valid: false, reason: "MEMBER_LIMIT_REACHED" }] : []),
       );
     case "accept_invitation":
       return Promise.resolve({ data: null, error: { message: "ALREADY_MEMBER" }, count: null });
@@ -365,68 +341,6 @@ function rpc(name: string, args: Record<string, unknown> = {}): Promise<Result> 
       if (users.length && args.p_body) s.squad_messages.push({ id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: DEMO_USER_ID, body: String(args.p_body), mentions: [], is_coach: true, recipient_id: null, attachment_type: null, attachment_path: null, attachment_name: null, ref_id: null, created_at: new Date().toISOString() });
       return Promise.resolve(ok(true));
     }
-    case "wheel_respin":
-    case "wheel_swap_prize": {
-      const spin = s.wheel_spins.find((x) => x.id === args.p_spin && x.user_id === DEMO_USER_ID);
-      const fail = (message: string) => Promise.resolve({ data: null, error: { message }, count: null });
-      if (!spin) return fail("NOT_FOUND");
-      if (spin.status !== "won") return fail("ALREADY_CLAIMED");
-      const owned = s.wheel_spins.filter((x) => x.user_id === DEMO_USER_ID && x.prize_id) as unknown as OwnedSpin[];
-      if (!isDuplicateWin(spin as unknown as OwnedSpin, owned)) return fail("NOT_DUPLICATE");
-      const old = s.prizes.find((p) => p.id === spin.prize_id);
-      if (name === "wheel_respin") {
-        if (old) old.stock = Number(old.stock) + 1;
-        s.wheel_spins.splice(s.wheel_spins.indexOf(spin), 1);
-        return Promise.resolve(spinWheelTwin(s));
-      }
-      const avail = demoAvailable(s);
-      const next = swapOptions(spin as unknown as OwnedSpin & { category: string }, avail as unknown as (PrizeLike & Row & { brand: string })[], new Set(avail.map((p) => p.id)), owned).find((p) => p.id === args.p_prize);
-      if (!next) return fail("NOT_AVAILABLE");
-      if (old) old.stock = Number(old.stock) + 1;
-      next.stock = Number(next.stock) - 1;
-      Object.assign(spin, { prize_id: next.id, prize_brand: next.brand, prize_name: next.name, cost_cents: expectedCost(next) });
-      return Promise.resolve(ok(spin));
-    }
-    case "wheel_available_ids":
-      return Promise.resolve(ok(demoAvailableForMe(s).map((p) => p.id)));
-    case "wheel_budget_status":
-      return Promise.resolve(ok(demoBudgetLeft(s)));
-    case "spin_wheel":
-      return Promise.resolve(spinWheelTwin(s));
-    case "claim_prize": {
-      const spin = s.wheel_spins.find((x) => x.id === args.p_spin && x.user_id === DEMO_USER_ID);
-      if (!spin) return Promise.resolve({ data: null, error: { message: "NOT_FOUND" }, count: null });
-      if (spin.status !== "won") return Promise.resolve({ data: null, error: { message: "ALREADY_CLAIMED" }, count: null });
-      const variants = (s.prizes.find((p) => p.id === spin.prize_id)?.variants as string[] | undefined) ?? [];
-      if (variants.length && !variants.includes(String(args.p_variant))) return Promise.resolve({ data: null, error: { message: "PICK_VARIANT" }, count: null });
-      Object.assign(spin, { status: "claimed", claimed_at: new Date().toISOString(), variant: variants.length ? args.p_variant : null });
-      return Promise.resolve(ok(null));
-    }
-    case "complete_wheel_challenge": {
-      const spin = s.wheel_spins.find((x) => x.id === args.p_spin && x.user_id === DEMO_USER_ID);
-      if (spin && !spin.challenge_completed_at) spin.challenge_completed_at = new Date().toISOString();
-      return Promise.resolve(ok(null));
-    }
-    case "world_spaces_of":
-      return Promise.resolve(ok((s.world_purchases ?? []).filter((r) => r.user_id === args.p_owner && String(r.item_id).startsWith("ruimte-")).map((r) => String(r.item_id).slice(7))));
-    case "world_coins_balance":
-    case "world_coins_earned": {
-      // Demo: the same rules as the database, from the demo data.
-      const earned = demoWorldCoins(s);
-      const spent = (s.world_purchases ?? []).filter((r) => r.user_id === DEMO_USER_ID).reduce((n, r) => n + Number(r.price), 0);
-      return Promise.resolve(ok(name === "world_coins_earned" ? earned : earned - spent));
-    }
-    case "world_buy": {
-      const price = DEMO_PRICES[String(args.p_item)];
-      if (price === undefined) return Promise.resolve({ data: null, error: { message: "Dit is niet te koop." }, count: null });
-      if (String(args.p_item).startsWith("ruimte-") && (s.world_purchases ?? []).some((r) => r.user_id === DEMO_USER_ID && r.item_id === args.p_item))
-        return Promise.resolve({ data: null, error: { message: "Deze ruimte heb je al." }, count: null });
-      const spent = (s.world_purchases ?? []).filter((r) => r.user_id === DEMO_USER_ID).reduce((n, r) => n + Number(r.price), 0);
-      if (demoWorldCoins(s) - spent < price) return Promise.resolve({ data: null, error: { message: "Niet genoeg munten." }, count: null });
-      const id = demoId();
-      (s.world_purchases ??= []).push({ id, user_id: DEMO_USER_ID, challenge_id: DEMO_CHALLENGE_ID, item_id: String(args.p_item), price, created_at: new Date().toISOString() });
-      return Promise.resolve(ok(id));
-    }
     case "week_records":
       return Promise.resolve(ok(weekRecords(s, String(args.p_from))));
     case "member_habits":
@@ -434,61 +348,6 @@ function rpc(name: string, args: Record<string, unknown> = {}): Promise<Result> 
     default:
       return Promise.resolve({ data: null, error: { message: `unknown rpc ${name}` }, count: null });
   }
-}
-
-/** Twin of wheel_budget_left: budget minus the cost of spins this week or month, or null. */
-function demoBudgetLeft(s: ReturnType<typeof store>): number | null {
-  const cfg = s.wheel_settings.find((w) => w.challenge_id === DEMO_CHALLENGE_ID);
-  if (!cfg || cfg.budget_cents == null) return null;
-  const today = todayKey();
-  const from = cfg.budget_period === "week" ? weekStartOf(today) : `${today.slice(0, 7)}-01`;
-  const spent = s.wheel_spins.filter((x) => todayKey(new Date(String(x.created_at))) >= from).reduce((a, x) => a + Number(x.cost_cents ?? 0), 0);
-  return Number(cfg.budget_cents) - spent;
-}
-
-function demoAvailable(s: ReturnType<typeof store>) {
-  const week = weekStartOf(todayKey());
-  const wins: Record<string, number> = {};
-  for (const x of s.wheel_spins) if (x.week_start === week && x.prize_id) wins[String(x.prize_id)] = (wins[String(x.prize_id)] ?? 0) + 1;
-  return availablePrizes(s.prizes as unknown as (PrizeLike & Row)[], wins, demoBudgetLeft(s));
-}
-
-/** Twin of wheel_available_for: available prizes minus what the demo member already won. */
-function demoAvailableForMe(s: ReturnType<typeof store>) {
-  const owned = new Set(s.wheel_spins.filter((x) => x.user_id === DEMO_USER_ID && x.prize_id).map((x) => String(x.prize_id)));
-  return demoAvailable(s).filter((p) => !owned.has(p.id));
-}
-
-/** Twin of the SQL function spin_wheel: a level by its chance, then a prize by product weight. */
-function spinWheelTwin(s: ReturnType<typeof store>): Result {
-  const week = weekStartOf(todayKey());
-  // Demo: unlimited spins, to walk through every outcome. The real function allows one per week.
-  const available = demoAvailableForMe(s);
-  const weights = Object.fromEntries(s.wheel_categories.map((c) => [c.key, c.weight])) as Record<WheelCategory, number>;
-  const odds = wheelOdds(weights, available);
-  let pick = Math.random();
-  let category: WheelCategory = odds[odds.length - 1].category;
-  for (const o of odds) {
-    if (pick < o.chance) {
-      category = o.category;
-      break;
-    }
-    pick -= o.chance;
-  }
-  const base = { id: demoId(), challenge_id: DEMO_CHALLENGE_ID, user_id: DEMO_USER_ID, week_start: week, created_at: new Date().toISOString(), claimed_at: null, delivered_at: null, challenge_completed_at: null, variant: null };
-  let row: Row;
-  if (category === "challenge") {
-    row = { ...base, category, prize_id: null, prize_brand: null, prize_name: null, cost_cents: 0, challenge_key: WHEEL_CHALLENGES[Math.floor(Math.random() * WHEEL_CHALLENGES.length)], status: "challenge" };
-  } else {
-    const pool = available.filter((p) => p.category === category);
-    const total = pool.reduce((a, p) => a + p.weight, 0);
-    let r = Math.random() * total;
-    const prize = pool.find((p) => (r -= p.weight) < 0) ?? pool[pool.length - 1];
-    prize.stock = Number(prize.stock) - 1;
-    row = { ...base, category, prize_id: prize.id, prize_brand: prize.brand, prize_name: prize.name, cost_cents: expectedCost(prize), challenge_key: null, status: "won" };
-  }
-  s.wheel_spins.push(row);
-  return { data: row, error: null, count: null };
 }
 
 /** Twin of the SQL function week_records: new personal records since a date. */

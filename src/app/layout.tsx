@@ -1,26 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Instrument_Serif, Outfit } from "next/font/google";
 import { ToastProvider } from "@/components/ui/toast";
 import { ServiceWorkerRegistrar } from "@/components/app/service-worker";
 import "./globals.css";
 
-const geist = Geist({
-  variable: "--font-geist-sans",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: "400",
   style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   title: { default: "BADI", template: "%s · BADI" },
-  description: "Vier vrienden, één winter. Show up for yourself, inspire the others, grow together.",
+  description: "Vier vrienden, één marathon. Samen naar de eindstreep.",
   applicationName: "BADI",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7ede7",
+  themeColor: "#fbf7f4",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -49,7 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nl" className={`${geist.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="nl" className={`${outfit.variable} ${instrument.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <ToastProvider>{children}</ToastProvider>
         <ServiceWorkerRegistrar />

@@ -38,9 +38,9 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <Page className="space-y-5">
-      <section className="relative -mx-5 overflow-hidden bg-[#6a3b2f] sm:mx-0 sm:rounded-[26px]" aria-label={template.name}>
+      <section className="relative -mx-5 overflow-hidden bg-[#4f453e] sm:mx-0 sm:rounded-[26px]" aria-label={template.name}>
         {cover ? <ExerciseVideo media={cover} label={`Uitvoering van ${cover.name}`} className="aspect-square w-full" /> : <div className="aspect-[2/1] w-full" />}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3b2019]/90 via-[#3b2019]/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#232323]/90 via-[#232323]/10 to-transparent" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
           <Link href="/fitness/plans" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur" aria-label="Terug">
             <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />

@@ -5,7 +5,7 @@
  *
  * Three kinds of lines, at most three in total:
  * - news: something happened for you (a message, a compliment, Super Badi,
- *   a new spin on Monday, something new from the squad, the finale nearing);
+ *   something new from the squad, the finale nearing);
  * - win: something you achieved (yesterday complete, a streak, the steps
  *   goal, yesterday's training);
  * - squad: how the others are doing.
@@ -36,7 +36,6 @@ export interface BuddyFacts {
   /** Date of your last finished workout. */
   lastWorkoutDate: DateKey | null;
   superBadi: boolean;
-  canSpin: boolean;
   /** Members with unread private messages to you. */
   unreadFrom: { id: string; name: string }[];
   complimentsUnread: number;
@@ -101,7 +100,6 @@ function news(f: BuddyFacts): BriefItem[] {
     out.push({ kind: "news", icon: "💌", text: f.complimentsUnread === 1 ? "Je hebt een nieuw compliment." : `Je hebt ${f.complimentsUnread} nieuwe complimenten.`, href: "/squad/compliments" });
   }
   if (f.superBadi && f.weekday === 0) out.push({ kind: "news", icon: "👑", text: "Jij bent de Super Badi van vorige week!", href: null });
-  if (f.canSpin && f.weekday === 0) out.push({ kind: "news", icon: "🎡", text: "Er staat een nieuwe draai voor je klaar bij het Weekrad.", href: "/wheel" });
   if (f.finaleIn >= 0 && f.finaleIn <= 7) out.push({ kind: "news", icon: "🏁", text: f.finaleIn === 0 ? "Vandaag is de finale!" : `Nog ${f.finaleIn} ${f.finaleIn === 1 ? "dag" : "dagen"} tot de finale.`, href: null });
   if (f.squadNew) {
     out.push({ kind: "news", icon: f.squadNew.kind === "recipe" ? "🥗" : "📸", text: f.squadNew.kind === "recipe" ? `${f.squadNew.name} deelde een nieuw recept.` : `${f.squadNew.name} zette een foto op de Wall.`, href: f.squadNew.href });

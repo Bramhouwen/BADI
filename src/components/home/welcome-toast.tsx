@@ -10,7 +10,7 @@ export function WelcomeToast() {
   const toast = useToast();
   useEffect(() => {
     if (params.get("welcome") === "1") {
-      toast("Welkom in de squad! Better together. ❄️", "success");
+      toast("Welkom in de squad! Samen naar de eindstreep. 🏁", "success");
       router.replace("/");
     }
   }, [params, router, toast]);

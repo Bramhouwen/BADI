@@ -18,12 +18,6 @@ import { PushPrompt } from "@/components/app/push-prompt";
 import { loadChatList, loadPeople } from "@/lib/chat-data";
 import { ChatList } from "./chat-list";
 import { cn } from "@/lib/utils";
-import { canSeeWorld } from "@/lib/world/types";
-import { loadWorldProfiles } from "@/lib/world/server";
-import { loadWorldGame } from "@/lib/world/missions-server";
-import { ITEMS } from "@/lib/world/items";
-import { HOME_SCENE, hasNoPlace } from "@/lib/world/newcomers";
-import { WorldOfBadiCard, type WorldCardGame } from "@/components/world/world-of-badi-card";
 
 export const metadata = { title: "Squad" };
 
@@ -73,9 +67,6 @@ async function Content() {
   // Super Badi: the winner of last week, all week long.
   const crowned = await currentSuperBadi(ctx);
 
-  // World of Badi: where everyone is, today's missions and coins, and what waits in your room.
-  const world = canSeeWorld(ctx.membership.role) ? await loadWorldCard(ctx, supabase) : null;
-
   return (
     <Page className="space-y-5">
       <RealtimeRefresher channel={`squad:${ctx.challenge.id}`} tables={["daily_checkins", "compliments", "squad_messages", "direct_reads"]} />
@@ -98,7 +89,7 @@ async function Content() {
         }
       />
 
-      <section aria-label="Leden" className="sticky top-[calc(var(--sat)+60px)] z-20 rounded-[22px] bg-[#fbf7f2] px-3 py-3 shadow-[0_12px_28px_-20px_rgba(95,53,41,0.45)] ring-1 ring-ink/[0.05]">
+      <section aria-label="Leden" className="sticky top-[calc(var(--sat)+60px)] z-20 rounded-[22px] bg-[#fbf7f4] px-3 py-3 shadow-[0_12px_28px_-20px_rgba(35,35,35,0.45)] ring-1 ring-ink/[0.05]">
         <ul className="grid grid-cols-4 gap-1 pt-3">
           {members.map((m) => (
             <li key={m.id}>
@@ -134,16 +125,6 @@ async function Content() {
         </ul>
       </section>
 
-      {world ? (
-        <WorldOfBadiCard
-          me={ctx.userId}
-          challengeId={ctx.challenge.id}
-          people={members.map((m) => ({ id: m.id, name: firstName(m.name), avatar: m.avatar, scene: world.where.get(m.id)?.scene ?? HOME_SCENE, updatedAt: world.where.get(m.id)?.updatedAt ?? null }))}
-          game={world.game}
-          notes={world.notes}
-        />
-      ) : null}
-
       <PushPrompt publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null} />
 
       <section aria-label="Chats">
@@ -152,24 +133,6 @@ async function Content() {
       </section>
     </Page>
   );
-}
-
-/** What the World of Badi card on this page needs; every part is best effort, so the page never breaks on it. */
-async function loadWorldCard(ctx: Awaited<ReturnType<typeof requireContext>>, supabase: Awaited<ReturnType<typeof createClient>>) {
-  const [profiles, game, notes] = await Promise.all([
-    loadWorldProfiles(ctx.challenge.id).catch(() => []),
-    loadWorldGame(ctx).catch(() => null),
-    supabase.from("world_notes").select("id", { count: "exact", head: true }).eq("room_owner", ctx.userId).is("read_at", null),
-  ]);
-  // Only real places; whoever has not been in yet is shown at home (asleep on the sofa in the world).
-  const where = new Map(profiles.filter((p) => !hasNoPlace(p)).map((p) => [p.user_id, { scene: p.scene, updatedAt: p.updated_at }]));
-  let card: WorldCardGame | null = null;
-  if (game) {
-    const done = game.missions.filter((m) => m.done).length;
-    const next = ITEMS.filter((i) => i.price > game.coins).sort((a, b) => a.price - b.price)[0] ?? null;
-    card = { done, total: game.missions.length, toEarn: game.missions.filter((m) => !m.done).reduce((n, m) => n + m.coins, 0), coins: game.coins, next: next ? { name: next.name, price: next.price } : null };
-  }
-  return { where, game: card, notes: notes.error ? 0 : (notes.count ?? 0) };
 }
 
 export default function SquadPage() {

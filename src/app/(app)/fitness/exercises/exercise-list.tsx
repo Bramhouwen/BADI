@@ -28,7 +28,7 @@ export function ExerciseList({ groups }: { groups: ExerciseGroup[] }) {
                     onClick={() => setOpen({ name: e.name, group: g.label })}
                     className="glass flex w-full flex-col items-stretch rounded-[18px] p-2 text-left disabled:opacity-60"
                   >
-                    <span className="block overflow-hidden rounded-[13px] bg-[#fbf3ec]">
+                    <span className="block overflow-hidden rounded-[13px] bg-[#fbf7f4]">
                       {animated ? <ExerciseThumb name={e.name} className="block aspect-square w-full" /> : <span className="block aspect-square" />}
                     </span>
                     <span className="mt-1.5 block truncate px-1">

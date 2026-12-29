@@ -46,7 +46,7 @@ export function Line({ points, formatY, invert = false }: { points: { label: str
       <svg viewBox={`0 0 ${w} ${h}`} className="h-32 w-full" role="img" aria-label="Verloop">
         <path d={d} fill="none" stroke="var(--sage)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         {points.map((p, i) => (
-          <circle key={i} cx={x(i)} cy={y(p.value)} r={i === points.length - 1 ? 4.5 : 3} fill={i === points.length - 1 ? "var(--ink)" : "#fdf8f4"} stroke="var(--sage)" strokeWidth="2" />
+          <circle key={i} cx={x(i)} cy={y(p.value)} r={i === points.length - 1 ? 4.5 : 3} fill={i === points.length - 1 ? "var(--ink)" : "#fffdfb"} stroke="var(--sage)" strokeWidth="2" />
         ))}
       </svg>
       <div className="flex justify-between text-[10px] text-muted">

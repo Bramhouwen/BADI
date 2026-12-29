@@ -117,7 +117,7 @@ function SplashView({ item, onClose }: { item: SplashItem; onClose: () => void }
           <AnimatePresence>
             {talking ? (
               <motion.div
-                className="relative w-full rounded-[26px] bg-white px-5 py-4 shadow-[0_18px_40px_-24px_rgba(95,53,41,0.55)] ring-1 ring-ink/[0.06]"
+                className="relative w-full rounded-[26px] bg-white px-5 py-4 shadow-[0_18px_40px_-24px_rgba(35,35,35,0.55)] ring-1 ring-ink/[0.06]"
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ type: "spring", stiffness: 320, damping: 24 }}

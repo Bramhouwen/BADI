@@ -19,7 +19,6 @@ import {
 import { computeStreakStats } from "@/lib/streaks";
 import { currentSuperBadi } from "@/lib/super-badi-server";
 import { loadBonusItems } from "@/lib/bonus";
-import { myChallengeProgress, SPIN_COLUMNS, type SpinRow } from "@/lib/wheel-server";
 import { firstName } from "@/lib/utils";
 import { Page } from "@/components/ui/page";
 import { Card, SectionTitle } from "@/components/ui/card";
@@ -45,7 +44,7 @@ import { announcementSent } from "@/lib/announcement-server";
 import type { SplashItem } from "@/components/sprite/welcome-splash";
 import { BuddyCard } from "@/components/sprite/buddy-card";
 import { buddyBrief } from "@/lib/welcome";
-import { WATER_GOAL_ML } from "@/lib/constants";
+import { WATER_GOAL_ML, WINTER_ARC } from "@/lib/constants";
 import type { WaterEntry } from "@/lib/types";
 import type { DailyCheckin, Recipe, WallPost } from "@/lib/types";
 
@@ -59,7 +58,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
   const day = challengeDay(ctx.challenge, now);
 
   const weekStart = weekStartOf(today);
-  const [squad, { data: checkinRows }, { data: postRows }, { data: recipeRows }, { data: waterRows }, workouts, { data: jokerRow }, { data: weekJokerRows }, { data: weekStepRows }, bonusItems, { data: mySpinRow }] = await Promise.all([
+  const [squad, { data: checkinRows }, { data: postRows }, { data: recipeRows }, { data: waterRows }, workouts, { data: jokerRow }, { data: weekJokerRows }, { data: weekStepRows }, bonusItems] = await Promise.all([
     getSquad(ctx.challenge.id),
     supabase.from("daily_checkins").select("user_id, checkin_date, activities, note, created_at").eq("challenge_id", ctx.challenge.id),
     supabase.from("wall_posts").select("id, user_id, image_path, caption, created_at").eq("challenge_id", ctx.challenge.id).order("created_at", { ascending: false }).limit(2),
@@ -70,12 +69,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
     supabase.from("alcohol_exceptions").select("user_id, exception_date").eq("challenge_id", ctx.challenge.id).gte("exception_date", weekStart),
     supabase.from("step_logs").select("user_id, log_date, steps").eq("challenge_id", ctx.challenge.id).gte("log_date", weekStart),
     loadBonusItems(ctx.challenge.id, weekStart, ctx.challenge.timezone),
-    supabase.from("wheel_spins").select(SPIN_COLUMNS).eq("user_id", ctx.userId).eq("week_start", weekStart).maybeSingle(),
   ]);
-  const mySpin = (mySpinRow ?? null) as SpinRow | null;
-  // An open week challenge: check it, so a completed one counts as bonus right away.
-  const challengeProgress = mySpin?.category === "challenge" && !mySpin.challenge_completed_at ? await myChallengeProgress(ctx, mySpin) : null;
-  if (challengeProgress?.complete) bonusItems.push({ user_id: ctx.userId, kind: "challenge", date: weekStart });
   const weekSteps = (weekStepRows ?? []) as { user_id: string; log_date: string; steps: number }[];
   const weekJokers = (weekJokerRows ?? []) as { user_id: string; exception_date: string }[];
   const lastWorkout = workouts[0] ?? null;
@@ -120,7 +114,8 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
     .slice(0, 2);
 
-  const wrapped = wrappedStatus(ctx.challenge, now);
+  // Wrapped looks back on the Winter Arc; its card on home stays through January.
+  const wrapped = wrappedStatus({ ...ctx.challenge, ...WINTER_ARC }, now);
   const finale = daysUntilFinale(ctx.challenge, now);
   const canEditToday = isEditableDate(ctx.challenge, today, now);
   // Super Badi: the winner of last week, all week long.
@@ -197,7 +192,6 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
       stepsGoal: WEEKLY_STEPS_GOAL,
       lastWorkoutDate: lastWorkout?.workout_date ?? null,
       superBadi: crowned.has(ctx.userId),
-      canSpin: !mySpin,
       unreadFrom: unreadIds.map((id) => ({ id, name: nameOf(id) })),
       complimentsUnread: complimentsUnread ?? 0,
       squadNew: newest ? { name: newest.name, kind: newest.kind, href: newest.href } : null,
@@ -273,13 +267,13 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
       ) : phase === "before" ? (
         <Card variant="dark" className="rounded-[24px] p-5">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted">Binnenkort</p>
-          <p className="mt-2 font-display text-[26px] italic leading-tight">De Winter Arc start over {daysUntilStart(ctx.challenge, now)} dagen.</p>
+          <p className="mt-2 font-display text-[26px] italic leading-tight">De challenge start over {daysUntilStart(ctx.challenge, now)} dagen.</p>
           <p className="mt-1 text-[13px] text-muted">Nodig je squad vast uit en bekijk de zeven principes.</p>
         </Card>
       ) : (
         <Card variant="dark" className="flex items-center justify-between gap-3 rounded-[24px] p-5">
           <div>
-            <p className="font-display text-[24px] italic leading-tight">Jullie Winter Arc is afgerond.</p>
+            <p className="font-display text-[24px] italic leading-tight">{ctx.challenge.name} is afgerond.</p>
             <p className="mt-1 text-[13px] text-muted">Bekijk samen de Wrapped.</p>
           </div>
           <Link href="/wrapped" className="on-tile flex h-11 shrink-0 items-center rounded-full bg-paper px-4 text-[13px] font-medium">
@@ -297,7 +291,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
         </Link>
       ) : null}
 
-      {wrapped !== "not_yet" && phase !== "after" ? (
+      {wrapped !== "not_yet" && today <= "2027-01-31" ? (
         <Link href="/wrapped" className="block">
           <Card className="ring-1 ring-gold/50">
             <p className="text-[11px] font-medium tracking-[0.2em] text-muted">WINTER ARC WRAPPED</p>

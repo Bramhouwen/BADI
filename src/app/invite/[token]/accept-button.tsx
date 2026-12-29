@@ -23,7 +23,7 @@ export function AcceptInviteButton({ token }: { token: string }) {
     >
       <input type="hidden" name="token" value={token} />
       <Button type="submit" size="lg" className="w-full" loading={pending}>
-        Ik doe mee ❄️
+        Ik doe mee 🏁
       </Button>
       <ErrorText>{error}</ErrorText>
     </form>

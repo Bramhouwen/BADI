@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronRight, Link2, LogOut, Sparkles, Trophy } from "lucide-react";
+import { BookOpen, ChevronRight, Link2, LogOut, Sparkles } from "lucide-react";
 import { loadSharing } from "@/lib/squad/data";
 import { getSquad, requireContext } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
@@ -16,9 +16,6 @@ import { ProfileForm } from "./profile-form";
 import { SharingSettings } from "./sharing-settings";
 import { BaddyMemory } from "./baddy-memory";
 import { AnnouncementControls } from "./announcement-controls";
-import { WorldTourControls } from "./world-tour-controls";
-import { worldTourSent } from "@/lib/world/tour-server";
-import { WORLD_OPEN } from "@/lib/world/types";
 import { SpriteReleaseControls, type SpriteRow } from "./sprite-release-controls";
 import { BuddySettings } from "./buddy-settings";
 import { memberSprite } from "@/lib/sprites-server";
@@ -27,7 +24,7 @@ import { announcementSent } from "@/lib/announcement-server";
 import { PushSettings } from "./push-settings";
 import { settingsFromRow } from "@/lib/notification-kinds";
 import type { AlcoholException } from "@/lib/types";
-import { MAX_ALCOHOL_EXCEPTIONS } from "@/lib/constants";
+import { MAX_ALCOHOL_EXCEPTIONS, WINTER_ARC } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Profiel" };
@@ -56,11 +53,10 @@ async function Content() {
     supabase.from("notification_settings").select("*").eq("user_id", ctx.userId).maybeSingle(),
   ]);
   const exceptions = (exceptionRows ?? []) as AlcoholException[];
-  const wrapped = wrappedStatus(ctx.challenge);
+  const wrapped = wrappedStatus({ ...ctx.challenge, ...WINTER_ARC });
   const isAdmin = ctx.membership.role === "admin";
   const hasSprite = Boolean(await memberSprite(ctx.challenge.id, ctx.profile.display_name));
   const announced = isAdmin ? await announcementSent(supabase, ctx.challenge.id) : false;
-  const worldAnnounced = isAdmin ? await worldTourSent(supabase, ctx.challenge.id) : false;
   let spriteRows: SpriteRow[] = [];
   if (isAdmin && unreleasedKeys().length > 0) {
     const [squad, { data: releaseRows }] = await Promise.all([getSquad(ctx.challenge.id), supabase.from("sprite_releases").select("sprite, released_at").eq("challenge_id", ctx.challenge.id)]);
@@ -84,24 +80,16 @@ async function Content() {
       <section>
         <SectionTitle>BADI</SectionTitle>
         <div className="space-y-2.5">
-          <Row href="/wheel/prizes" icon={Trophy} title="Prijzenkast" body="Je prijzen uit het Weekrad en wat je nog krijgt." />
-          <Row href="/profile/principles" icon={BookOpen} title="De zeven principes" body="Waar deze winter om draait." />
+          <Row href="/profile/principles" icon={BookOpen} title="De zeven principes" body="Waar deze challenge om draait." />
           {ctx.membership.role === "admin" ? <Row href="/profile/invite" icon={Link2} title="Squad uitnodigen" body="Maak uitnodigingslinks voor je vrienden." /> : null}
           <Row
             href="/wrapped"
             icon={Sparkles}
             title="Winter Arc Wrapped"
-            body={wrapped === "final" ? "Jullie definitieve terugblik." : wrapped === "preliminary" ? "Voorlopige terugblik tijdens de finale." : INTERIM_WRAPPED_OPEN ? `Tussenstand tot nu toe. De volledige terugblik volgt op ${formatDateNl(ctx.challenge.end_date, { day: "numeric", month: "long" })}.` : `Beschikbaar vanaf ${formatDateNl(ctx.challenge.end_date, { day: "numeric", month: "long" })}.`}
+            body={wrapped === "final" ? "Jullie definitieve terugblik." : wrapped === "preliminary" ? "Voorlopige terugblik tijdens de finale." : INTERIM_WRAPPED_OPEN ? `Tussenstand tot nu toe. De volledige terugblik volgt op ${formatDateNl(WINTER_ARC.end_date, { day: "numeric", month: "long" })}.` : `Beschikbaar vanaf ${formatDateNl(WINTER_ARC.end_date, { day: "numeric", month: "long" })}.`}
           />
         </div>
       </section>
-
-      {isAdmin ? (
-        <section aria-label="Aankondiging World of Badi">
-          <SectionTitle>Aankondiging</SectionTitle>
-          <WorldTourControls sent={worldAnnounced} open={WORLD_OPEN} />
-        </section>
-      ) : null}
 
       {isAdmin && SPRITES_LIVE ? (
         <section aria-label="Aankondiging">
