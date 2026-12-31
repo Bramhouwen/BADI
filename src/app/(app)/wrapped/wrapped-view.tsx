@@ -14,6 +14,8 @@ import type { GroupWrapped, PersonalWrapped, SeasonStats } from "@/lib/wrapped";
 import { formatDateNl } from "@/lib/dates";
 import type { WrappedStatus } from "@/lib/dates";
 import { renderRecapImage } from "./recap-image";
+import { FilmCard } from "@/components/home/film-card";
+import { FILM_PATH } from "@/lib/wrapped-film";
 
 type Personal = PersonalWrapped & { avatarUrl: string | null; crowns: number };
 export type Group = GroupWrapped & { prizesWon: number; challengesDone: number; crownWeeks: number };
@@ -129,6 +131,12 @@ export function WrappedView({
           <p className="rounded-[18px] bg-gold/25 px-4 py-3 text-center text-[13px] text-ink" role="note">
             Testweergave: alleen jij ziet dit. De squad ziet nog de aftelling tot de finale.
           </p>
+        ) : null}
+
+        {!interim ? (
+          <motion.div {...fade(1)}>
+            <FilmCard href={FILM_PATH} />
+          </motion.div>
         ) : null}
 
         <motion.section {...fade(1)}>

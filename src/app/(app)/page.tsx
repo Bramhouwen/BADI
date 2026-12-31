@@ -43,6 +43,9 @@ import { SPRITE_SHEETS, SPRITES_LIVE, spriteKey } from "@/lib/sprites";
 import { memberSprite, releasedSprites } from "@/lib/sprites-server";
 import { ANNOUNCEMENT, ANNOUNCEMENT_PREVIEW, OWN_SPRITE_PREVIEW, ownSpriteIntro } from "@/lib/announcement";
 import { announcementSent } from "@/lib/announcement-server";
+import { filmSent } from "@/lib/wrapped-film-server";
+import { FILM_PATH } from "@/lib/wrapped-film";
+import { FilmCard } from "@/components/home/film-card";
 import type { SplashItem } from "@/components/sprite/welcome-splash";
 import { BuddyCard } from "@/components/sprite/buddy-card";
 import { buddyBrief } from "@/lib/welcome";
@@ -118,6 +121,8 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
 
   // Wrapped looks back on the Winter Arc; its card on home stays through January.
   const wrapped = wrappedStatus({ ...ctx.challenge, ...WINTER_ARC }, now);
+  // The squad film: on home from the moment the admin sent it, through January.
+  const showFilm = wrapped !== "not_yet" && today <= "2027-01-31" && (await filmSent(supabase, ctx.challenge.id));
   const finale = daysUntilFinale(ctx.challenge, now);
   const canEditToday = isEditableDate(ctx.challenge, today, now);
   // Super Badi: the winner of last week, all week long.
@@ -340,6 +345,8 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
           </Card>
         </Link>
       ) : null}
+
+      {showFilm ? <FilmCard href={FILM_PATH} /> : null}
 
       {wrapped !== "not_yet" && today <= "2027-01-31" ? (
         <Link href="/wrapped" className="block">

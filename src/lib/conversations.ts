@@ -4,6 +4,7 @@
  * the "typt" line; shared by server pages, client components and tests.
  */
 import type { ChatMessage } from "./chat";
+import { extractAppLinks } from "./app-links";
 
 export type ConversationKey = "squad" | `dm:${string}`;
 
@@ -94,7 +95,8 @@ export function typingLabel(names: string[]): string | null {
 
 /** Short preview for the chat list, with "Jij:" or the sender's name in the group. */
 export function previewLine(m: Pick<ChatMessage, "user_id" | "body" | "attachment_type" | "attachment_name" | "is_coach">, me: string, nameOf: (id: string) => string, group: boolean, attachment: string | null): string {
-  const text = m.body?.trim() || attachment || "Bericht";
+  // App paths become buttons in the chat itself; the list shows the text without them.
+  const text = (m.body ? extractAppLinks(m.body).text : "") || attachment || "Bericht";
   if (m.user_id === me && !m.is_coach) return `Jij: ${text}`;
   if (group) return `${m.is_coach ? "Baddy" : nameOf(m.user_id)}: ${text}`;
   return text;

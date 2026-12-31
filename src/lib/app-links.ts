@@ -4,9 +4,11 @@
  * left out of the bubble text itself. Paths of removed parts (the Weekrad and
  * World of Badi) in older messages are left out without a chip.
  */
-const APP_PATH = /(^|\s)(?:https:\/\/badi-mu\.vercel\.app)?(\/(?:wheel|kitchen|wall|squad|checkin|fitness|dashboard|profile|water|coach|wereld)(?:\/[A-Za-z0-9_-]+)*)(?=[\s.,!?)]|$)/g;
+const APP_PATH = /(^|\s)(?:https:\/\/badi-mu\.vercel\.app)?(\/(?:wheel|kitchen|wall|squad|checkin|fitness|dashboard|profile|water|coach|wrapped|wereld)(?:\/[A-Za-z0-9_-]+)*)(?=[\s.,!?)]|$)/g;
 
 const LABELS: [RegExp, string][] = [
+  [/^\/wrapped\/film/, "Bekijk de film"],
+  [/^\/wrapped/, "Naar Wrapped"],
   [/^\/kitchen/, "Naar de Kitchen"],
   [/^\/wall/, "Naar de Wall"],
   [/^\/checkin/, "Naar je check-in"],

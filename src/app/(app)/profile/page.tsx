@@ -22,6 +22,8 @@ import { BuddySettings } from "./buddy-settings";
 import { memberSprite } from "@/lib/sprites-server";
 import { SPRITE_SHEETS, SPRITES_LIVE, spriteKey, unreleasedKeys } from "@/lib/sprites";
 import { announcementSent } from "@/lib/announcement-server";
+import { filmSent } from "@/lib/wrapped-film-server";
+import { FilmControls } from "./film-controls";
 import { PushSettings } from "./push-settings";
 import { settingsFromRow } from "@/lib/notification-kinds";
 import type { AlcoholException } from "@/lib/types";
@@ -58,6 +60,7 @@ async function Content() {
   const isAdmin = ctx.membership.role === "admin";
   const hasSprite = Boolean(await memberSprite(ctx.challenge.id, ctx.profile.display_name));
   const announced = isAdmin ? await announcementSent(supabase, ctx.challenge.id) : false;
+  const filmWasSent = isAdmin && wrapped !== "not_yet" ? await filmSent(supabase, ctx.challenge.id) : false;
   let spriteRows: SpriteRow[] = [];
   if (isAdmin && unreleasedKeys().length > 0) {
     const [squad, { data: releaseRows }] = await Promise.all([getSquad(ctx.challenge.id), supabase.from("sprite_releases").select("sprite, released_at").eq("challenge_id", ctx.challenge.id)]);
@@ -91,6 +94,13 @@ async function Content() {
           />
         </div>
       </section>
+
+      {isAdmin && wrapped !== "not_yet" ? (
+        <section aria-label="Winter Arc-film">
+          <SectionTitle>Winter Arc-film</SectionTitle>
+          <FilmControls sent={filmWasSent} final={wrapped === "final"} />
+        </section>
+      ) : null}
 
       {isAdmin && SPRITES_LIVE ? (
         <section aria-label="Aankondiging">
